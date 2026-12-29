@@ -1,0 +1,68 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+import { categoryLink, withBase } from '../lib/links';
+import { staleMessage } from '../lib/freshness';
+import { snapshot, type PageMeta } from '../lib/site-data';
+
+interface Props { meta: PageMeta; webApplication?: boolean }
+const { meta, webApplication } = Astro.props;
+const canonical = new URL(withBase(meta.path), Astro.site);
+const image = new URL(withBase(`og/${meta.image}.png`), Astro.site);
+const stale = staleMessage(snapshot.weekStart);
+const structured = {
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: '견적 세 장',
+  url: canonical.href, description: meta.description, inLanguage: 'ko',
+  applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'KRW' },
+};
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={meta.imageTitle} />
+    {webApplication && <script type="application/ld+json" set:html={JSON.stringify(structured).replaceAll('<', '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 이동</a>
+    <header class="site-header">
+      <div class="frame header-line">
+        <a class="wordmark" href={withBase('')} aria-label="견적 세 장 처음으로">견적 세 장</a>
+        <div class="source-line">
+          <span>출처: <a href={categoryLink()} rel="noopener" target="_blank">GenRank.com</a></span>
+          <time data-week datetime={snapshot.weekStart}>{snapshot.weekStart} 주</time>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="frame page-main" tabindex="-1">
+      <p class="notice" data-stale hidden={!stale}>{stale}</p>
+      <slot />
+    </main>
+    <footer class="site-footer frame">
+      <p>GenRank.com은 AI 서비스의 답변을 센 기록이며 업체의 품질을 보증하지 않습니다. 세 곳을 고른 규칙은 이 앱이 만든 것입니다.</p>
+      <a href={withBase('method/')}>세 곳을 고르는 방법</a>
+    </footer>
+    <script>
+      import { staleMessage } from '../lib/freshness';
+
+      const week = document.querySelector<HTMLTimeElement>('[data-week]')!;
+      const notice = document.querySelector<HTMLElement>('[data-stale]')!;
+      const message = staleMessage(week.dateTime);
+      notice.textContent = message;
+      notice.hidden = !message;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+:root {
+  --kraft: #D7B48A;
+  --paper: #F3E3C3;
+  --ink: #1F2A36;
+  --carbon: #1F4E9A;
+  --tape: #F2C230;
+  --stamp: #9B2C22;
+  --display: "Do Hyeon", sans-serif;
+  --body: "Gothic A1", sans-serif;
+  --gutter: 16px;
+  --content-width: 1120px;
+  --stroke: 1.5px solid var(--ink);
+  --paper-shadow: 3px 3px 0 rgba(31, 42, 54, 0.18);
+  --sheet-step: 8px;
+}
+@media (min-width: 800px) {
+  :root { --gutter: 32px; --sheet-step: 16px; }
+}

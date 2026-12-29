@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Workspace from '../../components/Workspace.astro';
+import { movePages } from '../../lib/site-data';
+
+export function getStaticPaths() {
+  return movePages.map((page) => ({ params: { slug: page.condition.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<Layout meta={page.meta}>
+  <Workspace preset selection={page.selection} heading={page.heading} description={page.description} />
+</Layout>

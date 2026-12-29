@@ -1,0 +1,109 @@
+import { formatQuoteRequest, validateQuoteRequest } from '../lib/quote';
+import { LARGE_ITEMS, type WorkspaceState } from '../lib/workspace';
+import { note, type WorkspaceDom } from './workspace-dom';
+
+export function bindRequest(model: WorkspaceDom) {
+  const { get, all } = model;
+  const form = get<HTMLFormElement>('#request-form');
+  const text = get<HTMLTextAreaElement>('#request-text');
+  const feedback = get('#request-feedback');
+  let tried = false;
+  function errors() {
+    const result = validateQuoteRequest(model.state.request);
+    for (const key of ['date', 'origin', 'destination', 'sizePyeong'] as const) {
+      note(get(`#error-${key}`), tried ? result[key] ?? '' : '');
+      get(`#request-${key}`).setAttribute('aria-invalid', String(tried && !!result[key]));
+    }
+    return Object.keys(result);
+  }
+
+  function updateText() {
+    const state = model.state;
+    if (!state.editedText) text.value = state.text = formatQuoteRequest(state.request) ?? '';
+    get('#regenerate').hidden = get('#edited-note').hidden = !state.editedText;
+    errors();
+  }
+
+  function sync() {
+    const state = model.state;
+    for (const input of all<HTMLInputElement | HTMLTextAreaElement>('#request-form [name]')) {
+      if (input.name === 'largeItems' && input instanceof HTMLInputElement) {
+        input.checked = state.request.largeItems.some((item) => item === input.value);
+      } else if (input instanceof HTMLInputElement && input.type === 'checkbox') {
+        input.checked = Boolean(state.request[input.name as keyof WorkspaceState['request']]);
+      } else input.value = String(state.request[input.name as keyof WorkspaceState['request']]);
+    }
+    text.value = state.text;
+    updateText();
+  }
+
+  form.addEventListener('input', (event) => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement)) return;
+    const state = model.state;
+    if (input === text) {
+      state.text = input.value;
+      state.editedText = true;
+    } else if (input.name === 'largeItems') {
+      state.request.largeItems = LARGE_ITEMS.filter((item) => all<HTMLInputElement>('input[name="largeItems"]')
+        .some((box) => box.value === item && box.checked));
+    } else if (input instanceof HTMLInputElement && input.type === 'checkbox') {
+      state.request[input.name as 'originElevator' | 'destinationElevator'] = input.checked;
+    } else {
+      const key = input.name as 'date' | 'origin' | 'destination' | 'sizePyeong' | 'originFloor' | 'destinationFloor' | 'notes';
+      state.request[key] = input.value;
+    }
+    if (state.request.date) get('#date-warning').hidden = true;
+    updateText();
+    note(feedback, '');
+    model.persist('request');
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    tried = true;
+    const invalid = errors();
+    const state = model.state;
+    if (invalid.length) {
+      get(`#request-${invalid[0]}`).focus();
+      model.announce('견적 요청서의 필수 항목을 확인하세요.');
+      return;
+    }
+    const action = (event.submitter as HTMLButtonElement | null)?.value || 'copy';
+    if (action === 'regenerate') {
+      state.editedText = false;
+      sync();
+      model.persist('request');
+      text.focus();
+      note(feedback, '요청서 문장을 다시 만들었습니다.');
+      return;
+    }
+    if (!state.text.trim()) {
+      text.focus();
+      note(feedback, '보낼 요청서 문장을 적거나 다시 만드세요.');
+      model.announce(feedback.textContent!);
+      return;
+    }
+    if (action === 'share') {
+      try {
+        await navigator.share({ text: state.text });
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        note(feedback, '요청서를 보내지 못했습니다. 요청서 복사를 이용해 주세요.');
+        model.announce(feedback.textContent!);
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(state.text);
+      note(feedback, '요청서를 복사했습니다.');
+    } catch {
+      text.focus();
+      text.select();
+      note(feedback, '요청서 문장을 선택했습니다. 브라우저의 복사 기능을 사용하세요.');
+    }
+    model.announce(feedback.textContent!);
+  });
+  get('#share').hidden = typeof navigator.share !== 'function';
+  return sync;
+}

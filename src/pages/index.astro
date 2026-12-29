@@ -1,42 +1,9 @@
 ---
-import rawSnapshot from '../../data/snapshot.json';
-import conditions from '../../data/conditions.json';
-import { evidenceSentences } from '../lib/evidence';
-import { categoryLink, entityLink, questionLink } from '../lib/links';
-import { snapshotSchema } from '../lib/schema';
-import { selectQuotes } from '../lib/select';
-
-const snapshot = snapshotSchema.parse(rawSnapshot);
-const { cards } = selectQuotes(snapshot, { conditionSlugs: [conditions.defaultSlug] });
-const labels = ['첫 번째', '두 번째', '세 번째'] as const;
+import Layout from '../layouts/Layout.astro';
+import Workspace from '../components/Workspace.astro';
+import { defaultSelection, homeHeading, homeMeta } from '../lib/site-data';
 ---
-<!doctype html>
-<html lang="ko">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="이사 견적을 세 곳에 같은 조건으로 물어보세요." />
-    <title>견적 세 장</title>
-  </head>
-  <body>
-    <header>출처: <a href={categoryLink()}>GenRank.com</a></header>
-    <main>
-      <h1>이사 견적, 세 곳에 같은 조건으로 물어보세요.</h1>
-      {([0, 1, 2] as const).map((slot) => {
-        const card = cards[slot];
-        if (!card || card.source === 'manual') return null;
-        return (
-          <section>
-            <h2>{labels[slot]} · {card.entity.displayName}</h2>
-            {evidenceSentences(card, slot, snapshot.graph, cards[0]).map((sentence) => <p>{sentence}</p>)}
-            <p>{snapshot.weekStart} 주</p>
-            {card.evidence.map(({ slug }) => <a href={questionLink(slug)}>GenRank.com에서 질문 보기</a>)}
-            {' '}
-            <a href={entityLink(card.entity.slug)}>GenRank.com에서 업체 보기</a>
-          </section>
-        );
-      })}
-    </main>
-    <footer>GenRank.com은 AI 서비스의 답변을 센 기록이며 업체의 품질을 보증하지 않습니다. 세 곳을 고른 규칙은 이 앱이 만든 것입니다.</footer>
-  </body>
-</html>
+<Layout meta={homeMeta} webApplication>
+  <Workspace selection={defaultSelection} heading={homeHeading}
+    description="어떤 이사인지 고르면 덜 겹치는 문의처 세 곳을 골라 드립니다." />
+</Layout>

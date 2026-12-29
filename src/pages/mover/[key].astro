@@ -1,0 +1,59 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { categoryLink, entityLink, questionLink, withBase } from '../../lib/links';
+import { moverPages, snapshot } from '../../lib/site-data';
+
+export function getStaticPaths() {
+  return moverPages.map((page) => ({ params: { key: page.key }, props: { page } }));
+}
+const { page } = Astro.props;
+const { id, entity } = page;
+---
+<Layout meta={page.meta}>
+  <div class="page-intro">
+    <h1>{entity.displayName}</h1>
+    <p>출처: <a href={categoryLink()} rel="noopener" target="_blank">GenRank.com</a> <time datetime={snapshot.weekStart}>{snapshot.weekStart} 주</time></p>
+  </div>
+  <section class="sheet page-sheet" aria-labelledby="mover-record">
+    <h2 id="mover-record">업체 기록</h2>
+    <dl class="mover-names">
+      <div><dt>표시 이름</dt><dd>{entity.displayName}</dd></div>
+      <div><dt>원본 이름</dt><dd>{entity.name}</dd></div>
+      <div><dt>앱의 분류</dt><dd>{entity.kind === 'platform' ? '견적을 여러 업체에 이어 주는 곳' : entity.kind === 'exclude' ? '자동 선정에서 제외' : '이사업체'}</dd></div>
+    </dl>
+    {entity.description && <p>{entity.description}</p>}
+    <div class="inline-actions">
+      <a href={entityLink(entity.slug)} target="_blank" rel="noopener">{entity.slug ? 'GenRank 업체 원본' : 'GenRank 카테고리'}</a>
+      {entity.website && <a href={entity.website} target="_blank" rel="noopener">웹사이트 열기</a>}
+    </div>
+    <h3>언급된 이사 조건</h3>
+    {page.conditions.length ? (
+      <ul class="data-list">
+        {page.conditions.map((condition) => <li>
+          <a href={withBase(`move/${condition.slug}/`)}>{condition.label}</a>
+          <span>{condition.trials}개 답변 중 {condition.mentions[id]}개</span>
+          <time datetime={snapshot.weekStart}>{snapshot.weekStart} 주</time>
+          <a href={questionLink(condition.slug)} target="_blank" rel="noopener">GenRank 질문</a>
+        </li>)}
+      </ul>
+    ) : <p>전국 이사 조건의 언급 기록이 없습니다.</p>}
+    <h3>언급된 지역</h3>
+    {page.regions.length ? (
+      <ul class="data-list">
+        {page.regions.map((region) => <li>
+          <a href={withBase(`area/${region.slug}/`)}>{region.name}</a>
+          <span>{region.trials}개 답변 중 {region.mentions[id]}개</span>
+          <time datetime={snapshot.weekStart}>{snapshot.weekStart} 주</time>
+          <a href={questionLink(region.questionSlug)} target="_blank" rel="noopener">GenRank 질문</a>
+        </li>)}
+      </ul>
+    ) : <p>지역 질문의 언급 기록이 없습니다.</p>}
+    <h3>AI 답변에 인용된 페이지</h3>
+    {entity.sources.length ? (
+      <ul class="source-list">
+        {entity.sources.map((source) => <li><a href={source.url} target="_blank" rel="noopener">{source.title ?? source.domain}</a></li>)}
+      </ul>
+    ) : <p>저장된 인용 페이지가 없습니다.</p>}
+    <a class="button primary" href={withBase(`?add=${encodeURIComponent(id)}`)}>이 업체를 넣어 견적 시작</a>
+  </section>
+</Layout>

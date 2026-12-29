@@ -1,0 +1,156 @@
+---
+import Comparison from './Comparison.astro';
+import { withBase } from '../lib/links';
+import { renderSheets } from '../lib/render-sheets';
+import { selectQuotes } from '../lib/select';
+import { snapshot } from '../lib/site-data';
+import { initialState, LARGE_ITEMS, regionGroups, type Selection } from '../lib/workspace';
+
+interface Props { heading: string; description: string; selection: Selection; preset?: boolean }
+const { heading, description, selection, preset = false } = Astro.props;
+const state = initialState(selection, selectQuotes(snapshot, selection).cards);
+const groups = regionGroups(snapshot.regions);
+const quoteFields = [
+  { name: 'date', label: '이사 날짜', type: 'date' },
+  { name: 'origin', label: '출발 동네', type: 'text' },
+  { name: 'destination', label: '도착 동네', type: 'text' },
+  { name: 'sizePyeong', label: '집 크기 (평)', type: 'text' },
+] as const;
+const presetLabels = selection.conditionSlugs.map((slug) => snapshot.conditions.find((condition) => condition.slug === slug)?.label ?? '');
+const pickedRegion = snapshot.regions.find(({ slug }) => slug === selection.regionSlug)?.name;
+const summary = [...presetLabels, pickedRegion].filter(Boolean).join(', ');
+---
+<div class="workspace" data-workspace data-selection={JSON.stringify(selection)} data-preset={String(preset)}>
+  <div class="page-intro">
+    <h1>{heading}</h1>
+    <p>{description}</p>
+  </div>
+  <div id="snapshot-status" class="notice" hidden>
+    <p role="status" id="snapshot-message"></p>
+    <button type="button" class="button" id="snapshot-retry" hidden>다시 불러오기</button>
+  </div>
+  <p class="notice" id="storage-warning" role="status" hidden>이 브라우저에서는 입력한 내용이 저장되지 않습니다.</p>
+  <p class="visually-hidden" id="live-message" role="status" aria-live="polite"></p>
+  <noscript><p class="notice">조건을 바꾸거나 견적을 기록하려면 자바스크립트를 켜 주세요.</p></noscript>
+  <div class="workbench">
+    <aside id="conditions" class="sheet conditions" tabindex="-1" aria-label="이사 조건">
+      <details id="condition-details" open>
+        <summary id="condition-summary">
+          <span>어떤 이사인가요?</span>
+          <span id="condition-current">{summary || '선택한 조건 없음'}</span>
+        </summary>
+        <form id="condition-form">
+          <fieldset>
+            <legend>어떤 이사인가요?</legend>
+            <p class="small">최대 두 개까지 고르세요.</p>
+            <div id="condition-options">
+              {snapshot.conditions.map((condition) => <label class="check-row condition-choice">
+                <input type="checkbox" name="condition" value={condition.slug} checked={selection.conditionSlugs.includes(condition.slug)} />
+                {condition.label}
+              </label>)}
+            </div>
+          </fieldset>
+          <label class="region-label" for="region">출발 지역</label>
+          <select id="region" name="region">
+            <option value="" selected={!selection.regionSlug}>지역 선택 안 함</option>
+            {groups.map(([province, regions]) => <optgroup label={province}>
+              {regions.map((region) => <option value={region.slug} selected={selection.regionSlug === region.slug}>{region.name}</option>)}
+            </optgroup>)}
+            <option value="other">목록에 없는 지역</option>
+          </select>
+          <label class="check-row platform-choice">
+            <input type="checkbox" name="platforms" checked={selection.excludePlatforms} /> 중개 앱 빼기
+          </label>
+          <p class="small" id="condition-feedback" hidden></p>
+        </form>
+      </details>
+      <div id="keep-records" class="keep-records" hidden tabindex="-1" role="group" aria-labelledby="keep-question">
+        <p id="keep-question"></p>
+        <p class="small" id="keep-extra" hidden>중개 앱 빼기를 선택하면 해당 앱이 들어 있는 장은 새로 고릅니다.</p>
+        <div class="inline-actions">
+          <button type="button" id="keep-yes" class="button primary">기록 있는 장 유지</button>
+          <button type="button" id="keep-no" class="button">모두 새로 고르기</button>
+        </div>
+      </div>
+    </aside>
+    <section class="sheet-pile" id="sheets" aria-label="견적 문의처 세 곳" tabindex="-1">
+      <p id="sheet-feedback" class="notice" hidden></p>
+      <div class="sheet-stack" id="sheet-stack" set:html={renderSheets(snapshot, state)} />
+      <div class="pile-actions inline-actions">
+        <a href={withBase('method/')}>이 선택이 나온 규칙 보기</a>
+        <a class="button primary" href="#request">이 세 곳으로 요청서 쓰기</a>
+      </div>
+    </section>
+  </div>
+  <section id="request" class="sheet workflow" aria-labelledby="request-heading" tabindex="-1">
+    <h2 id="request-heading">견적 요청서</h2>
+    <p class="small">필수 항목 네 가지를 채우면 같은 문장으로 세 곳에 물어볼 수 있습니다.</p>
+    <form id="request-form" novalidate>
+      <div class="form-grid">
+        {quoteFields.map(({ name, label, type }) => <div class="field">
+          <label for={`request-${name}`}>{label}</label>
+          <input type={type} id={`request-${name}`} name={name} required aria-describedby={`error-${name}`}
+            inputmode={name === 'sizePyeong' ? 'decimal' : undefined} maxlength={type === 'text' ? 100 : undefined} />
+          <p id={`error-${name}`} class="field-error" hidden></p>
+        </div>)}
+        {(['origin', 'destination'] as const).map((end) => <div class="field">
+          <label for={`request-${end}Floor`}>{end === 'origin' ? '출발 층수' : '도착 층수'}</label>
+          <div class="floor-input">
+            <input type="text" id={`request-${end}Floor`} name={`${end}Floor`} maxlength="12" />
+            <label class="check-row">
+              <input type="checkbox" name={`${end}Elevator`} aria-label={`${end === 'origin' ? '출발지' : '도착지'} 엘리베이터 있음`} /> 엘리베이터 있음
+            </label>
+          </div>
+        </div>)}
+      </div>
+      <fieldset class="large-items">
+        <legend>큰 짐</legend>
+        <div class="inline-actions">
+          {LARGE_ITEMS.map((item) => <label class="check-row"><input type="checkbox" name="largeItems" value={item} /> {item}</label>)}
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="request-notes">덧붙일 말</label>
+        <textarea id="request-notes" name="notes" rows="3" maxlength="1000"></textarea>
+      </div>
+      <div class="request-copy">
+        <label for="request-text">보낼 요청서 문장</label>
+        <textarea id="request-text" rows="9" maxlength="5000" placeholder="필수 항목을 채우면 여기에 문장이 생깁니다."></textarea>
+        <p id="edited-note" class="small" hidden>직접 고친 문장을 사용하고 있습니다.</p>
+        <p id="request-feedback" class="small" hidden></p>
+        <div class="inline-actions">
+          <button type="submit" class="button primary" value="copy">요청서 복사</button>
+          <button type="submit" class="button" value="share" id="share" hidden>메시지로 보내기</button>
+          <button type="submit" class="button plain" value="regenerate" id="regenerate" hidden>다시 만들기</button>
+          <a href="#compare">통화 비교표로 가기</a>
+        </div>
+      </div>
+    </form>
+  </section>
+  <Comparison state={state} />
+  <section id="decision" class="sheet workflow" aria-labelledby="decision-heading" tabindex="-1">
+    <h2 id="decision-heading">결정</h2>
+    <p id="decision-empty">세 장 또는 비교표에서 ‘이 업체로 정하기’를 누르세요.</p>
+    <div id="decision-tools" hidden>
+      <p id="decision-result" class="decision-result"></p>
+      <div class="inline-actions">
+        <button class="button primary" type="button" id="calendar-move">이사 날짜를 캘린더에 저장</button>
+        <button class="button" type="button" id="save-image">비교 결과를 이미지로 저장</button>
+      </div>
+      <p class="field-error" id="date-warning" hidden>이사 날짜를 저장하려면 <a href="#request-date">요청서의 이사 날짜</a>를 채우세요.</p>
+      <div class="inline-form visit-date">
+        <label for="visit-date">방문 견적 날짜</label>
+        <div class="inline-actions">
+          <input id="visit-date" type="date" />
+          <button class="button" id="calendar-visit" type="button" disabled>방문 견적 날짜도 저장</button>
+        </div>
+      </div>
+      <button class="button plain" type="button" id="decision-cancel">결정 취소</button>
+      <p class="small" id="decision-feedback" hidden></p>
+    </div>
+  </section>
+  <div class="mobile-request" id="mobile-request"><a class="button primary" href="#request">요청서 쓰기</a></div>
+</div>
+<script>
+  import '../scripts/app';
+</script>
