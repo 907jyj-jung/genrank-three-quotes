@@ -13,6 +13,24 @@ export const CALL_PLAN = {
   maxDetails: 6,
 } as const;
 
+/** 한 번의 수집이 재시도 없이 쓸 수 있는 최대 호출 수. */
+export const MAX_PLANNED_CALLS = CALL_PLAN.runs + CALL_PLAN.questions + CALL_PLAN.graph + CALL_PLAN.regions +
+  CALL_PLAN.nationalResults + CALL_PLAN.regionalResults + CALL_PLAN.maxDetails;
+
+const DAY = 86_400_000;
+const KST = 9 * 3_600_000;
+
+/** 한국 시간 기준 ISO 주(예: 2026-W53). */
+export function isoWeek(date: Date): string {
+  const local = new Date(date.getTime() + KST);
+  const day = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate());
+  const weekday = (new Date(day).getUTCDay() + 6) % 7;
+  const thursday = new Date(day + (3 - weekday) * DAY);
+  const year = thursday.getUTCFullYear();
+  const week = Math.floor((thursday.getTime() - Date.UTC(year, 0, 1)) / DAY / 7) + 1;
+  return `${year}-W${String(week).padStart(2, '0')}`;
+}
+
 export function monthlyBudget(weekly = WEEKLY_CAP) {
   const estimated = weekly * 43 / 10;
   const fiveWeeks = weekly * 5;

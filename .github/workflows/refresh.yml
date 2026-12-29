@@ -53,6 +53,10 @@ jobs:
           FORCE: ${{ inputs.force && 'true' || 'false' }}
         shell: bash
         run: |
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::Collect only from main"
+            exit 1
+          fi
           args=()
           if [[ "$FORCE" == "true" ]]; then args+=(--force); fi
           status=0
@@ -67,16 +71,24 @@ jobs:
           else
             echo "updated=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Commit snapshot
-        if: steps.collect.outputs.updated == 'true'
+      - name: Commit snapshot and usage
+        if: always() && steps.collect.outcome != 'skipped' && github.event_name != 'push' && github.ref == 'refs/heads/main'
+        env:
+          COLLECTED: ${{ steps.collect.outputs.updated }}
         shell: bash
         run: |
-          if git diff --quiet -- data/snapshot.json; then exit 0; fi
+          if [[ "$COLLECTED" != "true" ]]; then git checkout -- data/snapshot.json; fi
+          git add -- data/usage.json data/snapshot.json
+          if git diff --cached --quiet; then exit 0; fi
           git config user.name '907jyj-jung'
           git config user.email '261475905+907jyj-jung@users.noreply.github.com'
-          git add -- data/snapshot.json
-          git commit -m 'Refresh GenRank snapshot'
-          git push origin HEAD:main
+          git commit -m 'Record GenRank usage and refresh snapshot'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main || { git rebase --abort; exit 1; }
+          done
+          echo "::error::Could not save data/usage.json"
+          exit 1
       - run: npm test
       - run: npm run build
       - run: npm run check:secrets

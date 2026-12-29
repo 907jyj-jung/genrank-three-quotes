@@ -3,7 +3,8 @@ import { appendFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/prom
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { z } from 'zod';
-import { BUDGET_EXIT_CODE, CALL_PLAN, WEEKLY_CAP, monthlyBudget } from '../src/lib/budget';
+import { BUDGET_EXIT_CODE, CALL_PLAN, MAX_PLANNED_CALLS, WEEKLY_CAP, isoWeek, monthlyBudget } from '../src/lib/budget';
+import { readUsage, usedIn, withUsage } from './usage';
 import { snapshotSchema, type Snapshot } from '../src/lib/schema';
 import {
   detailSchema, graphSchema, questionsSchema, regionsSchema, resultsSchema, runsSchema,
@@ -24,6 +25,7 @@ type Options = {
   force?: boolean;
   snapshotPath?: string;
   fixturePath?: string;
+  usagePath?: string;
   client?: GenRankClient;
   now?: () => Date;
   report?: (message: string) => void | Promise<void>;
@@ -87,16 +89,30 @@ export async function collectSnapshot({
   force = false,
   snapshotPath = dataPath,
   fixturePath = fixturesPath,
+  usagePath = join(dirname(snapshotPath), 'usage.json'),
   client: suppliedClient,
   now = () => new Date(),
   report = () => {},
 }: Options = {}) {
   const mode = apiKey && !fixtureMode ? 'live' : 'fixture';
-  const client = mode === 'live' && apiKey ? suppliedClient ?? createGenRankClient({ apiKey }) : undefined;
+  const live = mode === 'live' && apiKey ? apiKey : undefined;
   const reportSafe = (message: string) => report(redact(message, apiKey));
   let status = '수집 실패';
+  let client: GenRankClient | undefined;
+  let ledger: { week: string; before: Awaited<ReturnType<typeof readUsage>> } | undefined;
   try {
     const previous = await readPrevious(snapshotPath);
+    if (live) {
+      const started = now();
+      const week = isoWeek(started);
+      const before = await readUsage(usagePath);
+      const remaining = WEEKLY_CAP - usedIn(before, week);
+      if (remaining < MAX_PLANNED_CALLS) throw new BudgetExceededError();
+      client = suppliedClient ?? createGenRankClient({ apiKey: live, cap: remaining });
+      // Reserve the rest of the week up front so a killed run cannot lose its count.
+      await atomicWrite(usagePath, withUsage(before, week, remaining, started, true));
+      ledger = { week, before };
+    }
     let built: ReturnType<typeof buildSnapshot>;
 
     if (!client) {
@@ -179,18 +195,24 @@ export async function collectSnapshot({
     if (error instanceof BudgetExceededError) status = '주간 호출 예산 초과';
     throw error;
   } finally {
+    let weekly = 0;
+    if (ledger && client) {
+      weekly = usedIn(ledger.before, ledger.week) + client.used;
+      await atomicWrite(usagePath, withUsage(ledger.before, ledger.week, client.used, now(), true));
+    }
     const monthly = monthlyBudget();
-    await reportSafe(`${status} · ${mode} · 주간 ${client?.used ?? 0}/${WEEKLY_CAP}건 · 월평균 상한 ${monthly.estimated}건 · 5주 상한 ${monthly.fiveWeeks}건`);
+    await reportSafe(`${status} · ${mode} · 이번 실행 ${client?.used ?? 0}건 · 주간 누적 ${ledger?.week ?? '-'} ${weekly}/${WEEKLY_CAP}건 · 월평균 상한 ${monthly.estimated}건 · 5주 상한 ${monthly.fiveWeeks}건`);
   }
 }
 
-async function main() {
+export async function runCli(snapshotPath = dataPath) {
   const apiKey = process.env.GENRANK_API_KEY?.trim() || undefined;
   const summary = process.env.GITHUB_STEP_SUMMARY;
   const args = new Set(process.argv.slice(2));
   try {
     await collectSnapshot({
       apiKey,
+      snapshotPath,
       fixtureMode: args.has('--fixtures'),
       force: args.has('--force'),
       report: async (message) => {
@@ -211,4 +233,4 @@ async function main() {
   }
 }
 
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) await main();
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) await runCli();

@@ -220,6 +220,7 @@ describe('snapshot collection', () => {
     const refreshedClient = clientWith(fakeFetch);
     const refreshed = await collectSnapshot({
       snapshotPath: path, apiKey: 'fake-test-key', client: refreshedClient, force: true,
+      now: () => new Date(Date.now() + 8 * 86_400_000),
     });
     expect(refreshedClient.used).toBe(50);
     expect(Object.values(refreshed.snapshot!.entities).filter((entity) => entity.detailsAt === original.weekStart)).toHaveLength(6);
