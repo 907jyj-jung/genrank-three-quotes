@@ -71,6 +71,13 @@ async function screenshot(page, name, anchor) {
   await page.screenshot({ path: join(captures, `${name}.png`), animations: 'disabled' });
 }
 
+async function at1280(page, capture) {
+  const previous = page.viewportSize();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await capture();
+  await page.setViewportSize(previous);
+}
+
 async function screenshotRequest(page, width) {
   const request = page.locator('#request');
   await request.evaluate((node) => node.scrollIntoView());
@@ -152,6 +159,10 @@ try {
   page.setDefaultTimeout(7000);
   await ready(page);
   await screenshot(page, 'home-1440');
+  await at1280(page, async () => { await overflow(page, '홈 1280'); await screenshot(page, 'home-1280'); });
+  const icon = await page.locator('link[rel="icon"]').getAttribute('href');
+  assert.equal(icon, `${base}favicon.svg`);
+  assert.equal((await page.request.get(new URL(icon, url).href)).status(), 200);
   await axe(page, '홈 1440');
   await checkSheets(page);
 
@@ -242,6 +253,7 @@ try {
   await page.getByRole('checkbox', { name: '침대' }).check();
   await page.fill('#request-notes', '토요일 오전 이사가 가능한지 알려 주세요.');
   await screenshotRequest(page, 1440);
+  await at1280(page, async () => { await overflow(page, '요청서 1280'); await screenshotRequest(page, 1280); });
   const savedRequest = await page.evaluate(() => localStorage.getItem('quote3.v1'));
   await mobile.evaluate((saved) => localStorage.setItem('quote3.v1', saved), savedRequest);
   await mobile.reload();
@@ -273,6 +285,7 @@ try {
   await page.getByRole('button', { name: '기록 있는 장 유지' }).click();
   assert.equal(await page.locator('#call-0-baseAmount').inputValue(), '850,000');
   await screenshot(page, 'compare-1440', '#compare');
+  await at1280(page, async () => { await overflow(page, '비교표 1280'); await screenshot(page, 'compare-1280', '#compare'); });
 
   const savedComparison = await page.evaluate(() => localStorage.getItem('quote3.v1'));
   await mobile.evaluate((saved) => localStorage.setItem('quote3.v1', saved), savedComparison);
@@ -297,6 +310,7 @@ try {
   const png = await receive(page, '#save-image');
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1080, 1350]);
   await screenshot(page, 'decision-1440', '#decision');
+  await at1280(page, async () => { await overflow(page, '결정 1280'); await screenshot(page, 'decision-1280', '#decision'); });
   await page.goto(url);
   await page.waitForURL('**/#decision');
   assert.equal(await page.locator('#visit-date').inputValue(), '2027-01-15');

@@ -1,13 +1,13 @@
 # 화면 확인
 
-정적 빌드를 Chromium에서 열어 데스크톱 1440px과 모바일 390px을 확인했습니다.
+정적 빌드를 Chromium에서 열어 데스크톱 1440px, 1280px과 모바일 390px을 확인했습니다.
 
-| 화면 | 데스크톱 | 모바일 |
-| --- | --- | --- |
-| 처음 화면 | [1440px](home-1440.png), [키보드 포커스](focus-1440.png) | [390px](home-390.png) |
-| 견적 요청서 | [1440px](request-1440.png) | [390px](request-390.png) |
-| 통화 비교표 | [1440px](compare-1440.png) | [390px](compare-390.png) |
-| 결정 | [1440px](decision-1440.png) | [390px](decision-390.png), [결정 테이프](tape-390.png) |
+| 화면 | 데스크톱 | 비교 1280px | 모바일 |
+| --- | --- | --- | --- |
+| 처음 화면 | [1440px](home-1440.png), [키보드 포커스](focus-1440.png) | [1280px](home-1280.png) | [390px](home-390.png) |
+| 견적 요청서 | [1440px](request-1440.png) | [1280px](request-1280.png) | [390px](request-390.png) |
+| 통화 비교표 | [1440px](compare-1440.png) | [1280px](compare-1280.png) | [390px](compare-390.png) |
+| 결정 | [1440px](decision-1440.png) | [1280px](decision-1280.png) | [390px](decision-390.png), [결정 테이프](tape-390.png) |
 
 ## Anti-slop 점검
 
