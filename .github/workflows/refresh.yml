@@ -1,0 +1,96 @@
+name: Refresh and deploy
+
+on:
+  schedule:
+    - cron: '17 1 * * 2'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Collect again for the current measurement week
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'data/**'
+      - 'scripts/**'
+      - 'astro.config.mjs'
+      - 'tsconfig.json'
+      - 'package*.json'
+      - '.github/workflows/refresh.yml'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: genrank-pages
+  cancel-in-progress: false
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Collect weekly snapshot
+        id: collect
+        if: github.event_name != 'push'
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+          FORCE: ${{ inputs.force && 'true' || 'false' }}
+        shell: bash
+        run: |
+          args=()
+          if [[ "$FORCE" == "true" ]]; then args+=(--force); fi
+          status=0
+          npm run collect -- "${args[@]}" || status=$?
+          if [[ "$status" -eq 42 ]]; then
+            echo "::error::Weekly collection budget exceeded"
+            exit "$status"
+          fi
+          if [[ "$status" -ne 0 ]]; then
+            echo "::warning::Collection failed. Building the existing snapshot."
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Commit snapshot
+        if: steps.collect.outputs.updated == 'true'
+        shell: bash
+        run: |
+          if git diff --quiet -- data/snapshot.json; then exit 0; fi
+          git config user.name '907jyj-jung'
+          git config user.email '261475905+907jyj-jung@users.noreply.github.com'
+          git add -- data/snapshot.json
+          git commit -m 'Refresh GenRank snapshot'
+          git push origin HEAD:main
+      - run: npm test
+      - run: npm run build
+      - run: npm run check:secrets
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

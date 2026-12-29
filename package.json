@@ -1,0 +1,29 @@
+{
+  "name": "genrank-three-quotes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "npm run copy:snapshot && astro dev",
+    "copy:snapshot": "node scripts/copy-snapshot.mjs",
+    "build": "npm run copy:snapshot && astro build",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "collect": "tsx scripts/collect.ts",
+    "check:secrets": "node scripts/check-secrets.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.6.0",
+    "astro": "^5.18.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

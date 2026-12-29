@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env*
+!.env.example
+/public/data/snapshot.json
+/data/.snapshot-*.tmp
+coverage/
+*.tsbuildinfo
+npm-debug.log*
