@@ -1,0 +1,373 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdir, readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+
+const project = fileURLToPath(new URL('../', import.meta.url));
+const captures = join(project, 'docs/design');
+const base = '/genrank-three-quotes/';
+const localUrl = `http://127.0.0.1:4328${base}`;
+const url = process.env.QUOTE3_SMOKE_URL ?? localUrl;
+const snapshot = JSON.parse(await readFile(join(project, 'data/snapshot.json'), 'utf8'));
+const require = createRequire(import.meta.url);
+const axePath = require.resolve('axe-core/axe.min.js');
+const faults = [];
+let server;
+let browser;
+
+function monitor(page, { expectedFailure } = {}) {
+  page.on('console', (message) => {
+    if (message.type() === 'error' && !expectedFailure?.(message)) faults.push(message.text());
+  });
+  page.on('pageerror', (error) => faults.push(error.message));
+  page.on('request', (request) => {
+    const address = new URL(request.url());
+    if (address.hostname.endsWith('genrank.com') && address.pathname.startsWith('/api/')) {
+      faults.push(`GenRank API: ${address.pathname}`);
+    }
+  });
+  return page;
+}
+
+async function ready(page) {
+  await Promise.all([
+    page.waitForResponse((response) => response.url().endsWith('/data/snapshot.json')),
+    page.goto(url),
+  ]);
+  await page.evaluate(() => document.fonts.ready);
+}
+
+async function axe(page, name) {
+  if (!await page.evaluate(() => !!window.axe)) await page.addScriptTag({ path: axePath });
+  const violations = await page.evaluate(async () => (await window.axe.run()).violations.map(({ id, impact, nodes }) => ({
+    id, impact, targets: nodes.map(({ target }) => target),
+  })));
+  const serious = violations.filter(({ impact }) => impact === 'critical' || impact === 'serious');
+  assert.deepEqual(serious, [], `${name} accessibility`);
+  console.log(`${name} axe: critical/serious 0`);
+}
+
+async function overflow(page, name) {
+  const result = await page.evaluate(() => ({
+    width: document.scrollingElement.scrollWidth,
+    viewport: document.documentElement.clientWidth,
+    elements: Array.from(document.querySelectorAll('body *')).filter((node) => {
+      const rect = node.getBoundingClientRect();
+      if (!rect.width || !rect.height || node.classList.contains('visually-hidden') || node.id === 'condition-summary') return false;
+      return rect.left < -1 || rect.right > document.documentElement.clientWidth + 1;
+    }).map((node) => node.id ? `#${node.id}` : `${node.tagName.toLowerCase()}.${Array.from(node.classList).join('.')}`),
+  }));
+  console.log(`${name} 가로 폭 ${result.width}/${result.viewport}, 넘침 요소 ${JSON.stringify(result.elements)}`);
+  assert.ok(result.width <= result.viewport, name);
+  assert.deepEqual(result.elements, [], name);
+}
+
+async function screenshot(page, name, anchor) {
+  if (anchor) await page.locator(anchor).evaluate((node) => node.scrollIntoView());
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: join(captures, `${name}.png`), animations: 'disabled' });
+}
+
+async function screenshotRequest(page, width) {
+  const request = page.locator('#request');
+  await request.evaluate((node) => node.scrollIntoView());
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('#mobile-request').waitFor({ state: 'hidden' });
+  const box = await request.evaluate((node) => {
+    const rect = node.getBoundingClientRect();
+    return { y: Math.floor(rect.top + window.scrollY) - 12, height: Math.ceil(rect.height) + 24 };
+  });
+  await page.screenshot({
+    path: join(captures, `request-${width}.png`), fullPage: true, animations: 'disabled',
+    clip: { x: 0, width, ...box },
+  });
+}
+
+async function tabTo(page, control) {
+  for (let i = 0; i < 60; i++) {
+    await page.keyboard.press('Tab');
+    if (await control.evaluate((node) => node === document.activeElement)) return;
+  }
+  assert.fail(`Tab did not reach ${control}`);
+}
+
+async function checkSheets(page) {
+  const { gaps, shortControls, wrappedRows } = await page.locator('#sheet-stack').evaluate((stack) => {
+    const cards = [...stack.querySelectorAll('article')].map((card) => card.getBoundingClientRect());
+    const controls = [...stack.querySelectorAll('.sheet-tools :is(button, a, summary)')]
+      .filter((control) => control.getClientRects().length);
+    const rows = [...stack.querySelectorAll('.sheet-contact, .sheet-actions')];
+    return {
+      gaps: cards.slice(1).map((card, index) => card.top - cards[index].bottom),
+      shortControls: controls.filter((control) => control.getBoundingClientRect().height < 44).map((control) => control.textContent),
+      wrappedRows: rows.filter((row) => new Set([...row.children].map((child) => child.getBoundingClientRect().top)).size > 1)
+        .map((row) => row.textContent.trim()),
+    };
+  });
+  assert.deepEqual(gaps, [10, 10], 'sheet spacing');
+  assert.deepEqual(shortControls, [], '44px sheet controls');
+  assert.deepEqual(wrappedRows, [], 'contact and edit rows');
+}
+
+async function receive(page, control) {
+  const [download] = await Promise.all([page.waitForEvent('download'), page.locator(control).click()]);
+  return readFile(await download.path());
+}
+
+try {
+  if (!process.env.QUOTE3_SMOKE_URL) {
+    server = spawn(process.execPath, [join(project, 'node_modules/astro/astro.js'), 'preview',
+      '--host', '127.0.0.1', '--port', '4328'], { cwd: project, stdio: 'inherit', env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' } });
+    for (let attempt = 0; ; attempt++) {
+      const response = await fetch(url).catch(() => null);
+      if (response?.ok) break;
+      assert.ok(attempt < 50 && server.exitCode === null, 'Astro preview failed to start');
+      await new Promise((resolve) => setTimeout(resolve, 200));
+    }
+  }
+  await mkdir(captures, { recursive: true });
+  browser = await chromium.launch({ headless: true });
+  const noJs = await browser.newContext({ javaScriptEnabled: false });
+  const staticPage = monitor(await noJs.newPage());
+  for (const path of ['', `move/${snapshot.conditions[0].slug}/`, 'area/busan/']) {
+    await staticPage.goto(new URL(path, url).href);
+    assert.equal(await staticPage.locator('article[data-card]').count(), 3);
+    assert.equal(await staticPage.locator('article[data-card]').filter({ hasText: '최근 4주 답변' }).count(), 3);
+    assert.equal(await staticPage.locator('html').getAttribute('lang'), 'ko');
+    const og = await staticPage.locator('meta[property="og:image"]').getAttribute('content');
+    const response = await fetch(new URL(new URL(og).pathname, url));
+    assert.equal(response.status, 200);
+    const image = Buffer.from(await response.arrayBuffer());
+    assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630]);
+  }
+  assert.match(await staticPage.locator('article[data-card="2"]').innerText(), /부산/);
+  await noJs.close();
+
+  const desktop = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', locale: 'ko-KR' });
+  await desktop.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const page = monitor(await desktop.newPage());
+  page.setDefaultTimeout(7000);
+  await ready(page);
+  await screenshot(page, 'home-1440');
+  await axe(page, '홈 1440');
+  await checkSheets(page);
+
+  const keyboardContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+  const keyboard = monitor(await keyboardContext.newPage());
+  await ready(keyboard);
+  const conditionId = await keyboard.locator('[name="condition"]:not(:checked)').first().getAttribute('value');
+  const condition = keyboard.getByRole('checkbox', { name: snapshot.conditions.find(({ slug }) => slug === conditionId).label, exact: true });
+  const choice = condition.locator('..');
+  await tabTo(keyboard, condition);
+  await keyboard.keyboard.press('Space');
+  assert.equal(await choice.locator('input').isChecked(), true);
+  assert.equal(await choice.evaluate((label) => getComputedStyle(label).outlineWidth), '3px');
+  await screenshot(keyboard, 'focus-1440');
+  const firstCard = keyboard.locator('[data-card="0"]');
+  const chosenName = await firstCard.locator('h3').innerText();
+  await tabTo(keyboard, firstCard.getByRole('button', { name: '이 업체로 정하기' }));
+  await keyboard.keyboard.press('Enter');
+  assert.ok((await keyboard.locator('#decision-result').innerText()).includes(chosenName));
+  const tape = firstCard.locator('.decision-tape');
+  assert.equal(await firstCard.evaluate((card) => card.classList.contains('animate-tape')), true);
+  assert.equal(await tape.evaluate((element) => getComputedStyle(element).animationName), 'none');
+  await keyboardContext.close();
+
+  const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, locale: 'ko-KR' });
+  const mobile = monitor(await mobileContext.newPage());
+  mobile.setDefaultTimeout(7000);
+  await ready(mobile);
+  assert.equal(await mobile.locator('#condition-details').getAttribute('open'), null);
+  await overflow(mobile, '홈 390');
+  await screenshot(mobile, 'home-390');
+  await axe(mobile, '홈 390');
+  await checkSheets(mobile);
+
+  const detailPath = await mobile.getByRole('link', { name: '업체 기록', exact: true }).first().getAttribute('href');
+  const detail = monitor(await mobileContext.newPage());
+  const staleAt = Date.parse(snapshot.weekStart) + 14 * 86_400_000 - 9 * 3_600_000;
+  for (const [name, path] of [['mover', detailPath], ['method', 'method/']]) {
+    await detail.clock.setFixedTime(staleAt - 1);
+    await detail.goto(new URL(path, url).href);
+    await detail.evaluate(() => document.fonts.ready);
+    assert.equal(await detail.locator('[data-stale]').isVisible(), false, `${name} before KST cutoff`);
+    await overflow(detail, `${name} 390`);
+    await detail.clock.setFixedTime(staleAt);
+    await detail.reload();
+    await detail.locator('[data-stale]').waitFor({ state: 'visible' });
+    assert.ok((await detail.locator('[data-stale]').innerText()).includes(snapshot.weekStart));
+  }
+  await detail.close();
+
+  const conditions = page.locator('[name="condition"]');
+  await conditions.nth(0).check();
+  await conditions.nth(2).check();
+  assert.equal(await conditions.nth(1).isChecked(), false);
+  assert.match(await page.locator('#condition-feedback').innerText(), /해제했습니다/);
+  await page.selectOption('#region', 'other');
+  assert.match(await page.locator('[data-card="2"]').innerText(), /세 곳 모두 전국 기록/);
+  await page.selectOption('#region', 'busan');
+
+  const sheet = page.locator('[data-card="0"]');
+  const initial = await sheet.locator('h3').innerText();
+  await sheet.getByRole('button', { name: '업체 바꾸기' }).click();
+  assert.notEqual(await sheet.locator('h3').innerText(), initial);
+  const manual = page.locator('[data-card="1"]');
+  await manual.getByRole('button', { name: '직접 넣기' }).click();
+  await manual.locator('[name="name"]').fill(await sheet.locator('h3').innerText());
+  await manual.getByRole('button', { name: '넣기', exact: true }).click();
+  assert.match(await manual.locator('[data-card-status]').innerText(), /이미/);
+  await manual.locator('[name="name"]').fill('우리동네 이사');
+  await manual.getByRole('button', { name: '넣기', exact: true }).click();
+  assert.match(await manual.innerText(), /직접 넣은 업체/);
+  await manual.locator('summary').click();
+  await manual.locator('input[type="tel"]').fill('02-123-4567');
+  await manual.getByRole('button', { name: '번호 저장' }).click();
+  assert.equal(await manual.getByRole('link', { name: '전화 걸기' }).getAttribute('href'), 'tel:021234567');
+
+  await page.getByRole('link', { name: '이 세 곳으로 요청서 쓰기' }).click();
+  await page.getByRole('button', { name: '요청서 복사' }).click();
+  assert.equal(await page.locator('#request-form [aria-invalid="true"]').count(), 4);
+  await page.fill('#request-date', '2027-02-06');
+  await page.fill('#request-origin', '부산 수영구');
+  await page.fill('#request-destination', '부산 해운대구');
+  await page.fill('#request-sizePyeong', '18');
+  await page.fill('#request-originFloor', '3');
+  await page.fill('#request-destinationFloor', '12');
+  await page.getByRole('checkbox', { name: '도착지 엘리베이터 있음' }).check();
+  await page.getByRole('checkbox', { name: '냉장고' }).check();
+  await page.getByRole('checkbox', { name: '침대' }).check();
+  await page.fill('#request-notes', '토요일 오전 이사가 가능한지 알려 주세요.');
+  await screenshotRequest(page, 1440);
+  const savedRequest = await page.evaluate(() => localStorage.getItem('quote3.v1'));
+  await mobile.evaluate((saved) => localStorage.setItem('quote3.v1', saved), savedRequest);
+  await mobile.reload();
+  assert.equal(await mobile.locator('#request-sizePyeong').inputValue(), '18');
+  await overflow(mobile, '요청서 390');
+  await screenshotRequest(mobile, 390);
+  await page.getByRole('button', { name: '요청서 복사' }).click();
+  await page.waitForFunction(() => document.querySelector('#request-feedback')?.textContent.includes('복사했습니다'));
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /작업 인원/);
+  await page.fill('#request-text', '직접 고친 견적 요청서');
+  await page.fill('#request-sizePyeong', '20');
+  assert.equal(await page.locator('#request-text').inputValue(), '직접 고친 견적 요청서');
+  await page.getByRole('button', { name: '다시 만들기' }).click();
+  assert.match(await page.locator('#request-text').inputValue(), /20평/);
+
+  await page.getByRole('link', { name: '통화 비교표로 가기' }).click();
+  const baseAmount = page.locator('#call-0-baseAmount');
+  await baseAmount.pressSequentially('850000');
+  assert.equal(await baseAmount.inputValue(), '850,000');
+  assert.equal(await baseAmount.evaluate((input) => input.selectionStart), 7);
+  assert.equal(await page.locator('.comparison-desktop [data-total="0"]').innerText(), '아직 없음');
+  await page.fill('#call-0-additionalAmount', '150000');
+  await page.fill('#call-0-crew', '4');
+  await page.fill('#call-0-extras', '사다리차 사용');
+  await page.fill('#call-1-baseAmount', '1100000');
+  await page.locator('.comparison-desktop [data-call="noExtra"][data-slot="1"]').check();
+  assert.match(await page.locator('.comparison-desktop [data-total="1"]').innerText(), /가장 낮은 금액보다 100,000원 높습니다/);
+  await page.selectOption('#region', 'gg-ilsan');
+  await page.getByRole('button', { name: '기록 있는 장 유지' }).click();
+  assert.equal(await page.locator('#call-0-baseAmount').inputValue(), '850,000');
+  await screenshot(page, 'compare-1440', '#compare');
+
+  const savedComparison = await page.evaluate(() => localStorage.getItem('quote3.v1'));
+  await mobile.evaluate((saved) => localStorage.setItem('quote3.v1', saved), savedComparison);
+  await mobile.reload();
+  await mobile.locator('.call-details').first().locator('summary').click();
+  assert.equal(await mobile.locator('#call-0-baseAmount').inputValue(), '850,000');
+  await overflow(mobile, '비교표 390');
+  await screenshot(mobile, 'compare-390', '#compare');
+  await mobile.locator('#request').evaluate((element) => element.scrollIntoView());
+  await mobile.waitForFunction(() => document.querySelector('#mobile-request').hidden);
+  await axe(mobile, '비교표 390');
+
+  await page.locator('[data-compare-decide="1"]').click();
+  assert.match(await page.locator('#decision-result').innerText(), /우리동네 이사로 정했습니다/);
+  assert.equal(await page.locator('.decision-tape').count(), 1);
+  assert.equal(await page.locator('.decision-tape').evaluate((element) => getComputedStyle(element).animationName), 'none');
+  const ics = await receive(page, '#calendar-move');
+  assert.match(ics.toString(), /DTSTART;VALUE=DATE:20270206/);
+  assert.match(ics.toString(), /02-123-4567/);
+  await page.fill('#visit-date', '2027-01-15');
+  assert.match((await receive(page, '#calendar-visit')).toString(), /DTSTART;VALUE=DATE:20270115/);
+  const png = await receive(page, '#save-image');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1080, 1350]);
+  await screenshot(page, 'decision-1440', '#decision');
+  await page.goto(url);
+  await page.waitForURL('**/#decision');
+  assert.equal(await page.locator('#visit-date').inputValue(), '2027-01-15');
+  assert.equal(await page.locator('#request-sizePyeong').inputValue(), '20');
+  assert.equal(await page.locator('#region').inputValue(), 'gg-ilsan');
+
+  const savedDecision = await page.evaluate(() => localStorage.getItem('quote3.v1'));
+  await mobile.evaluate((saved) => localStorage.setItem('quote3.v1', saved), savedDecision);
+  await mobile.goto(url);
+  await mobile.waitForURL('**/#decision');
+  await overflow(mobile, '결정 390');
+  await screenshot(mobile, 'decision-390', '#decision');
+  await screenshot(mobile, 'tape-390', '[data-card="1"]');
+  await axe(mobile, '결정 390');
+  await mobile.getByRole('button', { name: '결정 취소' }).click();
+  assert.equal(await mobile.locator('.decision-tape').count(), 0);
+
+  await page.goto(new URL('area/busan/', url).href);
+  assert.equal(await page.locator('#region').inputValue(), 'busan');
+  assert.equal(await page.locator('#keep-records').isVisible(), true);
+  assert.match(await page.locator('[data-card="2"]').innerText(), /부산/);
+  await page.getByRole('button', { name: '모두 새로 고르기' }).click();
+  assert.equal(await page.locator('#call-0-baseAmount').inputValue(), '');
+  const recovery = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const snapshotUrl = new URL('data/snapshot.json', url).href;
+  let expectedAbort = false;
+  const errorPage = monitor(await recovery.newPage(), {
+    expectedFailure: (message) => expectedAbort && message.location().url === snapshotUrl &&
+      message.text().endsWith('net::ERR_CONNECTION_RESET'),
+  });
+  const saved = JSON.parse(savedDecision);
+  const disappeared = saved.cards.find((card) => card?.source !== 'manual' && card?.id);
+  assert.ok(disappeared?.id, 'there is a saved snapshot entity');
+  await errorPage.addInitScript((value) => { localStorage.setItem('quote3.v1', value); }, savedDecision);
+  const routeMatcher = '**/data/snapshot.json';
+  await errorPage.route(routeMatcher, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+    expectedAbort = true;
+    await route.abort('connectionreset');
+  }, { times: 1 });
+  await errorPage.goto(url);
+  await errorPage.getByText('최신 문의처 기록을 불러오고 있습니다.', { exact: true }).waitFor({ state: 'visible' });
+  await errorPage.getByRole('button', { name: '다시 불러오기' }).waitFor({ state: 'visible' });
+  assert.equal(await errorPage.locator('article[data-card]').count(), 3);
+  expectedAbort = false;
+  await errorPage.route(routeMatcher, async (route) => {
+    const updated = structuredClone(snapshot);
+    updated.weekStart = '2020-01-05';
+    delete updated.entities[disappeared.id];
+    await route.fulfill({ json: updated });
+  });
+  await errorPage.getByRole('button', { name: '다시 불러오기' }).click();
+  await errorPage.getByText('이번 주 기록에는 없는 업체입니다', { exact: true }).waitFor({ state: 'attached' });
+  assert.match(await errorPage.locator('[data-stale]').innerText(), /2020-01-05 주/);
+  assert.ok((await errorPage.locator('article[data-card] h3').allTextContents()).includes(disappeared.name));
+  await recovery.close();
+
+  const isolated = await browser.newContext();
+  const noStorage = monitor(await isolated.newPage());
+  await noStorage.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('disabled', 'SecurityError'); } });
+  });
+  await ready(noStorage);
+  assert.equal(await noStorage.locator('#storage-warning').isVisible(), true);
+  await noStorage.selectOption('#region', 'other');
+  assert.match(await noStorage.locator('[data-card="2"]').innerText(), /전국 기록에서 골랐습니다/);
+  await isolated.close();
+
+  assert.deepEqual(faults, [], 'browser console, JavaScript and network');
+  console.log('스모크 통과: 정적 HTML, 키보드 조작, 요청서와 비교표, 결정과 다운로드, 스냅샷 재시도, 측정 경고, 접근성');
+} finally {
+  await browser?.close();
+  server?.kill();
+}
