@@ -42,6 +42,18 @@ describe('snapshot collection', () => {
     if (shipped.mode === 'fixture') expect(shipped).toEqual(original);
   });
 
+  it('keeps ranking fields out of the committed fixtures', async () => {
+    const forbidden = new Set(['rank', 'score', 'mean_rank', 'previous_rank', 'response_text']);
+    const find = (value: unknown): string[] => {
+      if (Array.isArray(value)) return value.flatMap(find);
+      if (!value || typeof value !== 'object') return [];
+      return Object.entries(value).flatMap(([key, child]) => [...(forbidden.has(key) ? [key] : []), ...find(child)]);
+    };
+    for (const name of ['questions', 'regions', 'graph', 'results-national', 'results-regional']) {
+      expect(find(await fixture(name)), name).toEqual([]);
+    }
+  });
+
   it('filters retired and regional questions and reports unknown active slugs', async () => {
     const { questions } = await inputs();
     const result = activeNationalQuestions([

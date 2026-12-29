@@ -8,3 +8,4 @@ dist/
 coverage/
 *.tsbuildinfo
 npm-debug.log*
+/fixtures-raw/
