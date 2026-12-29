@@ -54,6 +54,17 @@ describe('snapshot collection', () => {
     }
   });
 
+  it('removes promotional suffixes from display names', async () => {
+    const input = await inputs();
+    const region = original.regions[0];
+    const [id] = Object.keys(region.mentions);
+    const base = '영구크린 테스트점';
+    const results = input.results.map((result) => result.question.slug !== region.questionSlug ? result : {
+      ...result, entities: result.entities.map((entity) => entity.id === id ? { ...entity, name: `${base} 알쓸신잡` } : entity),
+    });
+    expect(buildSnapshot({ ...input, results }).snapshot.entities[id]).toMatchObject({ name: `${base} 알쓸신잡`, displayName: base });
+  });
+
   it('filters retired and regional questions and reports unknown active slugs', async () => {
     const { questions } = await inputs();
     const result = activeNationalQuestions([
@@ -119,8 +130,7 @@ describe('snapshot collection', () => {
     expect(Buffer.byteLength(first)).toBeLessThan(500_000);
     expect(Object.values(original.entities).every(({ sources }) => sources.length <= 3 &&
       sources.every(({ domain }) => !/(^|\.)genrank\.com$/.test(domain)))).toBe(true);
-    expect(Object.values(original.entities).some(({ name, displayName }) =>
-      name.endsWith('알쓸신잡') && !displayName.endsWith('알쓸신잡'))).toBe(true);
+    expect(Object.values(original.entities).some(({ displayName }) => displayName.endsWith('알쓸신잡'))).toBe(false);
     expect(Object.values(original.entities).some(({ name }) => name === '현대해운')).toBe(false);
     expect(neverFetch).not.toHaveBeenCalled();
   });

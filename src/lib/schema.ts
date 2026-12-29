@@ -1,6 +1,8 @@
 import { z } from 'zod';
 
-export const kindSchema = z.enum(['mover', 'platform', 'exclude']);
+export const kindSchema = z.enum(['mover', 'platform', 'exclude', 'unreviewed']);
+export const reviewedKindSchema = z.enum(['mover', 'platform', 'exclude']);
+export const isCandidateKind = (kind: z.infer<typeof kindSchema>) => kind === 'mover' || kind === 'platform';
 
 export function httpUrl(value: string | null | undefined): string | null {
   if (!value) return null;

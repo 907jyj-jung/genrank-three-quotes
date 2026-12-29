@@ -177,7 +177,7 @@ export async function collectSnapshot({
       built = buildSnapshot({ ...input, details, redirects, gone });
     }
 
-    const { snapshot, unknownQuestions, unclassified } = built;
+    const { snapshot, unknownQuestions, unreviewed } = built;
     validateSnapshot(snapshot);
     const serialized = JSON.stringify(snapshot, null, 2) + '\n';
     if (containsSecret(serialized, apiKey)) throw new Error('스냅샷에 비밀 값으로 보이는 문자열이 있습니다.');
@@ -189,7 +189,7 @@ export async function collectSnapshot({
     await atomicWrite(snapshotPath, serialized);
     status = `${snapshot.weekStart} 주 스냅샷 생성 · 국내 ${snapshot.conditions.length} · 지역 ${snapshot.regions.length} · 업체 ${Object.keys(snapshot.entities).length}`;
     if (unknownQuestions.length) await reportSafe(`매핑되지 않은 활성 질문 · ${unknownQuestions.map((slug) => JSON.stringify(slug)).join(', ')}`);
-    if (unclassified.length) await reportSafe(`미분류 이름 ${unclassified.length}개\n${unclassified.map(([id, name]) => `    ${id} ${JSON.stringify(name)}`).join('\n')}`);
+    if (unreviewed.length) await reportSafe(`검토하지 않은 업체(unreviewed) ${unreviewed.length}곳을 후보에서 뺐습니다\n${unreviewed.map(([id, name]) => `    ${id} ${JSON.stringify(name)}`).join('\n')}`);
     return { status: 'written', snapshot } as const;
   } catch (error) {
     if (error instanceof BudgetExceededError) status = '주간 호출 예산 초과';

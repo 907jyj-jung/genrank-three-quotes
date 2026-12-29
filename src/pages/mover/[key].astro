@@ -19,7 +19,7 @@ const { id, entity } = page;
     <dl class="mover-names">
       <div><dt>표시 이름</dt><dd>{entity.displayName}</dd></div>
       <div><dt>원본 이름</dt><dd>{entity.name}</dd></div>
-      <div><dt>앱의 분류</dt><dd>{entity.kind === 'platform' ? '견적을 여러 업체에 이어 주는 곳' : entity.kind === 'exclude' ? '자동 선정에서 제외' : '이사업체'}</dd></div>
+      <div><dt>앱의 분류</dt><dd>{entity.kind === 'platform' ? '견적을 여러 업체에 이어 주는 곳' : entity.kind === 'mover' ? '이사업체' : '자동 선정에서 제외'}</dd></div>
     </dl>
     {entity.description && <p>{entity.description}</p>}
     <div class="inline-actions">

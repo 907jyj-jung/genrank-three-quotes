@@ -97,7 +97,7 @@ export function resolveCard(snapshot: Snapshot, saved: SavedCard | null): Card |
   const id = saved.id;
   const entity = id && Object.hasOwn(snapshot.entities, id) ? snapshot.entities[id] : null;
   const manual: Card = { source: 'manual', name: saved.name, family: entity?.family ?? saved.family,
-    kind: entity?.kind === 'exclude' && saved.source === 'manual' ? saved.kind : entity?.kind ?? saved.kind, matchedId: id ?? undefined };
+    kind: (entity?.kind === 'exclude' || entity?.kind === 'unreviewed') && saved.source === 'manual' ? saved.kind : entity?.kind ?? saved.kind, matchedId: id ?? undefined };
   if (saved.source === 'manual' || !id || !entity) return manual;
   const questions = saved.source === 'national'
     ? snapshot.conditions

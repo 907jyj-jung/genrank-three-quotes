@@ -1,4 +1,4 @@
-import type { Snapshot, SnapshotEntity } from './schema';
+import { isCandidateKind, type Snapshot, type SnapshotEntity } from './schema';
 
 export type SelectionInput = {
   conditionSlugs: readonly string[];
@@ -54,7 +54,7 @@ function cardId(card: Card) {
 }
 
 export function canPlace(candidate: Card, others: readonly (Card | null)[], excludePlatforms = false) {
-  if (kind(candidate) === 'exclude' || (kind(candidate) === 'platform' && excludePlatforms)) return false;
+  if (!isCandidateKind(kind(candidate)) || (kind(candidate) === 'platform' && excludePlatforms)) return false;
   return others.every((other) => !other || (
     family(candidate) !== family(other) &&
     (kind(candidate) !== 'platform' || kind(other) !== 'platform')
@@ -90,7 +90,7 @@ function createSelection(snapshot: Snapshot, input: SelectionInput) {
   const requested = new Set(input.conditionSlugs.slice(0, 2));
   const conditions = snapshot.conditions.filter(({ slug }) => requested.has(slug));
   const ids = new Set(conditions.flatMap(({ mentions }) => Object.keys(mentions)));
-  const eligible = [...ids].filter((id) => snapshot.entities[id] && snapshot.entities[id].kind !== 'exclude')
+  const eligible = [...ids].filter((id) => snapshot.entities[id] && isCandidateKind(snapshot.entities[id].kind))
     .map((id) => makeCandidate(snapshot, id, 'national', conditions.map(({ slug, question, trials, mentions }) => ({
       slug, question, trials, mentions: mentions[id] ?? 0,
     }))));
@@ -98,7 +98,7 @@ function createSelection(snapshot: Snapshot, input: SelectionInput) {
   const national = eligible.filter(({ mentions }) => mentions >= threshold).sort(byFit);
   const region = snapshot.regions.find(({ slug }) => slug === input.regionSlug);
   const regional = region ? Object.entries(region.mentions)
-    .filter(([id, mentions]) => snapshot.entities[id] && mentions >= 2)
+    .filter(([id, mentions]) => snapshot.entities[id] && isCandidateKind(snapshot.entities[id].kind) && mentions >= 2)
     .map(([id, mentions]) => makeCandidate(snapshot, id, 'regional', [{
       slug: region.questionSlug, question: region.question, trials: region.trials, mentions,
     }])).sort(byFit) : [];
@@ -179,7 +179,7 @@ export function putManualCard(
     source: 'manual',
     name,
     family: matched?.[1].family ?? normalized,
-    kind: matched?.[1].kind ?? 'mover',
+    kind: matched?.[1].kind === 'unreviewed' ? 'mover' : matched?.[1].kind ?? 'mover',
     matchedId: matched?.[0],
   };
   if (!canPlace(candidate, cards.filter((_, index) => index !== slot), input.excludePlatforms)) return cards;

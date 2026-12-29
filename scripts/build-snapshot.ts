@@ -1,6 +1,6 @@
 import conditions from '../data/conditions.json';
 import brands from '../data/brands.json';
-import { httpUrl, kindSchema, snapshotSchema, type Snapshot, type SnapshotEntity } from '../src/lib/schema';
+import { httpUrl, isCandidateKind, reviewedKindSchema as kindSchema, snapshotSchema, type Snapshot, type SnapshotEntity } from '../src/lib/schema';
 import { z } from 'zod';
 import type { EntityDetail, GraphResponse, Question, QuestionResult, RegionsResponse } from './api-data';
 
@@ -8,12 +8,16 @@ export const CATEGORY = 'services-logistics-moving';
 const ALLOWED_SLUGS = new Set([conditions.overseasSlug, ...conditions.domestic.map(({ slug }) => slug)]);
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
-const brandsSchema = z.object({
+const note = z.string().trim().min(1).optional();
+const hasExcludeReason = (entry: { kind: string; note?: string }) => entry.kind !== 'exclude' || !!entry.note;
+const reasonMessage = { message: 'exclude 항목에는 제외 사유(note)가 필요합니다.', path: ['note'] };
+export const brandsSchema = z.object({
   byId: z.record(z.string(), z.object({
-    id: z.string(), name: z.string(), kind: kindSchema, family: z.string(), displayName: z.string().optional(),
-  })),
-  families: z.array(z.object({ family: z.string(), kind: kindSchema, aliases: z.array(z.string()) })),
-  nameRules: z.array(z.object({ match: z.string(), kind: kindSchema })),
+    id: z.string(), name: z.string(), kind: kindSchema, family: z.string(), displayName: z.string().optional(), note,
+  }).refine(hasExcludeReason, reasonMessage)),
+  families: z.array(z.object({ family: z.string(), kind: kindSchema, aliases: z.array(z.string()), note })
+    .refine(hasExcludeReason, reasonMessage)),
+  nameRules: z.array(z.object({ match: z.string(), kind: kindSchema, note }).refine(hasExcludeReason, reasonMessage)),
   displayNameRules: z.array(z.object({ match: z.string(), replace: z.string() })),
 });
 const classification = brandsSchema.parse(brands);
@@ -197,7 +201,7 @@ export function buildSnapshot(input: BuildInput) {
     }
   }
 
-  const unclassified = new Map<string, string>();
+  const unreviewed = new Map<string, string>();
   const classified = new Map<string, SnapshotEntity>();
   function classify(id: string, ancestors = new Set<string>()): SnapshotEntity | undefined {
     const saved = classified.get(id);
@@ -210,14 +214,18 @@ export function buildSnapshot(input: BuildInput) {
     if (!name) return undefined;
     const parent = fresh ? fresh.parent_entity_id : (observed?.parent_entity_id ?? old?.parentEntityId);
     const parentId = parent ? resolve(parent) : undefined;
-    const parentClass = parentId ? classify(parentId, new Set([...ancestors, id])) : undefined;
+    const parentEntry = parentId ? classify(parentId, new Set([...ancestors, id])) : undefined;
+    const parentClass = parentEntry && parentEntry.kind !== 'unreviewed' ? parentEntry : undefined;
     const explicit = classification.byId[id];
     const fallbackName = displayRules.reduce((display, rule) => display.replace(rule.match, rule.replace), name).trim() || name;
     const normalized = normalizedName(fallbackName);
     const rule = nameRules.find(({ match }) => match.test(name));
     const alias = aliases.find(({ prefix }) => normalized.startsWith(prefix));
-    const kind = overseasIds.has(id) ? 'exclude' : explicit?.kind ?? rule?.kind ?? parentClass?.kind ?? alias?.kind ?? 'mover';
-    if (!explicit && !rule && !parentClass && !alias && !overseasIds.has(id)) unclassified.set(id, name);
+    const reviewedKinds: (SnapshotEntity['kind'] | undefined)[] = [
+      overseasIds.has(id) ? 'exclude' : undefined, explicit?.kind, rule?.kind, parentClass?.kind, alias?.kind,
+    ];
+    const kind = reviewedKinds.find((value) => value !== undefined) ?? 'unreviewed';
+    if (kind === 'unreviewed') unreviewed.set(id, name);
     const entity: SnapshotEntity = {
       slug: fresh ? fresh.slug : (observed?.slug ?? old?.slug ?? null),
       name,
@@ -237,7 +245,7 @@ export function buildSnapshot(input: BuildInput) {
   function topMentions(values: Map<string, number>, limit: number, national: boolean) {
     const usable = [...values].filter(([id]) => {
       const entity = classify(id);
-      return entity && entity.kind !== 'exclude';
+      return entity && isCandidateKind(entity.kind);
     });
     const threshold = national && usable.filter(([, count]) => count >= 2).length < 5 ? 1 : 2;
     return Object.fromEntries(usable.filter(([, count]) => count >= threshold)
@@ -299,7 +307,7 @@ export function buildSnapshot(input: BuildInput) {
     },
     regions: regionData,
   });
-  return { snapshot, unknownQuestions: unknown, unclassified: [...unclassified].sort(([a], [b]) => compareId(a, b)) };
+  return { snapshot, unknownQuestions: unknown, unreviewed: [...unreviewed].sort(([a], [b]) => compareId(a, b)) };
 }
 
 export function validateSnapshot(snapshot: Snapshot) {

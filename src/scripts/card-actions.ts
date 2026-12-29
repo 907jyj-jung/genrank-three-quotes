@@ -108,7 +108,7 @@ export function bindCards(model: WorkspaceDom, actions: { refresh(): void; decid
       return;
     }
     const candidate: Card = { source: 'manual', name: entity.displayName, family: entity.family,
-      kind: entity.kind === 'exclude' ? 'mover' : entity.kind, matchedId: id };
+      kind: entity.kind === 'exclude' || entity.kind === 'unreviewed' ? 'mover' : entity.kind, matchedId: id };
     const available = [...SLOTS].reverse().filter((slot) => canPlace(candidate, cards.filter((_, i) => i !== slot), state.selection.excludePlatforms));
     const slot = available.find((i) => !cards[i]) ?? available.find((i) => !hasCall(state.calls[i]) && state.decided !== i) ?? available[0];
     if (slot === undefined) {

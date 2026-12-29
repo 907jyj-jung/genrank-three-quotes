@@ -3,751 +3,751 @@
     "00f1e7ca-dcef-4aa3-8bcf-bb31a71f5ccb": {
       "id": "00f1e7ca-dcef-4aa3-8bcf-bb31a71f5ccb",
       "name": "위모브",
-      "kind": "mover",
+      "kind": "platform",
       "family": "위모브",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "GenRank \"이사 비교 플랫폼\" (https://www.genrank.com/ko-kr/e/위모브)"
     },
     "030ed985-871b-4146-9dde-7b727afe594f": {
       "id": "030ed985-871b-4146-9dde-7b727afe594f",
       "name": "퓨멕스",
       "kind": "exclude",
       "family": "퓨멕스",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 해외 이사·국제 운송 (https://www.genrank.com/ko-kr/e/퓨멕스)"
     },
     "05d35e1c-6440-4a92-a1f9-73da9b6b0133": {
       "id": "05d35e1c-6440-4a92-a1f9-73da9b6b0133",
       "name": "국제종합해운",
       "kind": "exclude",
       "family": "국제종합해운",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 해외 이사·국제 운송 (https://www.genrank.com/ko-kr/e/국제종합해운)"
     },
     "06488276-e858-4f49-9999-622ebb1049a4": {
       "id": "06488276-e858-4f49-9999-622ebb1049a4",
       "name": "이사의명인",
       "kind": "mover",
       "family": "이사의명인",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "포장이사·보관이사 전문 이사업체 (https://www.genrank.com/ko-kr/e/이사의명인)"
     },
     "06e2bfcc-715c-47ad-ac3b-24f6538015db": {
       "id": "06e2bfcc-715c-47ad-ac3b-24f6538015db",
       "name": "한샘 홈케어",
       "kind": "exclude",
       "family": "한샘홈케어",
-      "note": "가구·홈케어 또는 IT 외주 서비스"
+      "note": "non-moving: 홈 인테리어·가전 관리 (https://www.genrank.com/ko-kr/e/한샘-홈케어)"
     },
     "0e174a2c-a07c-40fc-aec5-8417705e9c85": {
       "id": "0e174a2c-a07c-40fc-aec5-8417705e9c85",
       "name": "여운",
       "kind": "mover",
       "family": "여운",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "GenRank는 청소 업체라 하지만 공식 사이트는 이사·청소·인터넷 견적, 반포장이사 후기 (https://h-yeoun.com)"
     },
     "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465": {
       "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
       "name": "로젠 이사",
       "kind": "mover",
       "family": "lozen",
-      "note": "로젠 이사의 띄어쓰기와 영문 병기 통합"
+      "note": "로젠㈜ 이사 서비스 브랜드 (https://www.genrank.com/ko-kr/e/로젠-이사)"
     },
     "195304f7-341f-45cb-875b-c45f7dfdf47d": {
       "id": "195304f7-341f-45cb-875b-c45f7dfdf47d",
       "name": "제일코리아",
       "kind": "mover",
       "family": "제일코리아",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "포장이사 이삿짐센터 (https://www.genrank.com/ko-kr/e/제일코리아)"
     },
     "19912c57-9d2f-4d9a-85d0-5cbf196d6bee": {
       "id": "19912c57-9d2f-4d9a-85d0-5cbf196d6bee",
       "name": "Allvan",
       "kind": "platform",
       "family": "allvan",
-      "note": "운송 견적 연결 서비스로 분류"
+      "note": "모빌리티 가격비교 앱, 이사/용달 견적 신청 포함 (https://allvan.kr)"
     },
     "236b548d-df0e-45f0-9624-ab141fd52d08": {
       "id": "236b548d-df0e-45f0-9624-ab141fd52d08",
       "name": "베스트이사몰",
       "kind": "mover",
       "family": "베스트이사몰",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "포장이사 이삿짐센터 (https://www.genrank.com/ko-kr/e/베스트이사몰)"
     },
     "25f05521-160d-4668-a2a8-b46c65c372c7": {
       "id": "25f05521-160d-4668-a2a8-b46c65c372c7",
       "name": "아넥스해운항공",
       "kind": "exclude",
       "family": "아넥스해운항공",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 해외 이사·국제 운송 (https://www.genrank.com/ko-kr/e/아넥스해운항공)"
     },
     "281ddb01-3e68-401a-a47a-9522cbe1756d": {
       "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
       "name": "오이사 (OH24)",
       "kind": "mover",
       "family": "오이사oh24",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "GenRank는 \"견적 비교 플랫폼\"이라 하지만 공식 사이트는 \"보관이사 전문업체\", 거래 책임을 직접 진다고 밝힘 (https://oh24.co.kr)"
     },
     "28f87308-a483-418b-82dc-8d186a672b85": {
       "id": "28f87308-a483-418b-82dc-8d186a672b85",
       "name": "위대한이사",
-      "kind": "mover",
+      "kind": "platform",
       "family": "위대한이사",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "GenRank \"이용자와 관련 업체를 연결하는 … 이사 플랫폼\" (https://www.genrank.com/ko-kr/e/위대한이사)"
     },
     "28ff4b97-557d-4a09-9ccb-319bf0351bac": {
       "id": "28ff4b97-557d-4a09-9ccb-319bf0351bac",
       "name": "산타페 (Santa Fe)",
       "kind": "exclude",
       "family": "산타페santafe",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 국제 이사·이주 (https://www.genrank.com/ko-kr/e/산타페-santa-fe)"
     },
     "2a523401-6056-4969-82ea-5aad99c41da3": {
       "id": "2a523401-6056-4969-82ea-5aad99c41da3",
       "name": "아시안타이거즈 코리아",
       "kind": "exclude",
       "family": "아시안타이거즈코리아",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 국제 이사 (https://www.genrank.com/ko-kr/e/아시안타이거즈-코리아)"
     },
     "2aa807f2-0e82-4ba0-b7af-c8aaa97494f6": {
       "id": "2aa807f2-0e82-4ba0-b7af-c8aaa97494f6",
       "name": "한길이삿짐",
       "kind": "mover",
       "family": "한길이삿짐",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "장거리 이삿짐센터 (https://www.genrank.com/ko-kr/e/한길이삿짐)"
     },
     "2b1fb0cb-f604-4434-b18e-d64da1a2ef0e": {
       "id": "2b1fb0cb-f604-4434-b18e-d64da1a2ef0e",
       "name": "한라해운",
       "kind": "exclude",
       "family": "한라해운",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 컨테이너·복합 운송 (https://www.genrank.com/ko-kr/e/한라해운)"
     },
     "2d97251b-07bb-44b7-b2fe-c9a4e760b8a2": {
       "id": "2d97251b-07bb-44b7-b2fe-c9a4e760b8a2",
       "name": "24번가",
-      "kind": "mover",
+      "kind": "platform",
       "family": "24번가",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "공식 사이트 제목 \"포장이사 가격비교 - 24번가이사\", 약관에 \"가격 역경매 중개서비스\". (https://www.24st.co.kr/24st/)"
     },
     "2e19b169-3c80-4968-af73-220a97f27f18": {
       "id": "2e19b169-3c80-4968-af73-220a97f27f18",
       "name": "Santa Fe Relocation",
       "kind": "exclude",
       "family": "santaferelocation",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 국제 이주 (https://www.genrank.com/ko-kr/e/santa-fe-relocation)"
     },
     "35b98ef5-90af-4402-99f7-e895e6d53803": {
       "id": "35b98ef5-90af-4402-99f7-e895e6d53803",
       "name": "이사히어로",
-      "kind": "mover",
+      "kind": "platform",
       "family": "이사히어로",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "공식 사이트 \"이사 견적 비교 플랫폼\" (https://isahero.kr)"
     },
     "3bf4d4bb-1506-48cc-bd8f-e64813e37c9b": {
       "id": "3bf4d4bb-1506-48cc-bd8f-e64813e37c9b",
       "name": "국민트랜스",
       "kind": "mover",
       "family": "국민트랜스",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "이사업체 (https://www.genrank.com/ko-kr/e/국민트랜스)"
     },
     "405c3f36-1757-4c6f-9fed-83ab8e825873": {
       "id": "405c3f36-1757-4c6f-9fed-83ab8e825873",
       "name": "세븐익스프레스",
       "kind": "mover",
       "family": "세븐익스프레스",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "이삿짐 운송 이삿짐센터 (https://www.genrank.com/ko-kr/e/세븐익스프레스)"
     },
     "41bf259c-67be-4167-b70a-e6bec8b3eda9": {
       "id": "41bf259c-67be-4167-b70a-e6bec8b3eda9",
       "name": "범양해운",
       "kind": "exclude",
       "family": "범양해운",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 해외 이사·국제 운송 (https://www.genrank.com/ko-kr/e/범양해운)"
     },
     "42254a39-4fde-4af6-93c0-7e178adedd9d": {
       "id": "42254a39-4fde-4af6-93c0-7e178adedd9d",
       "name": "미소 이사견적",
       "kind": "platform",
       "family": "miso",
-      "note": "미소 이사 견적 서비스"
+      "note": "미소 홈서비스 플랫폼 (https://www.genrank.com/ko-kr/e/미소-이사견적)"
     },
     "43d366c8-31c8-44bd-9593-5f3695a1b67e": {
       "id": "43d366c8-31c8-44bd-9593-5f3695a1b67e",
       "name": "위모",
-      "kind": "mover",
+      "kind": "exclude",
       "family": "위모",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "unverified: 소개 문구와 공식 사이트를 찾지 못해 확인할 때까지 제외 (https://www.genrank.com/ko-kr/e/위모)"
     },
     "46455667-9ef2-4947-98aa-cf48ee665ed4": {
       "id": "46455667-9ef2-4947-98aa-cf48ee665ed4",
       "name": "으랏차차 (세종이사)",
       "kind": "mover",
       "family": "으랏차차세종이사",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "세종 지역 이사업체 (https://www.genrank.com/ko-kr/e/으랏차차-세종이사)"
     },
     "4ae3b149-b448-4123-8abb-6bc8b2c935b2": {
       "id": "4ae3b149-b448-4123-8abb-6bc8b2c935b2",
       "name": "청안이사",
       "kind": "mover",
       "family": "청안이사",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "이사 서비스 업체 (https://www.genrank.com/ko-kr/e/청안이사)"
     },
     "4e0c0793-94b3-4134-b755-64fa2780f184": {
       "id": "4e0c0793-94b3-4134-b755-64fa2780f184",
       "name": "KGB 포장이사",
       "kind": "mover",
       "family": "kgb",
-      "note": "KGB 계열 표기 통합"
+      "note": "포장이사 전문 브랜드 (https://www.genrank.com/ko-kr/e/kgb-포장이사)"
     },
     "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2": {
       "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
       "name": "영구크린",
       "kind": "mover",
       "family": "younggu",
-      "note": "영구크린과 영구이사 표기 통합"
+      "note": "이사 포함 생활 서비스 기업 (https://www.genrank.com/ko-kr/e/영구크린)"
     },
     "50db6fa1-0b44-4d3e-b69b-2d8fbd9456c3": {
       "id": "50db6fa1-0b44-4d3e-b69b-2d8fbd9456c3",
       "name": "위시베어",
-      "kind": "mover",
+      "kind": "platform",
       "family": "위시베어",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "GenRank \"이사 서비스를 제공하는 플랫폼\". 공식 사이트는 찾지 못함 (https://www.genrank.com/ko-kr/e/위시베어)"
     },
     "549df7c4-2a08-4cbd-84c5-9034a1680a59": {
       "id": "549df7c4-2a08-4cbd-84c5-9034a1680a59",
       "name": "AGS Four Winds",
       "kind": "exclude",
       "family": "agsfourwinds",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 국제 이사 (https://www.genrank.com/ko-kr/e/ags-four-winds)"
     },
     "58e41ed7-c3aa-4d36-9dd4-5411f59b94ac": {
       "id": "58e41ed7-c3aa-4d36-9dd4-5411f59b94ac",
       "name": "허가이사종합정보",
       "kind": "exclude",
       "family": "허가이사종합정보",
-      "note": "기관·협회·정보 제공 서비스"
+      "note": "public: 정보 사이트 (https://www.genrank.com/ko-kr/e/허가이사종합정보)"
     },
     "5a8d1c98-c471-4909-a90d-88c23bc40733": {
       "id": "5a8d1c98-c471-4909-a90d-88c23bc40733",
       "name": "PODS",
       "kind": "exclude",
       "family": "pods",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 미국 컨테이너 이사·보관 (https://www.genrank.com/ko-kr/e/pods-2)"
     },
     "5b162ce3-2123-4263-bd6f-c8c48509c686": {
       "id": "5b162ce3-2123-4263-bd6f-c8c48509c686",
       "name": "노블스토리지",
       "kind": "mover",
       "family": "노블스토리지",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "보관부터 운송까지, 전문 이사팀이 포장 (https://noblestorage.co.kr)"
     },
     "5c8b128e-b518-440f-bd18-dc0a33e7db19": {
       "id": "5c8b128e-b518-440f-bd18-dc0a33e7db19",
       "name": "동서트랜스",
       "kind": "mover",
       "family": "동서트랜스",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "보관이사 이사업체 (https://www.genrank.com/ko-kr/e/동서트랜스)"
     },
     "5cd53bff-e785-4e3f-b130-bcb7b06c0ecd": {
       "id": "5cd53bff-e785-4e3f-b130-bcb7b06c0ecd",
       "name": "이룸",
-      "kind": "mover",
+      "kind": "platform",
       "family": "이룸",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "앱 이름 \"이룸 - 전국 이사 견적 비교, 매칭 플랫폼\" (https://play.google.com/store/apps/details?id=com.lumic.iroom&hl=ko)"
     },
     "5f9b9441-0d84-49fd-9f47-037a1229e631": {
       "id": "5f9b9441-0d84-49fd-9f47-037a1229e631",
       "name": "착한이사",
-      "kind": "mover",
+      "kind": "platform",
       "family": "착한이사",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "공식 사이트 \"서비스의 주선(알선) 및 계약에 관한 업무를 제공\", 분쟁 책임은 \"운송사업자와 고객\" (https://1666-1646.com)"
     },
     "60f567c7-f903-4fb9-b9d0-12f27ff591a9": {
       "id": "60f567c7-f903-4fb9-b9d0-12f27ff591a9",
       "name": "KGB",
       "kind": "mover",
       "family": "kgb",
-      "note": "KGB 계열 표기 통합"
+      "note": "이사 서비스 전문 기업 (https://www.genrank.com/ko-kr/e/kgb)"
     },
     "61c0412b-7144-475c-bb79-bcd7bd18ab1a": {
       "id": "61c0412b-7144-475c-bb79-bcd7bd18ab1a",
       "name": "센디",
       "kind": "platform",
       "family": "sendy",
-      "note": "화물 운송 연결 서비스"
+      "note": "화물 운송 예약·배차 플랫폼 (https://www.genrank.com/ko-kr/e/센디)"
     },
     "64e18b89-e2a7-443d-a556-ad42a2b0b630": {
       "id": "64e18b89-e2a7-443d-a556-ad42a2b0b630",
       "name": "미소 포장이사견적비교",
       "kind": "platform",
       "family": "miso",
-      "note": "미소 이사 견적 서비스"
+      "note": "포장이사 견적 비교 (https://www.genrank.com/ko-kr/e/미소-포장이사견적비교)"
     },
     "6971c9d0-2c8c-43da-91fe-892b9fd9f95e": {
       "id": "6971c9d0-2c8c-43da-91fe-892b9fd9f95e",
       "name": "무빗 (이사 비교 플랫폼)",
       "kind": "platform",
       "family": "moovit",
-      "note": "이름에 이사 비교 플랫폼으로 표시"
+      "note": "포장이사 견적비교 (https://moovit.kr)"
     },
     "6a04136a-f6a0-45e5-a41b-8ee485c3b898": {
       "id": "6a04136a-f6a0-45e5-a41b-8ee485c3b898",
       "name": "가주이사",
       "kind": "mover",
       "family": "가주이사",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "장거리 이삿짐센터 (https://www.genrank.com/ko-kr/e/가주이사)"
     },
     "6cba49c2-4731-4719-93d4-0a362fdd9990": {
       "id": "6cba49c2-4731-4719-93d4-0a362fdd9990",
       "name": "예스2404",
       "kind": "mover",
       "family": "yes2404",
-      "note": "전국·지역 지점 표기 통합"
+      "note": "이삿짐 운송 전문 업체 (https://www.genrank.com/ko-kr/e/예스2404)"
     },
     "6ed97d68-1a12-46f4-ae75-293bbd823c11": {
       "id": "6ed97d68-1a12-46f4-ae75-293bbd823c11",
       "name": "대신해운항공",
       "kind": "exclude",
       "family": "대신해운항공",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 해외 이사·국제 운송 (https://www.genrank.com/ko-kr/e/대신해운항공)"
     },
     "703998a7-5b90-4890-870f-8d3a34ed3c3f": {
       "id": "703998a7-5b90-4890-870f-8d3a34ed3c3f",
       "name": "24콜 익스프레스",
       "kind": "mover",
       "family": "24콜익스프레스",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "포장이사 이삿짐센터 (https://www.genrank.com/ko-kr/e/24콜-익스프레스)"
     },
     "72922395-d20d-4f5d-8e57-5e0356b6b36b": {
       "id": "72922395-d20d-4f5d-8e57-5e0356b6b36b",
       "name": "짐카",
       "kind": "platform",
       "family": "zimcar",
-      "note": "이사 견적 연결 서비스로 분류"
+      "note": "리뷰로 이사팀을 고르는 앱, 여러 서비스팀 관리. 2018년 기사는 '직접 제공'이라 했으나 현재 앱 설명 기준 (https://apps.apple.com/kr/app/id1024397685)"
     },
     "76853457-5e7c-40d8-8117-78a6983f34d3": {
       "id": "76853457-5e7c-40d8-8117-78a6983f34d3",
       "name": "위시켓",
       "kind": "exclude",
       "family": "위시켓",
-      "note": "가구·홈케어 또는 IT 외주 서비스"
+      "note": "non-moving: IT 외주 플랫폼 (https://www.genrank.com/ko-kr/e/위시켓)"
     },
     "7967828f-08c6-4a93-9672-1007f032cdc9": {
       "id": "7967828f-08c6-4a93-9672-1007f032cdc9",
       "name": "이사몰",
-      "kind": "mover",
+      "kind": "platform",
       "family": "이사몰",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "공식 사이트 \"포장이사 견적비교 이사몰 … 비교 사이트\". 언급 10 (https://24mall.co.kr)"
     },
     "7baaca21-ecdf-4ad9-a610-f32848ea8869": {
       "id": "7baaca21-ecdf-4ad9-a610-f32848ea8869",
       "name": "당근마켓의 동네생활 및 당근비즈니스",
       "kind": "platform",
       "family": "danggeun",
-      "note": "당근의 지역 업체 연결 채널"
+      "note": "당근 계열 (https://www.genrank.com/ko-kr/e/당근마켓의-동네생활-및-당근비즈니스)"
     },
     "7ec8128e-c658-419f-997f-44cd8a243fdf": {
       "id": "7ec8128e-c658-419f-997f-44cd8a243fdf",
       "name": "다방이사",
-      "kind": "mover",
+      "kind": "platform",
       "family": "다방이사",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "공식 사이트 \"본사에서는 서비스 연결에 대한 업무만\", 책임은 지점. 가맹 구조 (https://dabangcare.com/new_dabangfc/index.php)"
     },
     "8298dd7e-c94c-4ab9-abd2-459cfc3ec667": {
       "id": "8298dd7e-c94c-4ab9-abd2-459cfc3ec667",
       "name": "모두이사",
-      "kind": "mover",
+      "kind": "platform",
       "family": "모두이사",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "앱 이름 \"포장이사업체비교 … 모두이사\", GenRank \"이사 중개 플랫폼\". 언급 15 (https://play.google.com/store/apps/details?id=net.modoo24.mobileapp&hl=ko)"
     },
     "84434a59-a6fd-4dcf-976f-6193ad99eec0": {
       "id": "84434a59-a6fd-4dcf-976f-6193ad99eec0",
       "name": "영동익스프레스",
       "kind": "mover",
       "family": "영동익스프레스",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "이삿짐 운송 이삿짐센터 (https://www.genrank.com/ko-kr/e/영동익스프레스)"
     },
     "859f11bf-6b6f-4315-b253-f82756e2ec04": {
       "id": "859f11bf-6b6f-4315-b253-f82756e2ec04",
       "name": "다함이 이사",
       "kind": "mover",
       "family": "다함이이사",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "이사업체 (https://www.genrank.com/ko-kr/e/다함이-이사)"
     },
     "876095ca-f9f3-469e-9386-91688d81f4f9": {
       "id": "876095ca-f9f3-469e-9386-91688d81f4f9",
       "name": "이사타임",
       "kind": "platform",
       "family": "isatime",
-      "note": "이사 견적 연결 서비스"
+      "note": "이사 비교 견적 플랫폼 (https://www.genrank.com/ko-kr/e/이사타임)"
     },
     "8bcef1fe-42db-4cb0-bb0a-1f4a9dab6948": {
       "id": "8bcef1fe-42db-4cb0-bb0a-1f4a9dab6948",
       "name": "로젠이사(LOZEN)",
       "kind": "mover",
       "family": "lozen",
-      "note": "로젠 이사의 띄어쓰기와 영문 병기 통합"
+      "note": "이사 서비스 업체 (https://www.genrank.com/ko-kr/e/로젠이사-lozen)"
     },
     "8d930d03-f0b0-4da2-9fd2-cb84f4d50262": {
       "id": "8d930d03-f0b0-4da2-9fd2-cb84f4d50262",
       "name": "위매치",
       "kind": "platform",
       "family": "daisa",
-      "note": "이사 견적 비교 서비스로 분류"
+      "note": "생활 서비스 비교 견적 플랫폼 (https://www.genrank.com/ko-kr/e/위매치)"
     },
     "8f368475-c5c7-458b-9efd-7491ec193d8c": {
       "id": "8f368475-c5c7-458b-9efd-7491ec193d8c",
       "name": "Allied Pickfords Korea",
       "kind": "exclude",
       "family": "alliedpickfordskorea",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 국제 이사 중심(국내 이사도 한다고 소개됨). 해외이사 질문에서만 언급돼 유지 (https://www.genrank.com/ko-kr/e/allied-pickfords-korea)"
     },
     "8fcf2341-f14a-44e6-a5a5-520aa1b6d056": {
       "id": "8fcf2341-f14a-44e6-a5a5-520aa1b6d056",
       "name": "우달이",
-      "kind": "mover",
+      "kind": "platform",
       "family": "우달이",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "공식 사이트 \"소비자와 공급자(이사업체)를 연결하는 중개 서비스\" (https://woodali24.com)"
     },
     "911259f9-678f-4ed6-a802-47259c4fff3a": {
       "id": "911259f9-678f-4ed6-a802-47259c4fff3a",
       "name": "SL서울이사",
       "kind": "mover",
       "family": "sl서울이사",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "이사업체 (https://www.genrank.com/ko-kr/e/sl서울이사)"
     },
     "9209d012-45f3-494f-879c-f22839be3d4f": {
       "id": "9209d012-45f3-494f-879c-f22839be3d4f",
       "name": "네이버 지도",
       "kind": "exclude",
       "family": "네이버지도",
-      "note": "기관·협회·정보 제공 서비스"
+      "note": "non-moving: 지도 앱 (https://www.genrank.com/ko-kr/e/네이버-지도)"
     },
     "92bea922-187a-4981-85b6-fde1b5a02e87": {
       "id": "92bea922-187a-4981-85b6-fde1b5a02e87",
       "name": "24해요",
-      "kind": "mover",
+      "kind": "platform",
       "family": "24해요",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "GenRank \"이사 서비스를 비교하고 예약할 수 있도록 돕는\" 플랫폼. 언급 4 (https://www.genrank.com/ko-kr/e/24해요)"
     },
     "93966086-b166-407e-be2a-6a8d7a3aea56": {
       "id": "93966086-b166-407e-be2a-6a8d7a3aea56",
       "name": "U-Haul",
       "kind": "exclude",
       "family": "u-haul",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 미국 이사·보관 (https://www.genrank.com/ko-kr/e/u-haul-moving-and-storage-company)"
     },
     "93d3ef57-58a5-4be5-b799-3d89342836da": {
       "id": "93d3ef57-58a5-4be5-b799-3d89342836da",
       "name": "상민익스프레스",
       "kind": "mover",
       "family": "상민익스프레스",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "이사 서비스 업체 (https://www.genrank.com/ko-kr/e/상민익스프레스)"
     },
     "93eb9218-5c6c-4427-83ba-685ad8313ff1": {
       "id": "93eb9218-5c6c-4427-83ba-685ad8313ff1",
       "name": "예스2424 이사 서비스",
       "kind": "mover",
       "family": "yes2424",
-      "note": "전국·지역 지점 표기 통합"
+      "note": "포장이사 전문 기업 (https://www.genrank.com/ko-kr/e/예스2424-이사-서비스)"
     },
     "9828fdf2-9ad6-4d9f-bf40-f0b39ab0539e": {
       "id": "9828fdf2-9ad6-4d9f-bf40-f0b39ab0539e",
       "name": "우리해운",
       "kind": "exclude",
       "family": "우리해운",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 해외 이사·국제 운송 (https://www.genrank.com/ko-kr/e/우리해운)"
     },
     "99ebc7b3-27ce-48bd-bdec-f9e208332290": {
       "id": "99ebc7b3-27ce-48bd-bdec-f9e208332290",
       "name": "찜이사몰",
-      "kind": "mover",
+      "kind": "platform",
       "family": "찜이사몰",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "GenRank \"이사 견적 비교와 업체 연결을 지원하는 … 플랫폼\" (https://www.genrank.com/ko-kr/e/찜이사몰)"
     },
     "9c89c317-fc1b-4e58-9c8a-9604a1e079c2": {
       "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
       "name": "통인 익스프레스",
       "kind": "mover",
       "family": "tongin",
-      "note": "통인 익스프레스·스토리지 계열"
+      "note": "이사 및 물류 전문 기업 (https://www.genrank.com/ko-kr/e/통인-익스프레스)"
     },
     "9e260f4e-704e-42d2-9d91-cd73c8a5b3ee": {
       "id": "9e260f4e-704e-42d2-9d91-cd73c8a5b3ee",
       "name": "이사플러스",
       "kind": "mover",
       "family": "이사플러스",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "포장이사 이삿짐센터 (https://www.genrank.com/ko-kr/e/이사플러스)"
     },
     "a0f50370-db85-433b-ba63-3fb5b5326953": {
       "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
       "name": "미소.kr",
       "kind": "platform",
       "family": "miso",
-      "note": "미소 이사 견적 서비스"
+      "note": "생활 편의 서비스 중개 플랫폼 (https://www.genrank.com/ko-kr/e/미소-kr)"
     },
     "a50b070d-0f97-4df6-820b-45d45067897b": {
       "id": "a50b070d-0f97-4df6-820b-45d45067897b",
       "name": "옐로우캡이사",
       "kind": "mover",
       "family": "옐로우캡이사",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "이사 서비스 기업 (https://www.genrank.com/ko-kr/e/옐로우캡이사)"
     },
     "a78d2417-b765-4108-ae13-5ff0fe55f04f": {
       "id": "a78d2417-b765-4108-ae13-5ff0fe55f04f",
       "name": "스테이박스",
       "kind": "mover",
       "family": "스테이박스",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "GenRank는 보관 기업이라 하지만 공식 사이트에 포장이사·운송 서비스가 있음 (https://staybox.net)"
     },
     "a94490de-777e-4b09-8238-4fe899431c3b": {
       "id": "a94490de-777e-4b09-8238-4fe899431c3b",
       "name": "전국화물자동차운송주선사업연합회",
       "kind": "exclude",
       "family": "전국화물자동차운송주선사업연합회",
-      "note": "기관·협회·정보 제공 서비스"
+      "note": "public: 업계 단체 (https://www.genrank.com/ko-kr/e/전국화물자동차운송주선사업연합회)"
     },
     "abcc9d02-7a1c-4d22-841c-7e9c27e70462": {
       "id": "abcc9d02-7a1c-4d22-841c-7e9c27e70462",
       "name": "한미익스프레스",
       "kind": "mover",
       "family": "한미익스프레스",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "이삿짐 운송 이삿짐센터 (https://www.genrank.com/ko-kr/e/한미익스프레스)"
     },
     "abce06ec-baa4-4cdd-af71-37d82ea84f44": {
       "id": "abce06ec-baa4-4cdd-af71-37d82ea84f44",
       "name": "국토교통부",
       "kind": "exclude",
       "family": "국토교통부",
-      "note": "기관·협회·정보 제공 서비스"
+      "note": "public: 중앙행정기관 (https://www.genrank.com/ko-kr/e/국토교통부)"
     },
     "abe566c4-cc78-42f3-be0a-d5b77e227216": {
       "id": "abe566c4-cc78-42f3-be0a-d5b77e227216",
       "name": "U-Pack",
       "kind": "exclude",
       "family": "u-pack",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 미국 자가 이사 컨테이너 (https://www.genrank.com/ko-kr/e/u-pack)"
     },
     "ad4a78fb-4b38-4a83-9ff7-7f135edd7f86": {
       "id": "ad4a78fb-4b38-4a83-9ff7-7f135edd7f86",
       "name": "온동네 이삿짐",
       "kind": "mover",
       "family": "온동네이삿짐",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "장거리 이삿짐센터 (https://www.genrank.com/ko-kr/e/온동네-이삿짐)"
     },
     "ae5f7913-4175-43d9-86bc-d5718f8f597f": {
       "id": "ae5f7913-4175-43d9-86bc-d5718f8f597f",
       "name": "파란이사",
       "kind": "mover",
       "family": "파란이사",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "이사 전문 업체 (https://www.genrank.com/ko-kr/e/파란이사)"
     },
     "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4": {
       "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
       "name": "짐싸",
       "kind": "platform",
       "family": "zimssa",
-      "note": "이사 견적 연결 앱"
+      "note": "이사 중개 서비스 플랫폼 (https://www.genrank.com/ko-kr/e/짐싸)"
     },
     "b5658817-cafe-4b04-8a23-fe72f702acd2": {
       "id": "b5658817-cafe-4b04-8a23-fe72f702acd2",
       "name": "정다운이사",
       "kind": "mover",
       "family": "정다운이사",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "가정·사무실 이사업체 (https://www.genrank.com/ko-kr/e/정다운이사)"
     },
     "b5becc7e-69de-499f-968b-7a7fcdd83902": {
       "id": "b5becc7e-69de-499f-968b-7a7fcdd83902",
       "name": "국가대표로지스",
       "kind": "mover",
       "family": "국가대표로지스",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "이사 서비스 수행 (https://www.genrank.com/ko-kr/e/국가대표로지스)"
     },
     "b91d8f53-4cdd-430f-8727-311d032c1a78": {
       "id": "b91d8f53-4cdd-430f-8727-311d032c1a78",
       "name": "리바트",
       "kind": "exclude",
       "family": "리바트",
-      "note": "가구·홈케어 또는 IT 외주 서비스"
+      "note": "non-moving: 가구·인테리어 (https://www.genrank.com/ko-kr/e/리바트)"
     },
     "b9d8d200-4d1f-44d6-ab37-2ca2ce091d55": {
       "id": "b9d8d200-4d1f-44d6-ab37-2ca2ce091d55",
       "name": "이사스토리",
-      "kind": "mover",
+      "kind": "platform",
       "family": "이사스토리",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "공식 사이트 \"포장이사견적비교 … 이사스토리\" (https://24story.co.kr)"
     },
     "bc5f95d7-6010-4d25-9353-f79cc9efd0ce": {
       "id": "bc5f95d7-6010-4d25-9353-f79cc9efd0ce",
       "name": "숨고",
       "kind": "platform",
       "family": "soomgo",
-      "note": "전문가 연결 서비스"
+      "note": "전문가 매칭 플랫폼 (https://www.genrank.com/ko-kr/e/숨고)"
     },
     "be70e42d-b289-48b9-972a-d535e40fdd26": {
       "id": "be70e42d-b289-48b9-972a-d535e40fdd26",
       "name": "카카오톡",
       "kind": "exclude",
       "family": "카카오톡",
-      "note": "기관·협회·정보 제공 서비스"
+      "note": "non-moving: 메신저 (https://www.genrank.com/ko-kr/e/카카오톡)"
     },
     "c1ad9389-1d55-4d31-bf62-d4d8dfd4c314": {
       "id": "c1ad9389-1d55-4d31-bf62-d4d8dfd4c314",
       "name": "KGB 보이사(BO24)",
       "kind": "mover",
       "family": "kgb",
-      "note": "KGB 계열 표기 통합"
+      "note": "보관이사·포장이사 전문업체 (https://bo24.kr)"
     },
     "c3e4c116-e72d-4cde-a3ed-f167bd13689f": {
       "id": "c3e4c116-e72d-4cde-a3ed-f167bd13689f",
       "name": "코끼리 익스프레스",
       "kind": "mover",
       "family": "코끼리익스프레스",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "포장이사 이삿짐센터 (https://www.genrank.com/ko-kr/e/코끼리-익스프레스)"
     },
     "cbcb73e0-2464-474b-b6af-6adce094387e": {
       "id": "cbcb73e0-2464-474b-b6af-6adce094387e",
       "name": "현대해운",
       "kind": "exclude",
       "family": "현대해운",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 해외이사·국제 운송 (https://www.genrank.com/ko-kr/e/현대해운)"
     },
     "cfbe58a0-a3f0-4e3f-a14b-4681c5a8e40a": {
       "id": "cfbe58a0-a3f0-4e3f-a14b-4681c5a8e40a",
       "name": "이청잘",
       "kind": "mover",
       "family": "이청잘",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "이사 및 청소 서비스 기업 (https://www.genrank.com/ko-kr/e/이청잘)"
     },
     "d6511fcb-c57b-4fe7-aaf7-3527a8038717": {
       "id": "d6511fcb-c57b-4fe7-aaf7-3527a8038717",
       "name": "통인스토리지",
       "kind": "mover",
       "family": "tongin",
-      "note": "통인 익스프레스·스토리지 계열"
+      "note": "보관+이사 패키지, 전문 포장이사팀 (https://tonginstorage.co.kr)"
     },
     "d740ade5-1fce-4bff-9278-d823794b915f": {
       "id": "d740ade5-1fce-4bff-9278-d823794b915f",
       "name": "짐랄라 (이사 견적 비교 플랫폼)",
       "kind": "platform",
       "family": "zimlala",
-      "note": "이름에 이사 비교 플랫폼으로 표시"
+      "note": "\"이사견적 최대 5개\", 이사 파트너 (https://zimlala.com)"
     },
     "daf9f100-3d31-477f-bd77-d3cd81590486": {
       "id": "daf9f100-3d31-477f-bd77-d3cd81590486",
       "name": "한국소비자원",
       "kind": "exclude",
       "family": "한국소비자원",
-      "note": "기관·협회·정보 제공 서비스"
+      "note": "public: 공공기관 (https://www.genrank.com/ko-kr/e/한국소비자원)"
     },
     "de4d24cd-fe7a-4ea8-b81b-61e9fd443f26": {
       "id": "de4d24cd-fe7a-4ea8-b81b-61e9fd443f26",
       "name": "미소이사",
       "kind": "platform",
       "family": "miso",
-      "note": "미소 이사 견적 서비스"
+      "note": "고객과 이사 업체를 연결 (https://www.genrank.com/ko-kr/e/미소이사)"
     },
     "df78fa35-1faf-4c79-a393-0f91201c31a3": {
       "id": "df78fa35-1faf-4c79-a393-0f91201c31a3",
       "name": "다이사",
       "kind": "platform",
       "family": "daisa",
-      "note": "이사 견적 비교 서비스로 분류"
+      "note": "이사 비교견적 플랫폼 (https://www.genrank.com/ko-kr/e/다이사)"
     },
     "e8d29d5b-e078-49b8-9fd9-74eb5279f120": {
       "id": "e8d29d5b-e078-49b8-9fd9-74eb5279f120",
       "name": "홈스토리지",
-      "kind": "mover",
+      "kind": "exclude",
       "family": "홈스토리지",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "storage-only: GenRank \"보관 서비스를 제공하는 스토리지 업체\". 이사 운송 언급 없음. 스펙에 보관 전용 범주가 없어 exclude (https://www.genrank.com/ko-kr/e/홈스토리지)"
     },
     "eb37c51e-bcfa-4de4-8e2e-039b3d42c947": {
       "id": "eb37c51e-bcfa-4de4-8e2e-039b3d42c947",
       "name": "이사모아",
-      "kind": "mover",
+      "kind": "platform",
       "family": "이사모아",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "GenRank \"이사 비교 견적 플랫폼\", 기사 \"이사견적 플랫폼 앱 '이사모아'\" (https://www.genrank.com/ko-kr/e/이사모아)"
     },
     "ecdf3cdf-e452-475a-b052-58b65fa90570": {
       "id": "ecdf3cdf-e452-475a-b052-58b65fa90570",
       "name": "위매치다이사",
       "kind": "platform",
       "family": "daisa",
-      "note": "이사 견적 비교 서비스로 분류"
+      "note": "위매치의 이사 비교 견적 플랫폼 (https://www.genrank.com/ko-kr/e/위매치다이사)"
     },
     "ed5f12c7-143d-4875-9107-802a0b036b03": {
       "id": "ed5f12c7-143d-4875-9107-802a0b036b03",
       "name": "이사대학",
-      "kind": "mover",
+      "kind": "platform",
       "family": "이사대학",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "공식 사이트 \"포장이사 견적비교\", \"검증된 이삿짐센터 3곳의 견적을 무료로 비교\" (https://moveuniversity.kr)"
     },
     "ee79394d-255f-4561-8862-05466b1fb6e4": {
       "id": "ee79394d-255f-4561-8862-05466b1fb6e4",
       "name": "가나다표준해운",
       "kind": "exclude",
       "family": "가나다표준해운",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 해외이사 (https://www.genrank.com/ko-kr/e/가나다표준해운)"
     },
     "ef3c998e-f095-42d5-8f67-c32dfc6951c0": {
       "id": "ef3c998e-f095-42d5-8f67-c32dfc6951c0",
       "name": "살구",
-      "kind": "mover",
+      "kind": "platform",
       "family": "살구",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "공식 사이트 \"(주)살구컴퍼니는 통신판매중개자이며 통신판매의 당사자가 아닙니다\" (https://saalgu.com)"
     },
     "f1306302-681e-4748-b800-3835a995a665": {
       "id": "f1306302-681e-4748-b800-3835a995a665",
       "name": "아정당이사",
       "kind": "platform",
       "family": "ajd",
-      "note": "이사 견적 연결 서비스로 분류"
+      "note": "GenRank 소개는 \"이사 서비스 전문 기업\"이지만 공식 이사 페이지는 업체 비교·연결. family ajd 유지 (https://www.ajd.co.kr/moving)"
     },
     "f21cd323-395c-4983-b11c-803793ddd602": {
       "id": "f21cd323-395c-4983-b11c-803793ddd602",
       "name": "다해주는이사",
-      "kind": "mover",
+      "kind": "platform",
       "family": "다해주는이사",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "unverified: 소개 문구(플랫폼)와 저장된 답변(프랜차이즈)이 어긋나 보수적으로 platform (https://www.genrank.com/ko-kr/e/다해주는이사)"
     },
     "f4919cdc-a413-4d0d-a265-81649d514d3b": {
       "id": "f4919cdc-a413-4d0d-a265-81649d514d3b",
       "name": "당근",
       "kind": "platform",
       "family": "danggeun",
-      "note": "당근의 지역 업체 연결 채널"
+      "note": "지역 기반 플랫폼, 동네 업체 연결 (https://www.genrank.com/ko-kr/e/당근)"
     },
     "f569c8cc-0b78-460e-b9f7-c82d2881222c": {
       "id": "f569c8cc-0b78-460e-b9f7-c82d2881222c",
       "name": "용달이사참잘하는집",
       "kind": "mover",
       "family": "용달이사참잘하는집",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "용달 이사 업체 (https://www.genrank.com/ko-kr/e/용달이사참잘하는집)"
     },
     "f8f05180-d3b1-4880-9468-7ba84eeed949": {
       "id": "f8f05180-d3b1-4880-9468-7ba84eeed949",
       "name": "아정당",
       "kind": "platform",
       "family": "ajd",
-      "note": "이사 견적 연결 서비스로 분류"
+      "note": "아정당 이사 \"견적 신청 한번으로 딱 맞는 업체를 찾아드려요\" (https://www.ajd.co.kr/moving)"
     },
     "fb0de944-7daa-4465-ba76-8c36d147120b": {
       "id": "fb0de944-7daa-4465-ba76-8c36d147120b",
       "name": "서경석 이사방",
-      "kind": "mover",
+      "kind": "platform",
       "family": "isabang",
-      "note": "전국·지역의 동일 이름 통합"
+      "note": "공식 사이트 \"이사 및 청소서비스에 대한 단순 중개 플랫폼\". 언급 10 (https://isabang.co.kr/main.php)"
     },
     "fdbefc10-35e5-4de0-bb6d-7ee56f7d123f": {
       "id": "fdbefc10-35e5-4de0-bb6d-7ee56f7d123f",
       "name": "만인의이사",
-      "kind": "mover",
+      "kind": "platform",
       "family": "만인의이사",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "GenRank \"견적을 비교하고 … 연결하는 … 이사 비교 플랫폼\" (https://www.genrank.com/ko-kr/e/만인의이사)"
     },
     "ffce090c-b7d9-48ba-ab90-6290f5344351": {
       "id": "ffce090c-b7d9-48ba-ab90-6290f5344351",
       "name": "바로24",
-      "kind": "mover",
+      "kind": "platform",
       "family": "바로24",
-      "note": "전국 응답 이름 및 분류 초안 기반"
+      "note": "GenRank \"심부름, 이사, 용달 등 생활 편의 서비스를 즉시 제공하는 … 플랫폼\". 언급 4. baro24.co.kr은 '바로이사'라 같은 곳인지 확인 못 함 (https://www.genrank.com/ko-kr/e/바로24)"
     }
   },
   "families": [
@@ -887,21 +887,13 @@
       "note": "이사 견적 연결 서비스로 분류"
     },
     {
-      "family": "epyeonhan",
-      "kind": "mover",
-      "aliases": [
-        "e편한이사",
-        "이편한이사"
-      ],
-      "note": "전국·지역 지점 표기 통합"
-    },
-    {
       "family": "isabang",
-      "kind": "mover",
+      "kind": "platform",
       "aliases": [
-        "서경석이사방"
+        "서경석이사방",
+        "이사방상담센터"
       ],
-      "note": "전국·지역의 동일 이름 통합"
+      "note": "이사 및 청소서비스 단순 중개 플랫폼 (https://isabang.co.kr/main.php)"
     },
     {
       "family": "yes2424",
@@ -920,23 +912,184 @@
         "yes2404"
       ],
       "note": "전국·지역 지점 표기 통합"
+    },
+    {
+      "family": "위모브",
+      "kind": "platform",
+      "aliases": [
+        "위모브"
+      ],
+      "note": "GenRank \"이사 비교 플랫폼\" (https://www.genrank.com/ko-kr/e/위모브)"
+    },
+    {
+      "family": "위대한이사",
+      "kind": "platform",
+      "aliases": [
+        "위대한이사"
+      ],
+      "note": "GenRank \"이용자와 관련 업체를 연결하는 … 이사 플랫폼\" (https://www.genrank.com/ko-kr/e/위대한이사)"
+    },
+    {
+      "family": "24번가",
+      "kind": "platform",
+      "aliases": [
+        "24번가"
+      ],
+      "note": "공식 사이트 제목 \"포장이사 가격비교 - 24번가이사\", 약관에 \"가격 역경매 중개서비스\". (https://www.24st.co.kr/24st/)"
+    },
+    {
+      "family": "이사히어로",
+      "kind": "platform",
+      "aliases": [
+        "이사히어로"
+      ],
+      "note": "공식 사이트 \"이사 견적 비교 플랫폼\" (https://isahero.kr)"
+    },
+    {
+      "family": "위시베어",
+      "kind": "platform",
+      "aliases": [
+        "위시베어"
+      ],
+      "note": "GenRank \"이사 서비스를 제공하는 플랫폼\". 공식 사이트는 찾지 못함 (https://www.genrank.com/ko-kr/e/위시베어)"
+    },
+    {
+      "family": "이룸",
+      "kind": "platform",
+      "aliases": [
+        "이룸",
+        "이룸이사"
+      ],
+      "note": "앱 이름 \"이룸 - 전국 이사 견적 비교, 매칭 플랫폼\" (https://play.google.com/store/apps/details?id=com.lumic.iroom&hl=ko)"
+    },
+    {
+      "family": "착한이사",
+      "kind": "platform",
+      "aliases": [
+        "착한이사"
+      ],
+      "note": "공식 사이트 \"서비스의 주선(알선) 및 계약에 관한 업무를 제공\", 분쟁 책임은 \"운송사업자와 고객\" (https://1666-1646.com)"
+    },
+    {
+      "family": "이사몰",
+      "kind": "platform",
+      "aliases": [
+        "이사몰"
+      ],
+      "note": "공식 사이트 \"포장이사 견적비교 이사몰 … 비교 사이트\". 언급 10 (https://24mall.co.kr)"
+    },
+    {
+      "family": "다방이사",
+      "kind": "platform",
+      "aliases": [
+        "다방이사"
+      ],
+      "note": "공식 사이트 \"본사에서는 서비스 연결에 대한 업무만\", 책임은 지점. 가맹 구조 (https://dabangcare.com/new_dabangfc/index.php)"
+    },
+    {
+      "family": "모두이사",
+      "kind": "platform",
+      "aliases": [
+        "모두이사"
+      ],
+      "note": "앱 이름 \"포장이사업체비교 … 모두이사\", GenRank \"이사 중개 플랫폼\". 언급 15 (https://play.google.com/store/apps/details?id=net.modoo24.mobileapp&hl=ko)"
+    },
+    {
+      "family": "우달이",
+      "kind": "platform",
+      "aliases": [
+        "우달이"
+      ],
+      "note": "공식 사이트 \"소비자와 공급자(이사업체)를 연결하는 중개 서비스\" (https://woodali24.com)"
+    },
+    {
+      "family": "24해요",
+      "kind": "platform",
+      "aliases": [
+        "24해요"
+      ],
+      "note": "GenRank \"이사 서비스를 비교하고 예약할 수 있도록 돕는\" 플랫폼. 언급 4 (https://www.genrank.com/ko-kr/e/24해요)"
+    },
+    {
+      "family": "찜이사몰",
+      "kind": "platform",
+      "aliases": [
+        "찜이사몰"
+      ],
+      "note": "GenRank \"이사 견적 비교와 업체 연결을 지원하는 … 플랫폼\" (https://www.genrank.com/ko-kr/e/찜이사몰)"
+    },
+    {
+      "family": "이사스토리",
+      "kind": "platform",
+      "aliases": [
+        "이사스토리"
+      ],
+      "note": "공식 사이트 \"포장이사견적비교 … 이사스토리\" (https://24story.co.kr)"
+    },
+    {
+      "family": "이사모아",
+      "kind": "platform",
+      "aliases": [
+        "이사모아"
+      ],
+      "note": "GenRank \"이사 비교 견적 플랫폼\", 기사 \"이사견적 플랫폼 앱 '이사모아'\" (https://www.genrank.com/ko-kr/e/이사모아)"
+    },
+    {
+      "family": "이사대학",
+      "kind": "platform",
+      "aliases": [
+        "이사대학"
+      ],
+      "note": "공식 사이트 \"포장이사 견적비교\", \"검증된 이삿짐센터 3곳의 견적을 무료로 비교\" (https://moveuniversity.kr)"
+    },
+    {
+      "family": "살구",
+      "kind": "platform",
+      "aliases": [
+        "살구"
+      ],
+      "note": "공식 사이트 \"(주)살구컴퍼니는 통신판매중개자이며 통신판매의 당사자가 아닙니다\" (https://saalgu.com)"
+    },
+    {
+      "family": "다해주는이사",
+      "kind": "platform",
+      "aliases": [
+        "다해주는이사"
+      ],
+      "note": "unverified: 소개 문구(플랫폼)와 저장된 답변(프랜차이즈)이 어긋나 보수적으로 platform (https://www.genrank.com/ko-kr/e/다해주는이사)"
+    },
+    {
+      "family": "만인의이사",
+      "kind": "platform",
+      "aliases": [
+        "만인의이사"
+      ],
+      "note": "GenRank \"견적을 비교하고 … 연결하는 … 이사 비교 플랫폼\" (https://www.genrank.com/ko-kr/e/만인의이사)"
+    },
+    {
+      "family": "바로24",
+      "kind": "platform",
+      "aliases": [
+        "바로24"
+      ],
+      "note": "GenRank \"심부름, 이사, 용달 등 생활 편의 서비스를 즉시 제공하는 … 플랫폼\". 언급 4. baro24.co.kr은 '바로이사'라 같은 곳인지 확인 못 함 (https://www.genrank.com/ko-kr/e/바로24)"
     }
   ],
   "nameRules": [
     {
       "match": "소비자원|국토교통부|연합회|협회|종합정보|^네이버\\s*지도$|^카카오톡$",
       "kind": "exclude",
-      "note": "기관·협회·정보 제공 서비스"
+      "note": "public: 기관·협회·정보 제공 서비스"
     },
     {
       "match": "해운|퓨멕스|아시안타이거즈|Santa\\s*Fe|Allied\\s*Pickfords|AGS\\s*Four\\s*Winds|^PODS$|^U[- ]?(Haul|Pack)$",
       "kind": "exclude",
-      "note": "해외 이사 또는 해운 서비스"
+      "note": "overseas: 해외 이사 또는 해운 서비스"
     },
     {
       "match": "^한샘\\s*홈케어$|^리바트$|^위시켓$",
       "kind": "exclude",
-      "note": "가구·홈케어 또는 IT 외주 서비스"
+      "note": "non-moving: 가구·홈케어 또는 IT 외주 서비스"
     },
     {
       "match": "이사\\s*(견적\\s*)?비교\\s*플랫폼",
