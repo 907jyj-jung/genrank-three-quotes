@@ -122,7 +122,7 @@ export async function collectSnapshot({
       const { runs } = await get(client, runsSchema, '/runs', { scope: 'national', weeks: 2 });
       const weekStart = runs.filter(({ status }) => status === 'completed').map(({ week_start }) => week_start).sort().at(-1);
       if (!weekStart) throw new Error('완료된 전국 측정 주를 찾지 못했습니다.');
-      if (keepExisting(previous, weekStart, mode) || (!force && previous?.weekStart === weekStart)) {
+      if (keepExisting(previous, weekStart, mode) || (!force && previous?.mode === 'live' && previous.weekStart === weekStart)) {
         status = '기존 스냅샷 유지';
         return { status: 'unchanged', snapshot: previous } as const;
       }

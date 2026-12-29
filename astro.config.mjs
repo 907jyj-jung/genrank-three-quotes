@@ -1,9 +1,11 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+const base = '/genrank-three-quotes/';
+
 export default defineConfig({
   site: 'https://907jyj-jung.github.io',
-  base: '/genrank-three-quotes/',
+  base,
   output: 'static',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith(`${base}og/`) })],
 });

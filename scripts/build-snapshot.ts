@@ -44,7 +44,7 @@ export function publishedRegions({ regions }: RegionsResponse) {
     return [{
       id: region.id,
       slug: region.slug,
-      name: region.name_ko,
+      name: region.slug === 'gg-ilsan' ? '고양시(일산)' : region.name_ko,
       province: parent?.name_ko ?? region.name_ko,
       weeksMeasured: leaf.weeks_measured,
       questionSlug: `${CATEGORY}--${region.slug}`,

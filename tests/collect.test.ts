@@ -80,6 +80,9 @@ describe('snapshot collection', () => {
     expect(data.regions).toHaveLength(32);
     const suwon = data.regions.find((region) => region.slug === 'gg-suwon')!;
     expect(suwon).toMatchObject({ questionSlug: 'services-logistics-moving--gg-suwon', province: '경기도', trials: 24 });
+    expect(data.regions.find(({ slug }) => slug === 'gg-ilsan')).toMatchObject({
+      name: '고양시(일산)', question: '일산 이삿짐센터 추천해 줘',
+    });
     const invalid = input.results.map((result) => result.question.slug === suwon.questionSlug
       ? { ...result, question: { ...result.question, region_id: null } }
       : result);
@@ -120,9 +123,9 @@ describe('snapshot collection', () => {
     }
   });
 
-  it('only reads the latest completed run for an unchanged week', async () => {
+  it('only reads the latest completed run for an unchanged live week', async () => {
     const { path } = await temporaryOutput();
-    await writeFile(path, JSON.stringify(original));
+    await writeFile(path, JSON.stringify({ ...original, mode: 'live' }));
     const fakeFetch = vi.fn<typeof fetch>(async () => Response.json({ runs: [
       { week_start: '2026-12-20', status: 'completed' },
       { week_start: '2027-01-03', status: 'running' },
@@ -173,8 +176,9 @@ describe('snapshot collection', () => {
     expect(result.graph.edges.every(([a, b]) => a !== b && a in result.entities && b in result.entities)).toBe(true);
   });
 
-  it('runs the full live plan against fixtures and fake detail responses', async () => {
+  it('replaces a same-week fixture with the full live plan using fake responses', async () => {
     const { path } = await temporaryOutput();
+    await writeFile(path, JSON.stringify({ ...original, mode: 'fixture' }));
     const [q, g, regions, national, regional] = await Promise.all([
       fixture('questions'), fixture('graph'), fixture('regions'), fixture('results-national'), fixture('results-regional'),
     ]);
