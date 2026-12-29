@@ -748,6 +748,160 @@
       "kind": "platform",
       "family": "바로24",
       "note": "GenRank \"심부름, 이사, 용달 등 생활 편의 서비스를 즉시 제공하는 … 플랫폼\". 언급 4. baro24.co.kr은 '바로이사'라 같은 곳인지 확인 못 함 (https://www.genrank.com/ko-kr/e/바로24)"
+    },
+    "7a6d8b07-ac72-4870-ac55-ccac476a1516": {
+      "id": "7a6d8b07-ac72-4870-ac55-ccac476a1516",
+      "name": "패밀리익스프레스",
+      "kind": "mover",
+      "family": "gimhae:패밀리익스프레스",
+      "note": "공식 홈페이지: 김해 30년 업력 이사업체, 화물자동차 운송주선업 허가 (https://www.familyexpress.co.kr/)"
+    },
+    "8ab2e314-fb87-4588-8b98-f01f932e2b9a": {
+      "id": "8ab2e314-fb87-4588-8b98-f01f932e2b9a",
+      "name": "김해이사몰",
+      "kind": "mover",
+      "family": "gimhae:김해이사몰",
+      "note": "업체 소개(당근 동네 업체): 김해 외동 이삿짐 전문, 포장이사·보관이사 (https://www.daangn.com/kr/local-profile/%EA%B9%80%ED%95%B4%EC%9D%B4%EC%82%AC%EB%AA%B0-%EA%B0%9C%EC%9D%B8%EC%9A%A9%EB%8B%AC-wmckj2b9z26i/)"
+    },
+    "2e9487a1-f397-4031-964a-f974dc0f2813": {
+      "id": "2e9487a1-f397-4031-964a-f974dc0f2813",
+      "name": "김해합동익스프레스",
+      "kind": "mover",
+      "family": "gimhae:김해합동익스프레스",
+      "note": "공식 홈페이지: 김해 포장이사·원룸이사·사무실이사 전문 (https://kimhae2424.com/)"
+    },
+    "561b5600-30fd-496e-99f4-fd3d76e7d064": {
+      "id": "561b5600-30fd-496e-99f4-fd3d76e7d064",
+      "name": "제일익스프레스포장이사",
+      "kind": "mover",
+      "family": "iksan:제일익스프레스포장이사",
+      "note": "공식 홈페이지: 익산 제일익스프레스, 포장·일반·보관·사무실이사 (https://xn--vf4b17jxa35d.com/)"
+    },
+    "5696c9af-bacf-4fbf-8637-bbadfa13a65a": {
+      "id": "5696c9af-bacf-4fbf-8637-bbadfa13a65a",
+      "name": "남도익스프레스",
+      "kind": "mover",
+      "family": "suncheon:남도익스프레스",
+      "note": "공식 홈페이지 순천포장이사 남도익스프레스, 사업자정보 일반 화물자동차 운송업(bolta.io/biz/6038191181) (https://061-727-0024.ezbuilder.co.kr/h/)"
+    },
+    "4d7c4e17-e37f-4d64-bb27-cd13085a37b3": {
+      "id": "4d7c4e17-e37f-4d64-bb27-cd13085a37b3",
+      "name": "가고파익스프레스",
+      "kind": "mover",
+      "family": "suncheon:가고파익스프레스",
+      "note": "업체 등록 정보: 순천 평촌길, 포장부터 정리까지 이사, 사다리차 보유 (https://www.ok114.co.kr/0617412400)"
+    },
+    "6b30e601-63b3-472d-9ad8-6b6d38bd247d": {
+      "id": "6b30e601-63b3-472d-9ad8-6b6d38bd247d",
+      "name": "대신익스프레스",
+      "kind": "mover",
+      "family": "yeosu:대신익스프레스",
+      "note": "사업자정보: 여수시 이삿짐센터(개별화물) 영업 중 (https://marketbz.com/companyDetail/4170134291)"
+    },
+    "1569fe5c-921f-46c7-a270-0d18c8d41c68": {
+      "id": "1569fe5c-921f-46c7-a270-0d18c8d41c68",
+      "name": "여천익스프레스",
+      "kind": "mover",
+      "family": "yeosu:여천익스프레스",
+      "note": "상가 정보: 여수시 이사센터 목록, 일반 화물자동차 운송업 (http://carmap.co.kr/web/mplus/gage/list.php?SCODE=F04A06&sigun=6460000&gugun=4810000)"
+    },
+    "ec5cc480-797f-4ef4-8978-18670efce228": {
+      "id": "ec5cc480-797f-4ef4-8978-18670efce228",
+      "name": "생생익스프레스",
+      "kind": "mover",
+      "family": "cheongju:생생익스프레스",
+      "note": "공식 홈페이지: 청주 포장이사 생생익스프레스 (https://saengsaengexpress.net/)"
+    },
+    "9a29b877-413d-46be-b650-7246cddc7b5d": {
+      "id": "9a29b877-413d-46be-b650-7246cddc7b5d",
+      "name": "우상욱의 이사쟁이",
+      "kind": "mover",
+      "family": "gg-ilsan:우상욱의이사쟁이",
+      "note": "공식 홈페이지: 고양·일산 이사업체, 사업자등록 기재 (https://www.woosanguks.com/index.html)"
+    },
+    "a40fc2f7-7ebf-4a10-9900-36aa658b40c3": {
+      "id": "a40fc2f7-7ebf-4a10-9900-36aa658b40c3",
+      "name": "송학익스프레스",
+      "kind": "mover",
+      "family": "wonju:송학익스프레스",
+      "note": "업체 소개(당근 동네 업체): 원주 태장동 이사 업체, 사업자 서류 확인 표시 (https://www.daangn.com/kr/local-profile/%EC%86%A1%ED%95%99%EC%9D%B5%EC%8A%A4%ED%94%84%EB%A0%88%EC%8A%A4-y7dkct289ftv/)"
+    },
+    "82524d56-d5fb-43e5-906d-05c006eeadba": {
+      "id": "82524d56-d5fb-43e5-906d-05c006eeadba",
+      "name": "가가이삿짐센터",
+      "kind": "mover",
+      "family": "jeonju:가가이삿짐센터",
+      "note": "공식 홈페이지: 전북 포장이사 전문업체 (http://gaga2424.com/service)"
+    },
+    "e795b971-bd7b-483f-aed5-a86b523438d2": {
+      "id": "e795b971-bd7b-483f-aed5-a86b523438d2",
+      "name": "현대익스프레스",
+      "kind": "mover",
+      "family": "mokpo:현대익스프레스",
+      "note": "인허가 정보: 목포 상동 이사화물업 (https://udb.kr/local/6099559)"
+    },
+    "502982e4-ec40-4991-aba4-dec53ef921f0": {
+      "id": "502982e4-ec40-4991-aba4-dec53ef921f0",
+      "name": "포항이사나라 익스프레스",
+      "kind": "mover",
+      "family": "pohang:포항이사나라익스프레스",
+      "note": "업체 소개(당근 동네 업체): 포항 장성동 이삿짐 업체, 사업자 서류 확인 표시 (https://www.daangn.com/kr/local-profile/%ED%8F%AC%ED%95%AD%EC%9D%B4%EC%82%AC%EB%82%98%EB%9D%BC-%EC%9D%B5%EC%8A%A4%ED%94%84%EB%A0%88%EC%8A%A4-3wjj2o3hj1b4/)"
+    },
+    "7c6a276b-3b35-42c9-953e-c77947d82ad0": {
+      "id": "7c6a276b-3b35-42c9-953e-c77947d82ad0",
+      "name": "호진익스프레스",
+      "kind": "mover",
+      "family": "gg-uijeongbu:호진익스프레스",
+      "note": "업체 소개(당근 동네 업체): 의정부 포장이사 전문, 사다리차 자가 보유 (https://www.daangn.com/kr/local-profile/%ED%98%B8%EC%A7%84%EC%9D%B5%EC%8A%A4%ED%94%84%EB%A0%88%EC%8A%A4-b5ac9zowv1n8/)"
+    },
+    "65d8c47b-52d4-435f-ad56-92958c7be4ca": {
+      "id": "65d8c47b-52d4-435f-ad56-92958c7be4ca",
+      "name": "다날라 익스프레스 포장이사 구미점",
+      "kind": "mover",
+      "family": "gumi:다날라익스프레스포장이사구미점",
+      "note": "공식 홈페이지: 구미 포장이사 정식허가 업체 (http://xn--i20bz6b39f9pal83bba247foj2a.com/)"
+    },
+    "8507f23b-6eb9-4677-bd80-563b72dc6b9a": {
+      "id": "8507f23b-6eb9-4677-bd80-563b72dc6b9a",
+      "name": "원투트랜스",
+      "kind": "mover",
+      "family": "daejeon:원투트랜스",
+      "note": "공식 홈페이지: 대전 서구 이삿짐센터 (https://xn--lj2b62srkdmyo9ta.com/)"
+    },
+    "168b1101-0ffe-4933-8b83-63992c832565": {
+      "id": "168b1101-0ffe-4933-8b83-63992c832565",
+      "name": "좋은날익스프레스",
+      "kind": "mover",
+      "family": "gwangju:좋은날익스프레스",
+      "note": "공식 홈페이지: 광주 포장이사·사무실이사·보관이사 (https://www.gooddayexpress.co.kr/)"
+    },
+    "2c29a6fc-b1fe-4854-8742-dadfcf1c1039": {
+      "id": "2c29a6fc-b1fe-4854-8742-dadfcf1c1039",
+      "name": "온나라이삿짐센터",
+      "kind": "mover",
+      "family": "daegu:온나라이삿짐센터",
+      "note": "공식 홈페이지: 대구 포장·일반이사, 사업자등록 기재 (https://siji24.com/)"
+    },
+    "ef69cb56-84a9-4416-8d95-9c2203556d47": {
+      "id": "ef69cb56-84a9-4416-8d95-9c2203556d47",
+      "name": "스마일익스프레스",
+      "kind": "mover",
+      "family": "cheonan:스마일익스프레스",
+      "note": "공식 홈페이지: 천안 포장이사, 물류센터와 화물운송허가번호 기재 (https://smileexpress24.com/)"
+    },
+    "d4253a96-c574-4ce9-a012-af9cd6014ed9": {
+      "id": "d4253a96-c574-4ce9-a012-af9cd6014ed9",
+      "name": "춘천월드이사",
+      "kind": "mover",
+      "family": "chuncheon:춘천월드이사",
+      "note": "업체 소개(당근 동네 업체): 춘천 포장·반포장·사무실이사 (https://www.daangn.com/kr/local-profile/%EC%B6%98%EC%B2%9C%EC%9B%94%EB%93%9C%EC%9D%B4%EC%82%AC-5r8eetuo1x1g/)"
+    },
+    "2be0824d-8219-4702-a7b6-2bb99e0e1ce5": {
+      "id": "2be0824d-8219-4702-a7b6-2bb99e0e1ce5",
+      "name": "하나익스프레스",
+      "kind": "mover",
+      "family": "gg-bucheon:하나익스프레스",
+      "note": "전화번호 등록 정보: 부천 심곡동 이삿짐센터 (https://www.114.co.kr/search/detail?comp_id=1511199&comp_tp_cd=INT&upjong_cd=679104)"
     }
   },
   "families": [

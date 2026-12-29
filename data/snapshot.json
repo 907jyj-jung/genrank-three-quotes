@@ -447,6 +447,62 @@
         }
       ]
     },
+    "1569fe5c-921f-46c7-a270-0d18c8d41c68": {
+      "slug": "여천익스프레스-yeosu",
+      "name": "여천익스프레스",
+      "displayName": "여천익스프레스",
+      "kind": "mover",
+      "family": "yeosu:여천익스프레스",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "https://blog.naver.com/jane0987/80193306821?viewType=pc",
+          "domain": "blog.naver.com",
+          "title": "여수시 포장이사 이삿짐센터 용달이사 원룸이사 - 네이버 블로그"
+        },
+        {
+          "url": "https://www.soonwidot.co.kr/rank/detail.php?id=27992058&rcid=105195&stx=%EC%97%AC%EC%88%98%EC%9D%B4%EC%82%AC%EC%84%BC%ED%84%B0",
+          "domain": "www.soonwidot.co.kr",
+          "title": "국민트랜스 : 여수 이사센터 추천"
+        },
+        {
+          "url": "https://www.soonwidot.co.kr/rank/detail.php?id=27992240&rcid=105195&stx=%EC%97%AC%EC%88%98%EC%9D%B4%EC%82%AC%EC%84%BC%ED%84%B0",
+          "domain": "www.soonwidot.co.kr",
+          "title": "KT익스프레스 : 여수 이사센터 추천 - 인기순위 순위닷"
+        }
+      ]
+    },
+    "168b1101-0ffe-4933-8b83-63992c832565": {
+      "slug": "좋은날익스프레스-gwangju",
+      "name": "좋은날익스프레스",
+      "displayName": "좋은날익스프레스",
+      "kind": "mover",
+      "family": "gwangju:좋은날익스프레스",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "http://www.xn--hc0bk2mj8b76ntiiz2buwa.kr/mobile/2-1.htm",
+          "domain": "www.xn--hc0bk2mj8b76ntiiz2buwa.kr",
+          "title": "xn--hc0bk2mj8b76ntiiz2buwa.kr"
+        },
+        {
+          "url": "https://mcygclean.com/blog/uncategorized/gwangju-moving-company/",
+          "domain": "mcygclean.com",
+          "title": "mcygclean.com"
+        },
+        {
+          "url": "https://www.gooddayexpress.co.kr/",
+          "domain": "www.gooddayexpress.co.kr",
+          "title": "gooddayexpress.co.kr"
+        }
+      ]
+    },
     "169e0d45-165d-4de6-bfa9-7f6a1b5e8e22": {
       "slug": "아정당-gg-ilsan",
       "name": "아정당",
@@ -889,6 +945,62 @@
         }
       ]
     },
+    "2be0824d-8219-4702-a7b6-2bb99e0e1ce5": {
+      "slug": "하나익스프레스-gg-bucheon",
+      "name": "하나익스프레스",
+      "displayName": "하나익스프레스",
+      "kind": "mover",
+      "family": "gg-bucheon:하나익스프레스",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "http://xn--or3b21d13h3uf.org/",
+          "domain": "xn--or3b21d13h3uf.org",
+          "title": "부천이사"
+        },
+        {
+          "url": "https://blog.naver.com/jungmin2984/224082054690",
+          "domain": "blog.naver.com",
+          "title": "부천에서 이사하신다면? 하나익스프레스 솔직 후기 : 네이버 블로그"
+        },
+        {
+          "url": "https://brunch.co.kr/@instructor26/100",
+          "domain": "brunch.co.kr",
+          "title": "부천 이삿짐센터 고르기 어려울 때는 검증된 곳으로!"
+        }
+      ]
+    },
+    "2c29a6fc-b1fe-4854-8742-dadfcf1c1039": {
+      "slug": "온나라이삿짐센터-daegu",
+      "name": "온나라이삿짐센터",
+      "displayName": "온나라이삿짐센터",
+      "kind": "mover",
+      "family": "daegu:온나라이삿짐센터",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "https://siji24.com/",
+          "domain": "siji24.com",
+          "title": "siji24.com"
+        },
+        {
+          "url": "http://www.24good.net/",
+          "domain": "www.24good.net",
+          "title": "24good.net"
+        },
+        {
+          "url": "http://www.xn--pn3b01e1wh3qpnga.kr/",
+          "domain": "www.xn--pn3b01e1wh3qpnga.kr",
+          "title": "xn--pn3b01e1wh3qpnga.kr"
+        }
+      ]
+    },
     "2cce0d94-20d5-45d7-bb38-61f745767145": {
       "slug": "영구크린-gg-paju",
       "name": "영구크린",
@@ -993,6 +1105,34 @@
           "url": "https://tm-coupon.co.kr/2026/03/25/%EC%B2%9C%EC%95%88%EC%8B%9C-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0/",
           "domain": "tm-coupon.co.kr",
           "title": "천안시 이삿짐센터 저렴한 업체 TOP 5 추천"
+        }
+      ]
+    },
+    "2e9487a1-f397-4031-964a-f974dc0f2813": {
+      "slug": "김해합동익스프레스-gimhae",
+      "name": "김해합동익스프레스",
+      "displayName": "김해합동익스프레스",
+      "kind": "mover",
+      "family": "gimhae:김해합동익스프레스",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "https://blog.naver.com/gimhae24love/224526453272",
+          "domain": "blog.naver.com",
+          "title": "김해이삿짐센터 김해이사사랑 | 2년 전 고객님께서 다시 찾아주셨습니다!"
+        },
+        {
+          "url": "https://cafe.naver.com/jymom/690737?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoianltb20iLCJhcnRpY2xlSWQiOjY5MDczNywiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzEzODQyMTgyfQ.TNxb-ZmXpzXmxFiWoQKSoUxkqYGZUhFJxqS1x9GYMmA",
+          "domain": "cafe.naver.com",
+          "title": "편안하고 즐거운 이사를 만들어드려요 김해합동익스프레스^^"
+        },
+        {
+          "url": "https://cafe.naver.com/lovebangtan/57125?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoibG92ZWJhbmd0YW4iLCJhcnRpY2xlSWQiOjU3MTI1LCJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiaXNzdWVkQXQiOjE3OTgzMTM4NDIxNzB9.4gSJ6h-cEEC5gV9xbWTqfR9gLUSnDaTLirRqYdXestU",
+          "domain": "cafe.naver.com",
+          "title": "김해용달이사 1톤 2톤이삿짐 비용 가성비있는곳"
         }
       ]
     },
@@ -1102,34 +1242,6 @@
           "url": "https://www.gooddayexpress.co.kr/",
           "domain": "www.gooddayexpress.co.kr",
           "title": "gooddayexpress.co.kr"
-        }
-      ]
-    },
-    "3237a081-52d4-4d6f-8309-56b2d4cc5685": {
-      "slug": "영구크린-천안-지점-계열-cheonan",
-      "name": "영구크린 천안 지점 계열",
-      "displayName": "영구크린 천안 지점 계열",
-      "kind": "mover",
-      "family": "younggu",
-      "website": null,
-      "description": null,
-      "detailsAt": null,
-      "parentEntityId": null,
-      "sources": [
-        {
-          "url": "https://mcygclean.com/blog/uncategorized/cheonan-moving-company/",
-          "domain": "mcygclean.com",
-          "title": "mcygclean.com"
-        },
-        {
-          "url": "https://smileexpress24.com/",
-          "domain": "smileexpress24.com",
-          "title": "smileexpress24.com"
-        },
-        {
-          "url": "https://www.24gudan.co.kr/",
-          "domain": "www.24gudan.co.kr",
-          "title": "24gudan.co.kr"
         }
       ]
     },
@@ -1565,6 +1677,34 @@
       "parentEntityId": null,
       "sources": []
     },
+    "4d7c4e17-e37f-4d64-bb27-cd13085a37b3": {
+      "slug": "가고파익스프레스-suncheon",
+      "name": "가고파익스프레스",
+      "displayName": "가고파익스프레스",
+      "kind": "mover",
+      "family": "suncheon:가고파익스프레스",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "https://061-727-0024.ezbuilder.co.kr/h/",
+          "domain": "061-727-0024.ezbuilder.co.kr",
+          "title": "순천포장이사,남도익스프레스"
+        },
+        {
+          "url": "https://map.naver.com/p/entry/place/1533008203?entry=pai&placePath=%2Fhome%3Fentry%3Dpai",
+          "domain": "map.naver.com",
+          "title": "가고파익스프레스"
+        },
+        {
+          "url": "https://map.naver.com/p/entry/place/1571084214?entry=pai&placePath=%2Fhome%3Fentry%3Dpai",
+          "domain": "map.naver.com",
+          "title": "정원.조은익스프레스"
+        }
+      ]
+    },
     "4d99fa09-daed-44c0-b200-f3b5b7642fab": {
       "slug": "아정당이사-gg-uijeongbu",
       "name": "아정당이사",
@@ -1602,6 +1742,34 @@
           "url": "https://blog.naver.com/next200208/222554495173",
           "domain": "blog.naver.com",
           "title": "포장이사 업체 순위 정리 (ft. 이삿짐센터, 추천) : 네이버 블로그"
+        }
+      ]
+    },
+    "502982e4-ec40-4991-aba4-dec53ef921f0": {
+      "slug": "포항이사나라-익스프레스-pohang",
+      "name": "포항이사나라 익스프레스",
+      "displayName": "포항이사나라 익스프레스",
+      "kind": "mover",
+      "family": "pohang:포항이사나라익스프레스",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "https://www.daangn.com/kr/local-profile/%ED%8F%AC%ED%95%AD%EC%9D%B4%EC%82%AC%EB%82%98%EB%9D%BC-%EC%9D%B5%EC%8A%A4%ED%94%84%EB%A0%88%EC%8A%A4-3wjj2o3hj1b4/",
+          "domain": "www.daangn.com",
+          "title": "포항이사나라 익스프레스 | 경상북도 포항시 북구 장성동 | 이사 | 당근 동네 업체"
+        },
+        {
+          "url": "https://16612433-mo3.imweb.me/28",
+          "domain": "16612433-mo3.imweb.me",
+          "title": "포항이사업체 동양익스프레스"
+        },
+        {
+          "url": "https://gongstory.com/%ED%8F%AC%ED%95%AD%EC%8B%9C-%EB%B6%81%EA%B5%AC-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0-%EC%B6%94%EC%B2%9C-top-5-%EC%A0%80%EB%A0%B4%ED%95%9C-%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC-%EB%B9%84/",
+          "domain": "gongstory.com",
+          "title": "포항시 북구 이삿짐센터 추천 TOP 5"
         }
       ]
     },
@@ -1761,6 +1929,46 @@
           "url": "https://mobeomexpress.com/",
           "domain": "mobeomexpress.com",
           "title": "청주포장이사"
+        }
+      ]
+    },
+    "561b5600-30fd-496e-99f4-fd3d76e7d064": {
+      "slug": "제일익스프레스포장이사-iksan",
+      "name": "제일익스프레스포장이사",
+      "displayName": "제일익스프레스포장이사",
+      "kind": "mover",
+      "family": "iksan:제일익스프레스포장이사",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": []
+    },
+    "5696c9af-bacf-4fbf-8637-bbadfa13a65a": {
+      "slug": "남도익스프레스-suncheon",
+      "name": "남도익스프레스",
+      "displayName": "남도익스프레스",
+      "kind": "mover",
+      "family": "suncheon:남도익스프레스",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%EC%88%9C%EC%B2%9C_%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC_%EC%97%85%EC%B2%B4_%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0_%EA%B2%AC%EC%A0%81%EB%B9%84%EA%B5%90_%EC%A0%95%EB%A6%AC-42718",
+          "domain": "www.ajd.co.kr",
+          "title": "ajd.co.kr"
+        },
+        {
+          "url": "http://061-727-0024.ezbuilder.co.kr/index.html",
+          "domain": "061-727-0024.ezbuilder.co.kr",
+          "title": "ezbuilder.co.kr"
+        },
+        {
+          "url": "https://061-727-0024.ezbuilder.co.kr/h/",
+          "domain": "061-727-0024.ezbuilder.co.kr",
+          "title": "순천포장이사,남도익스프레스"
         }
       ]
     },
@@ -1935,6 +2143,34 @@
       "detailsAt": null,
       "parentEntityId": null,
       "sources": []
+    },
+    "65d8c47b-52d4-435f-ad56-92958c7be4ca": {
+      "slug": "다날라-익스프레스-포장이사-구미점-gumi",
+      "name": "다날라 익스프레스 포장이사 구미점",
+      "displayName": "다날라 익스프레스 포장이사 구미점",
+      "kind": "mover",
+      "family": "gumi:다날라익스프레스포장이사구미점",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "http://www.xn--2e0bx9yhqdnoi.kr/page/sub2_2",
+          "domain": "www.xn--2e0bx9yhqdnoi.kr",
+          "title": "xn--2e0bx9yhqdnoi.kr"
+        },
+        {
+          "url": "http://xn--i20bz6b39f9pal83bba247foj2a.com/",
+          "domain": "xn--i20bz6b39f9pal83bba247foj2a.com",
+          "title": "xn--i20bz6b39f9pal83bba247foj2a.com"
+        },
+        {
+          "url": "https://www.ajd.co.kr/community/review/detail/%EA%B5%AC%EB%AF%B8_%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC_%EC%95%84%EC%A0%95%EB%8B%B9_%EC%9D%B4%EC%82%AC_%ED%9B%84%EA%B8%B0_%7C_%EA%B5%AC%EB%AF%B8_%3E%EB%8C%80%EA%B5%AC_5%EA%B3%B3_%EB%B9%84%EA%B5%90_%ED%9B%84_%EC%84%A0%ED%83%9D_%EB%A7%8C%EC%A1%B1_%ED%9B%84%EA%B8%B0-96772",
+          "domain": "www.ajd.co.kr",
+          "title": "ajd.co.kr"
+        }
+      ]
     },
     "6684130c-e787-45ba-b967-f8cf54502be5": {
       "slug": "아정당이사-ulsan",
@@ -2125,6 +2361,34 @@
           "url": "https://tenant.zaritalk.com/estimate/public/services/moving/home-moving/gyeonggi/yongin",
           "domain": "tenant.zaritalk.com",
           "title": "용인 포장이사 비용 · 최저가 10만원 · 실제 견적 ..."
+        }
+      ]
+    },
+    "6b30e601-63b3-472d-9ad8-6b6d38bd247d": {
+      "slug": "대신익스프레스-yeosu",
+      "name": "대신익스프레스",
+      "displayName": "대신익스프레스",
+      "kind": "mover",
+      "family": "yeosu:대신익스프레스",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "https://24packing.co.kr/%EC%97%AC%EC%88%98%EC%8B%9C-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0/",
+          "domain": "24packing.co.kr",
+          "title": "여수시 이삿짐센터 저렴한 업체 TOP 5 추천"
+        },
+        {
+          "url": "https://blog.naver.com/jane0987/80193306821?viewType=pc",
+          "domain": "blog.naver.com",
+          "title": "여수시 포장이사 이삿짐센터 용달이사 원룸이사 - 네이버 블로그"
+        },
+        {
+          "url": "https://move.bkinsure.com/%EC%97%AC%EC%88%98%EC%8B%9C-%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC/",
+          "domain": "move.bkinsure.com",
+          "title": "여수시 포장이사 추천 업체 BEST3 (with.이삿짐센터 ..."
         }
       ]
     },
@@ -2530,6 +2794,34 @@
       "parentEntityId": null,
       "sources": []
     },
+    "7a6d8b07-ac72-4870-ac55-ccac476a1516": {
+      "slug": "패밀리익스프레스-gimhae",
+      "name": "패밀리익스프레스",
+      "displayName": "패밀리익스프레스",
+      "kind": "mover",
+      "family": "gimhae:패밀리익스프레스",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "https://www.familyexpress.co.kr/",
+          "domain": "www.familyexpress.co.kr",
+          "title": "familyexpress.co.kr"
+        },
+        {
+          "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%EA%B9%80%ED%95%B4_%EC%9D%B4%EB%8F%99_%EC%9D%B4%EC%82%AC%EC%97%85%EC%B2%B4%2C_%EC%9D%B4%EC%82%AC%EB%B9%84%EC%9A%A9_%EB%B9%84%EA%B5%90_%ED%9B%84%EA%B8%B0_%EC%A2%8B%EC%9D%80_%EC%97%85%EC%B2%B4_%EC%B0%BE%EA%B8%B0-69113",
+          "domain": "www.ajd.co.kr",
+          "title": "ajd.co.kr"
+        },
+        {
+          "url": "https://kimhae2424.com/",
+          "domain": "kimhae2424.com",
+          "title": "kimhae2424.com"
+        }
+      ]
+    },
     "7a7c956d-49f9-476d-bada-d6699fc8023f": {
       "slug": "아정당-이사-yangsan",
       "name": "아정당 이사",
@@ -2555,6 +2847,34 @@
           "url": "https://pf.kakao.com/_haRxmxb",
           "domain": "pf.kakao.com",
           "title": "현대익스프레스 양산이삿짐센터_양산이사"
+        }
+      ]
+    },
+    "7c6a276b-3b35-42c9-953e-c77947d82ad0": {
+      "slug": "호진익스프레스-gg-uijeongbu",
+      "name": "호진익스프레스",
+      "displayName": "호진익스프레스",
+      "kind": "mover",
+      "family": "gg-uijeongbu:호진익스프레스",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "https://estimate.zaritalk.com/%EC%97%85%EC%B2%B4/3840",
+          "domain": "estimate.zaritalk.com",
+          "title": "현대이사서비스 - 경기 의정부시 포장이사 견적 | 자리톡 비교견적"
+        },
+        {
+          "url": "https://fortunetabloid.com/%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%9C-%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC/",
+          "domain": "fortunetabloid.com",
+          "title": "의정부시 포장이사 너무 저렴한 업체 (이삿짐센터 ..."
+        },
+        {
+          "url": "https://narangnews.com/%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%9C-%EC%9D%98%EC%A0%95%EB%B6%80%EB%8F%99-%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0-%EC%B6%94%EC%B2%9C-top-5-%EB%B9%84/",
+          "domain": "narangnews.com",
+          "title": "의정부시 의정부동 포장이사 이삿짐센터 추천 TOP ..."
         }
       ]
     },
@@ -2677,6 +2997,34 @@
         }
       ]
     },
+    "82524d56-d5fb-43e5-906d-05c006eeadba": {
+      "slug": "가가이삿짐센터-jeonju",
+      "name": "가가이삿짐센터",
+      "displayName": "가가이삿짐센터",
+      "kind": "mover",
+      "family": "jeonju:가가이삿짐센터",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "http://gaga2424.com/service",
+          "domain": "gaga2424.com",
+          "title": "gaga2424.com"
+        },
+        {
+          "url": "http://xn--fg4b0is8npqay2boybw33a.kr/",
+          "domain": "xn--fg4b0is8npqay2boybw33a.kr",
+          "title": "xn--fg4b0is8npqay2boybw33a.kr"
+        },
+        {
+          "url": "https://www.barun24.com/",
+          "domain": "www.barun24.com",
+          "title": "barun24.com"
+        }
+      ]
+    },
     "8298dd7e-c94c-4ab9-abd2-459cfc3ec667": {
       "slug": "모두이사",
       "name": "모두이사",
@@ -2768,6 +3116,34 @@
         }
       ]
     },
+    "8507f23b-6eb9-4677-bd80-563b72dc6b9a": {
+      "slug": "원투트랜스-daejeon",
+      "name": "원투트랜스",
+      "displayName": "원투트랜스",
+      "kind": "mover",
+      "family": "daejeon:원투트랜스",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "https://xn--lj2b62srkdmyo9ta.com/",
+          "domain": "xn--lj2b62srkdmyo9ta.com",
+          "title": "xn--lj2b62srkdmyo9ta.com"
+        },
+        {
+          "url": "http://seosanhyosung.co.kr/%EB%8C%80%EC%A0%84%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC-%EC%9E%98%ED%95%98%EB%8A%94-%EC%97%85%EC%B2%B4-%EC%B6%94%EC%B2%9C-%EC%9E%85%EC%86%8C%EB%AC%B8%EB%82%9C-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC/",
+          "domain": "seosanhyosung.co.kr",
+          "title": "대전포장이사 잘하는 업체 추천 입소문난 ..."
+        },
+        {
+          "url": "http://www.appleex.co.kr/",
+          "domain": "www.appleex.co.kr",
+          "title": "애플익스프레스"
+        }
+      ]
+    },
     "876095ca-f9f3-469e-9386-91688d81f4f9": {
       "slug": "이사타임",
       "name": "이사타임",
@@ -2793,6 +3169,34 @@
           "url": "https://dasaja.co.kr/saja_guide/89",
           "domain": "dasaja.co.kr",
           "title": "이사 비용 절약법 총정리 — 2026년 4월 최신"
+        }
+      ]
+    },
+    "8ab2e314-fb87-4588-8b98-f01f932e2b9a": {
+      "slug": "김해이사몰-gimhae",
+      "name": "김해이사몰",
+      "displayName": "김해이사몰",
+      "kind": "mover",
+      "family": "gimhae:김해이사몰",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "https://www.daangn.com/kr/local-profile/%EA%B9%80%ED%95%B4%EC%9D%B4%EC%82%AC%EB%AA%B0-%EA%B0%9C%EC%9D%B8%EC%9A%A9%EB%8B%AC-wmckj2b9z26i/",
+          "domain": "www.daangn.com",
+          "title": "김해이사몰(개인용달) | 경상남도 김해시 외동 | 이사 | 당근 동네 업체"
+        },
+        {
+          "url": "https://www.daangn.com/kr/local-profile/%EA%B9%80%ED%95%B4%ED%99%94%EB%AC%BC%EC%9D%B5%EC%8A%A4%ED%94%84%EB%A0%88%EC%8A%A4-4jkzc56hrqo2/",
+          "domain": "www.daangn.com",
+          "title": "김해화물익스프레스 | 경상남도 김해시 대성동 | 이사 | 당근 동네 업체"
+        },
+        {
+          "url": "https://www.familyexpress.co.kr/",
+          "domain": "www.familyexpress.co.kr",
+          "title": "패밀리익스프레스 – 김해 30년 업력의 이사업체"
         }
       ]
     },
@@ -2875,18 +3279,6 @@
           "title": "구미 대구 경북 이삿짐센터 포장이사는 마무리까지 의리 있는 의리이사 : 네이버 블로그"
         }
       ]
-    },
-    "907add2a-dab2-4e0d-8eb2-c5214c1c1e46": {
-      "slug": "영구크린-목포점-296호점-mokpo",
-      "name": "영구크린 목포점(296호점)",
-      "displayName": "영구크린 목포점(296호점)",
-      "kind": "mover",
-      "family": "younggu",
-      "website": null,
-      "description": null,
-      "detailsAt": null,
-      "parentEntityId": null,
-      "sources": []
     },
     "9140d17a-0a75-4421-96aa-5dc7308f8ea7": {
       "slug": "영구크린-gg-bucheon",
@@ -3079,6 +3471,34 @@
         }
       ]
     },
+    "9a29b877-413d-46be-b650-7246cddc7b5d": {
+      "slug": "우상욱의-이사쟁이-gg-ilsan",
+      "name": "우상욱의 이사쟁이",
+      "displayName": "우상욱의 이사쟁이",
+      "kind": "mover",
+      "family": "gg-ilsan:우상욱의이사쟁이",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "https://blog.naver.com/yosolid/223547951973",
+          "domain": "blog.naver.com",
+          "title": "일산 용달이사, 원룸, 포장이삿짐센터 업체 추천 (반포장, 보관 등) : 네이버 블로그"
+        },
+        {
+          "url": "https://brunch.co.kr/@movinghistory/13",
+          "domain": "brunch.co.kr",
+          "title": "일산 이삿짐센터 스트레스 전혀 없이 마친 솔직 후기!"
+        },
+        {
+          "url": "https://map.naver.com/p/entry/place/1321969628?entry=pai&placePath=%2Fhome%3Fentry%3Dpai",
+          "domain": "map.naver.com",
+          "title": "이편한이사 78호지점"
+        }
+      ]
+    },
     "9c89c317-fc1b-4e58-9c8a-9604a1e079c2": {
       "slug": "통인-익스프레스",
       "name": "통인 익스프레스",
@@ -3222,6 +3642,34 @@
       "parentEntityId": null,
       "sources": []
     },
+    "a40fc2f7-7ebf-4a10-9900-36aa658b40c3": {
+      "slug": "송학익스프레스-wonju",
+      "name": "송학익스프레스",
+      "displayName": "송학익스프레스",
+      "kind": "mover",
+      "family": "wonju:송학익스프레스",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "http://xn--vf4b95icoa9fn7d934a.net/",
+          "domain": "xn--vf4b95icoa9fn7d934a.net",
+          "title": "xn--vf4b95icoa9fn7d934a.net"
+        },
+        {
+          "url": "https://bsdomdgn.com/37910/",
+          "domain": "bsdomdgn.com",
+          "title": "원주시 포장이사 이삿짐센터 잘하는 곳 업체 추천 ..."
+        },
+        {
+          "url": "https://goodinfo2u.com/%EC%9B%90%EC%A3%BC-%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC-%EC%97%85%EC%B2%B4-%EB%B0%98%ED%8F%AC%EC%9E%A5-%EB%B3%B4%EA%B4%80-%EC%9B%90%EB%A3%B8-%EC%9A%A9%EB%8B%AC/",
+          "domain": "goodinfo2u.com",
+          "title": "goodinfo2u.com"
+        }
+      ]
+    },
     "a44917a4-cc48-4580-8c12-629d79cfabd0": {
       "slug": "영구크린-포항점-pohang",
       "name": "영구크린 포항점",
@@ -3311,34 +3759,6 @@
           "url": "https://blog.naver.com/luyluy_/224498401294",
           "domain": "blog.naver.com",
           "title": "보관이사 비용 이삿짐보관 견적 이삿짐센터 업체 후기"
-        }
-      ]
-    },
-    "a831abbb-59b1-4680-a9e3-979b00ce6108": {
-      "slug": "통인익스프레스-춘천점-chuncheon",
-      "name": "통인익스프레스 춘천점",
-      "displayName": "통인익스프레스 춘천점",
-      "kind": "mover",
-      "family": "tongin",
-      "website": null,
-      "description": null,
-      "detailsAt": null,
-      "parentEntityId": null,
-      "sources": [
-        {
-          "url": "https://blog.naver.com/yc33h0uh351/224520696284",
-          "domain": "blog.naver.com",
-          "title": "춘천포장이사 견적이 고민될 때 살펴본 로젠이사"
-        },
-        {
-          "url": "https://moving.picknest.kr/%EC%B6%98%EC%B2%9C-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0-%EC%9E%98%ED%95%98%EB%8A%94%EA%B3%B3-%EC%B6%94%EC%B2%9C",
-          "domain": "moving.picknest.kr",
-          "title": "춘천 이삿짐센터 추천 업체 무료 비용 비교 | 꼼꼼하게 잘하는곳"
-        },
-        {
-          "url": "https://soomgo.com/local-recommend/%EA%B0%95%EC%9B%90-%EC%B6%98%EC%B2%9C%EC%8B%9C/%EA%B0%80%EC%A0%95-%EC%9D%B4%EC%82%AC-%ED%88%AC%EB%A3%B8-%EC%93%B0%EB%A6%AC%EB%A3%B8",
-          "domain": "soomgo.com",
-          "title": "강원 춘천시 지역 가정이사(투룸 이상) 추천고수"
         }
       ]
     },
@@ -3687,18 +4107,6 @@
       "displayName": "아정당 이삿짐센터 후평 30호점",
       "kind": "platform",
       "family": "ajd",
-      "website": null,
-      "description": null,
-      "detailsAt": null,
-      "parentEntityId": null,
-      "sources": []
-    },
-    "b734ae98-e227-4747-a1af-2aad6a9f969d": {
-      "slug": "이사스토리-gimhae",
-      "name": "이사스토리",
-      "displayName": "이사스토리",
-      "kind": "platform",
-      "family": "이사스토리",
       "website": null,
       "description": null,
       "detailsAt": null,
@@ -4077,18 +4485,6 @@
         }
       ]
     },
-    "c8d432ff-c932-4097-91ba-153b5d7399ac": {
-      "slug": "다이사-gimhae",
-      "name": "다이사",
-      "displayName": "다이사",
-      "kind": "platform",
-      "family": "daisa",
-      "website": null,
-      "description": null,
-      "detailsAt": null,
-      "parentEntityId": null,
-      "sources": []
-    },
     "cb292476-1988-406f-991c-441360f5e666": {
       "slug": "이사몰-gg-pyeongtaek",
       "name": "이사몰",
@@ -4320,6 +4716,34 @@
         }
       ]
     },
+    "d4253a96-c574-4ce9-a012-af9cd6014ed9": {
+      "slug": "춘천월드이사-chuncheon",
+      "name": "춘천월드이사",
+      "displayName": "춘천월드이사",
+      "kind": "mover",
+      "family": "chuncheon:춘천월드이사",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "https://bestmove.co.kr/chuncheon/",
+          "domain": "bestmove.co.kr",
+          "title": "춘천 포장이사 업체 견적 비교"
+        },
+        {
+          "url": "https://www.ajd.co.kr/community/review/detail/%EC%B6%A9%EB%82%A8_%EB%85%BC%EC%82%B0%EC%8B%9C_%EC%96%91%EC%B4%8C%EB%A9%B4_%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC_%EC%97%85%EC%B2%B4_%EB%B9%84%EC%9A%A9_%EA%B0%80%EA%B2%A9_%EC%86%94%EC%A7%81%ED%95%9C_%EB%82%B4%EB%8F%88%EB%82%B4%EC%82%B0_%EC%9D%B4%EC%82%AC_%ED%9B%84%EA%B8%B0-82892",
+          "domain": "www.ajd.co.kr",
+          "title": "충남 논산시 양촌면 포장이사 업체 비용 가격 ..."
+        },
+        {
+          "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%EC%B6%98%EC%B2%9C_%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC_%EC%97%85%EC%B2%B4_%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0_%EA%B2%AC%EC%A0%81%EB%B9%84%EA%B5%90_%EC%A0%95%EB%A6%AC-42717",
+          "domain": "www.ajd.co.kr",
+          "title": "춘천 포장이사 업체 이삿짐센터 견적비교 정리"
+        }
+      ]
+    },
     "d6511fcb-c57b-4fe7-aaf7-3527a8038717": {
       "slug": "통인스토리지",
       "name": "통인스토리지",
@@ -4462,34 +4886,6 @@
       "detailsAt": null,
       "parentEntityId": null,
       "sources": []
-    },
-    "debf946f-8871-4116-9489-fa1b0a36ce1e": {
-      "slug": "영구크린-241호점-pohang",
-      "name": "영구크린 241호점",
-      "displayName": "영구크린 241호점",
-      "kind": "mover",
-      "family": "younggu",
-      "website": null,
-      "description": null,
-      "detailsAt": null,
-      "parentEntityId": null,
-      "sources": [
-        {
-          "url": "https://gongstory.com/%ED%8F%AC%ED%95%AD%EC%8B%9C-%EB%B6%81%EA%B5%AC-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0-%EC%B6%94%EC%B2%9C-top-5-%EC%A0%80%EB%A0%B4%ED%95%9C-%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC-%EB%B9%84/",
-          "domain": "gongstory.com",
-          "title": "포항시 북구 이삿짐센터 추천 TOP 5"
-        },
-        {
-          "url": "https://jaksoueuuk.com/32718/",
-          "domain": "jaksoueuuk.com",
-          "title": "포항 북구 포장이사 이삿짐센터 잘하는 곳 업체 ..."
-        },
-        {
-          "url": "https://nwnosoedoo.com/37356/",
-          "domain": "nwnosoedoo.com",
-          "title": "포항 북구 포장이사 이삿짐센터 잘하는 곳 업체 ..."
-        }
-      ]
     },
     "df78fa35-1faf-4c79-a393-0f91201c31a3": {
       "slug": "다이사",
@@ -4757,6 +5153,34 @@
         }
       ]
     },
+    "e795b971-bd7b-483f-aed5-a86b523438d2": {
+      "slug": "현대익스프레스-mokpo",
+      "name": "현대익스프레스",
+      "displayName": "현대익스프레스",
+      "kind": "mover",
+      "family": "mokpo:현대익스프레스",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "http://2854224.com/",
+          "domain": "2854224.com",
+          "title": "목포 믿음익스프레스"
+        },
+        {
+          "url": "https://blog.naver.com/yosolid/223418304541",
+          "domain": "blog.naver.com",
+          "title": "목포 포장이사, 반포장, 보관, 원룸 용달 이삿짐센터 추천 및 후기 : 네이버 블로그"
+        },
+        {
+          "url": "https://m.blog.naver.com/wjdwlsdn54/222939184661",
+          "domain": "m.blog.naver.com",
+          "title": "목포이사 40년 전통으로 꼼꼼하고 믿을만한 곳 삼익이삿짐센터"
+        }
+      ]
+    },
     "e874dee9-9cb4-416b-aed2-e43551e70260": {
       "slug": "다이사-gg-paju",
       "name": "다이사",
@@ -4846,6 +5270,34 @@
           "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%EC%B6%98%EC%B2%9C_%EC%9B%90%EB%A3%B8%EC%9D%B4%EC%82%AC_%EB%B9%84%EC%9A%A9_%EC%98%88%EC%83%81%EA%B2%AC%EC%A0%81_%EB%B9%84%EA%B5%90-42727",
           "domain": "www.ajd.co.kr",
           "title": "ajd.co.kr"
+        }
+      ]
+    },
+    "ec5cc480-797f-4ef4-8978-18670efce228": {
+      "slug": "생생익스프레스-cheongju",
+      "name": "생생익스프레스",
+      "displayName": "생생익스프레스",
+      "kind": "mover",
+      "family": "cheongju:생생익스프레스",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "https://mobeomexpress.com/",
+          "domain": "mobeomexpress.com",
+          "title": "mobeomexpress.com"
+        },
+        {
+          "url": "http://www.5k24.com/bbs/board.php?bo_table=product&wr_id=16",
+          "domain": "www.5k24.com",
+          "title": "5k24.com"
+        },
+        {
+          "url": "https://blog.naver.com/cyoujin022100/224525331909",
+          "domain": "blog.naver.com",
+          "title": "똑똑이 익스프레스"
         }
       ]
     },
@@ -4942,6 +5394,34 @@
           "url": "https://tm-coupon.co.kr/2026/05/11/%EA%B5%AC%EB%AF%B8%EC%8B%9C-%EB%AC%B4%EC%9D%84%EB%A9%B4-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0/",
           "domain": "tm-coupon.co.kr",
           "title": "구미시 무을면 이삿짐센터 저렴한 업체 TOP 5 추천 ..."
+        }
+      ]
+    },
+    "ef69cb56-84a9-4416-8d95-9c2203556d47": {
+      "slug": "스마일익스프레스-cheonan",
+      "name": "스마일익스프레스",
+      "displayName": "스마일익스프레스",
+      "kind": "mover",
+      "family": "cheonan:스마일익스프레스",
+      "website": null,
+      "description": null,
+      "detailsAt": null,
+      "parentEntityId": null,
+      "sources": [
+        {
+          "url": "https://smileexpress24.com/",
+          "domain": "smileexpress24.com",
+          "title": "smileexpress24.com"
+        },
+        {
+          "url": "https://www.xn--vf4b97fx1buf98u78l.com/",
+          "domain": "www.xn--vf4b97fx1buf98u78l.com",
+          "title": "xn--vf4b97fx1buf98u78l.com"
+        },
+        {
+          "url": "https://brunch.co.kr/@smalltool/79",
+          "domain": "brunch.co.kr",
+          "title": "천안 이삿짐센터 추천, 스트레스 없이 끝낸 꿀팁!"
         }
       ]
     },
@@ -6477,14 +6957,14 @@
       "question": "천안 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "ef69cb56-84a9-4416-8d95-9c2203556d47": 7,
         "2e18b1be-0e45-4501-bb1f-c805db86db4a": 4,
         "3ed03145-7e0c-499e-9836-e4a277edbd76": 4,
         "63c7288d-3a4e-442b-b23a-ca4a90ea0198": 4,
         "72d003d5-04da-44ca-b29e-22c9f076489e": 4,
         "97bec221-03b0-4e39-8d49-58f3ddf7405f": 3,
         "1107e17e-40b4-42ef-bd9e-66e9e1ed8fda": 2,
-        "1b09d676-6d73-4227-b95b-baac6b3fe865": 2,
-        "3237a081-52d4-4d6f-8309-56b2d4cc5685": 2
+        "1b09d676-6d73-4227-b95b-baac6b3fe865": 2
       }
     },
     {
@@ -6496,6 +6976,7 @@
       "question": "청주 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "ec5cc480-797f-4ef4-8978-18670efce228": 12,
         "23911c78-443a-40f3-a976-29fa995c04b2": 2,
         "2bc7202c-c58e-4899-8c70-f6f37d9b129b": 2,
         "54092470-7558-48f9-98f8-f61d310dc4c6": 2,
@@ -6514,14 +6995,14 @@
       "question": "춘천 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "d4253a96-c574-4ce9-a012-af9cd6014ed9": 7,
         "6cb1849d-d0d6-4981-99c8-80c842182086": 4,
         "7706abe8-b288-4ac8-be68-d61945ceddfd": 4,
         "b6f7fc64-5e60-402d-8c1c-4f718c292db8": 4,
         "c0b42734-b939-4e06-b184-1bfd01aea678": 4,
         "ec14e9aa-fbd9-4b26-9bec-fcee1d41a703": 3,
         "0e2c59fa-e306-4aeb-a51b-dd0788fcdccb": 2,
-        "6dd3dcdb-fe07-4f71-b64f-2e80277ca344": 2,
-        "a831abbb-59b1-4680-a9e3-979b00ce6108": 2
+        "6dd3dcdb-fe07-4f71-b64f-2e80277ca344": 2
       }
     },
     {
@@ -6534,6 +7015,7 @@
       "trials": 24,
       "mentions": {
         "b30cb9eb-8c4c-460e-aaa4-328d544f98e8": 9,
+        "2c29a6fc-b1fe-4854-8742-dadfcf1c1039": 7,
         "739e5d99-f71f-43d0-980f-ddacbbce6737": 3,
         "eb7ebe47-48c2-403f-aaee-45a6d10d4123": 3,
         "4bcf916a-ba0b-402f-a790-5350853e69e5": 2,
@@ -6549,6 +7031,7 @@
       "question": "대전 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "8507f23b-6eb9-4677-bd80-563b72dc6b9a": 8,
         "3ac3ed16-d5dd-4164-a051-a7b85c33e6e9": 3,
         "18c4557c-7cfc-4b55-892c-c11abe4642a1": 2,
         "6a9e604b-c0ad-49d1-8877-27a2cf2a9066": 2,
@@ -6604,6 +7087,7 @@
       "question": "부천 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "2be0824d-8219-4702-a7b6-2bb99e0e1ce5": 7,
         "b3d14dc8-9301-4d00-8d8c-bde737edd19e": 4,
         "a9f2bed9-1c34-4260-8cfb-a0655e5aec97": 3,
         "3bfdf00d-98db-410f-b742-1e82fac6457f": 2,
@@ -6639,6 +7123,7 @@
       "question": "일산 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "9a29b877-413d-46be-b650-7246cddc7b5d": 12,
         "12477732-560a-425c-874c-5c11e7b7c95e": 4,
         "169e0d45-165d-4de6-bfa9-7f6a1b5e8e22": 3,
         "4acc2056-864d-4653-923f-332355b85df5": 2,
@@ -6708,6 +7193,7 @@
       "question": "의정부 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "7c6a276b-3b35-42c9-953e-c77947d82ad0": 9,
         "697ac8be-2979-4dea-a010-c083a386a22d": 5,
         "e775f8ae-cfe7-4f22-9730-263017dde17e": 4,
         "4d99fa09-daed-44c0-b200-f3b5b7642fab": 3,
@@ -6744,13 +7230,14 @@
       "question": "김해 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "7a6d8b07-ac72-4870-ac55-ccac476a1516": 9,
+        "8ab2e314-fb87-4588-8b98-f01f932e2b9a": 8,
         "8b76fa21-fc05-42c8-9447-7fe7aaf63c03": 4,
         "b447ac63-70a7-43df-8ce4-005bb416486d": 4,
         "d7b43e1d-04c5-41ef-8ece-82f27ab48132": 4,
+        "2e9487a1-f397-4031-964a-f974dc0f2813": 3,
         "72352f29-f8b0-4d3b-98a6-9fb5f49e0ae0": 2,
-        "7789f97f-1b82-473a-b583-a494d2fa3434": 2,
-        "b734ae98-e227-4747-a1af-2aad6a9f969d": 2,
-        "c8d432ff-c932-4097-91ba-153b5d7399ac": 2
+        "7789f97f-1b82-473a-b583-a494d2fa3434": 2
       }
     },
     {
@@ -6762,6 +7249,7 @@
       "question": "구미 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "65d8c47b-52d4-435f-ad56-92958c7be4ca": 9,
         "8fcdaca9-4b44-4801-90ed-dc4971da465d": 4,
         "10e44965-aef9-4771-a33d-74c28fd726a7": 3,
         "ee6877c1-7dd4-4a95-bd00-416fcaf34e4f": 3,
@@ -6778,6 +7266,7 @@
       "question": "광주 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "168b1101-0ffe-4933-8b83-63992c832565": 8,
         "310eae0e-6c0b-40e3-8262-2f9daa71ff46": 6,
         "1105e8e0-e932-46d2-9f39-b246ba30d475": 4,
         "42135111-c678-42c4-85dc-afcf5d06f668": 4,
@@ -6796,6 +7285,7 @@
       "question": "익산 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "561b5600-30fd-496e-99f4-fd3d76e7d064": 4,
         "10effbbd-a01d-454d-a09f-1aee90fcfc8f": 3
       }
     },
@@ -6825,6 +7315,7 @@
       "question": "전주 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "82524d56-d5fb-43e5-906d-05c006eeadba": 11,
         "63097a0b-6624-4678-85a4-07b8a302b93c": 5,
         "75c4d097-4cfc-4d17-bb44-0885d2177105": 4,
         "525e1d80-539e-4032-815d-6f753b4272bd": 2
@@ -6852,14 +7343,14 @@
       "question": "목포 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "e795b971-bd7b-483f-aed5-a86b523438d2": 10,
         "3970ba00-bcc3-490b-8ca8-c56aa57f1d59": 6,
         "83752a40-0fe8-4010-b145-cbffa327d82a": 5,
         "022cda41-587e-4deb-a266-31ce1f856aa4": 4,
         "2f24b04e-1292-4797-af57-05deebf25800": 4,
         "a0b5928a-cbcb-48c2-94b1-1f6a21a8a440": 4,
         "3a6b8fc1-3e2f-45d7-baf7-a48633261637": 3,
-        "7e3eacd2-a536-4efb-b5bf-9c1f771da4f0": 2,
-        "907add2a-dab2-4e0d-8eb2-c5214c1c1e46": 2
+        "7e3eacd2-a536-4efb-b5bf-9c1f771da4f0": 2
       }
     },
     {
@@ -6871,14 +7362,14 @@
       "question": "포항 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "502982e4-ec40-4991-aba4-dec53ef921f0": 10,
         "2f58bf7c-9554-4d7e-8f98-073f2aabe9d7": 5,
         "82feac52-a804-44e0-9587-618905012682": 3,
         "a44917a4-cc48-4580-8c12-629d79cfabd0": 3,
         "a6810f64-7773-432b-83a4-2f8eee9abb6e": 3,
         "10839895-7992-4973-ab44-fcded02b4b63": 2,
         "48289bbf-30e0-4c1f-9735-3c24355758b8": 2,
-        "5cc0f0c8-ee75-4b8e-80f9-5576b54c32eb": 2,
-        "debf946f-8871-4116-9489-fa1b0a36ce1e": 2
+        "5cc0f0c8-ee75-4b8e-80f9-5576b54c32eb": 2
       }
     },
     {
@@ -6890,6 +7381,8 @@
       "question": "순천 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "5696c9af-bacf-4fbf-8637-bbadfa13a65a": 15,
+        "4d7c4e17-e37f-4d64-bb27-cd13085a37b3": 5,
         "57625b45-aea2-41eb-8fb1-f94f4c7c457d": 4,
         "2b91ab81-977d-4ceb-8b5a-2fcdd2faec60": 3,
         "37d98dc9-cbcf-4964-bcf4-daaac09d079f": 3,
@@ -6922,6 +7415,7 @@
       "question": "원주 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "a40fc2f7-7ebf-4a10-9900-36aa658b40c3": 12,
         "e98179ba-0ff6-4f9d-9593-c13bb3f0ff0f": 3,
         "443e2a1f-4fe2-4c68-b627-2da34c6f99ad": 2,
         "6c9f4812-2259-4215-b8d9-5975612a6bfa": 2,
@@ -6955,6 +7449,8 @@
       "question": "여수 이삿짐센터 추천해 줘",
       "trials": 24,
       "mentions": {
+        "6b30e601-63b3-472d-9ad8-6b6d38bd247d": 9,
+        "1569fe5c-921f-46c7-a270-0d18c8d41c68": 5,
         "5ce50f43-8086-4d62-bc0c-47113bb5fa25": 4,
         "e2592fa9-bd3b-44dc-b2be-ea6323e0b80f": 4,
         "1af16b67-d2b3-43eb-80c7-1d7453a1a803": 2,
