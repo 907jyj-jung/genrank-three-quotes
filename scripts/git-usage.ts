@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -32,6 +33,15 @@ function toGitPath(repoRoot: string, filePath: string): string {
   return relative(repoRoot, resolve(filePath)).replace(/\\/g, '/');
 }
 
+function reservationId(): string {
+  const runId = process.env.GITHUB_RUN_ID?.trim();
+  if (runId) {
+    const attempt = process.env.GITHUB_RUN_ATTEMPT?.trim();
+    return attempt ? `run ${runId}-${attempt}` : `run ${runId}`;
+  }
+  return `nonce ${randomBytes(12).toString('hex')}`;
+}
+
 export function reserveUsageCommitAndPush(
   usagePath: string,
   options: { remote?: string; branch?: string } = {},
@@ -55,7 +65,7 @@ export function reserveUsageCommitAndPush(
   }
 
   const committed = tryGit(
-    ['-c', `user.name=${BOT_NAME}`, '-c', `user.email=${BOT_EMAIL}`, 'commit', '--only', '-m', 'Reserve GenRank weekly usage', '--', relUsage],
+    ['-c', `user.name=${BOT_NAME}`, '-c', `user.email=${BOT_EMAIL}`, 'commit', '--only', '-m', `Reserve GenRank weekly usage (${reservationId()})`, '--', relUsage],
     repoRoot,
   );
   if (!committed.ok) {
@@ -63,11 +73,37 @@ export function reserveUsageCommitAndPush(
     throw new UsageLedgerError('RESERVE_FAILED', `예약 사용량 커밋에 실패했습니다: ${committed.stderr.trim()}`);
   }
 
+  const headCheck = tryGit(['rev-parse', 'HEAD'], repoRoot);
+  if (!headCheck.ok) {
+    tryGit(['reset', '--mixed', 'HEAD~1'], repoRoot);
+    throw new UsageLedgerError('RESERVE_FAILED', `예약 커밋 해시 확인에 실패했습니다: ${headCheck.stderr.trim()}`);
+  }
+  const expectedSha = headCheck.stdout.trim();
+
   // Never force-push or pull --rebase on reservation failure; abort cleanly so other runners' ledgers are never overwritten.
   const pushed = tryGit(['push', remote, `HEAD:${branch}`], repoRoot);
   if (!pushed.ok) {
     tryGit(['reset', '--mixed', 'HEAD~1'], repoRoot);
     throw new UsageLedgerError('RESERVE_FAILED', `예약 사용량 push에 실패했습니다: ${pushed.stderr.trim()}`);
+  }
+
+  const ref = `refs/heads/${branch}`;
+  const verified = tryGit(['ls-remote', '--exit-code', remote, ref], repoRoot);
+  const remoteSha = verified.ok
+    ? verified.stdout
+      .trim()
+      .split(/\r?\n/)
+      .map((line) => line.trim().split(/\s+/))
+      .find((cols) => cols[1] === ref)?.[0] ?? ''
+    : '';
+  if (!verified.ok || !expectedSha || remoteSha !== expectedSha) {
+    tryGit(['reset', '--mixed', 'HEAD~1'], repoRoot);
+    throw new UsageLedgerError(
+      'RESERVE_FAILED',
+      verified.ok
+        ? `원격 ${ref} 커밋(${remoteSha || '없음'})이 예약 커밋(${expectedSha})과 일치하지 않습니다.`
+        : `원격 ${ref} 커밋 확인에 실패했습니다: ${verified.stderr.trim()}`,
+    );
   }
 }
 

@@ -45,6 +45,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm test
       - name: Collect weekly snapshot
         id: collect
         if: github.event_name != 'push'
@@ -87,7 +88,6 @@ jobs:
           RESERVED: ${{ steps.collect.outputs.reserved }}
         shell: bash
         run: node --import tsx scripts/git-usage.ts commit
-      - run: npm test
       - run: npm run build
       - run: npm run check:secrets
       - uses: actions/configure-pages@v5

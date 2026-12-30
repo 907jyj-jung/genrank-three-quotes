@@ -73,28 +73,27 @@ let sharedPreloadUrl = '';
 let sharedEmptyGitConfig = '';
 const tempRoots: string[] = [];
 
-beforeAll(() => {
-  sharedRoot = mkdtempSync(join(tmpdir(), 'genrank-wf-seed-'));
-  sharedEmptyGitConfig = join(sharedRoot, 'empty.gitconfig');
-  writeFileSync(sharedEmptyGitConfig, '', 'utf8');
-  sharedPreloadUrl = createPreload(sharedRoot);
-  sharedSeed = join(sharedRoot, 'seed');
-  const env: Record<string, string> = {
+function seedEnv(root: string): Record<string, string> {
+  return {
     PATH: process.env.PATH ?? process.env.Path ?? '',
-    HOME: process.env.HOME ?? process.env.USERPROFILE ?? sharedRoot,
-    USERPROFILE: process.env.USERPROFILE ?? sharedRoot,
+    HOME: process.env.HOME ?? process.env.USERPROFILE ?? root,
+    USERPROFILE: process.env.USERPROFILE ?? root,
     SystemRoot: process.env.SystemRoot ?? 'C:\\Windows',
     TEMP: process.env.TEMP ?? tmpdir(),
     TMP: process.env.TMP ?? tmpdir(),
     GIT_CONFIG_NOSYSTEM: '1',
     GIT_CONFIG_GLOBAL: sharedEmptyGitConfig,
   };
+}
+
+function createSeedRepo(sourceRepo: string, destDir: string, root: string): string {
+  const env = seedEnv(root);
   const git = (args: string[], cwd: string, allowFail = false) => {
     const res = spawnSync('git', args, { cwd, env, encoding: 'utf8' });
     if (res.status !== 0 && !allowFail) throw new Error(`git ${args.join(' ')}: ${res.stderr}`);
     return res;
   };
-  git(['clone', '-q', '--no-hardlinks', repoRoot, sharedSeed], sharedRoot);
+  git(['clone', '-q', '--no-hardlinks', sourceRepo, destDir], root);
   for (const rel of [
     '.github/workflows/refresh.yml',
     '.gitignore',
@@ -105,14 +104,25 @@ beforeAll(() => {
   ]) {
     const srcPath = join(repoRoot, rel);
     if (!existsSync(srcPath)) continue;
-    const dstPath = join(sharedSeed, rel);
+    const dstPath = join(destDir, rel);
     mkdirSync(dirname(dstPath), { recursive: true });
     writeFileSync(dstPath, readFileSync(srcPath));
   }
-  git(['add', '-A'], sharedSeed);
-  if (git(['diff', '--cached', '--quiet'], sharedSeed, true).status !== 0) {
-    git(['-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-q', '-m', 'seed'], sharedSeed);
+  mkdirSync(join(destDir, 'data'), { recursive: true });
+  writeFileSync(join(destDir, 'data', 'usage.json'), '{\n  "weeks": {}\n}\n', 'utf8');
+  git(['add', '-A'], destDir);
+  if (git(['diff', '--cached', '--quiet'], destDir, true).status !== 0) {
+    git(['-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-q', '-m', 'seed'], destDir);
   }
+  return destDir;
+}
+
+beforeAll(() => {
+  sharedRoot = mkdtempSync(join(tmpdir(), 'genrank-wf-seed-'));
+  sharedEmptyGitConfig = join(sharedRoot, 'empty.gitconfig');
+  writeFileSync(sharedEmptyGitConfig, '', 'utf8');
+  sharedPreloadUrl = createPreload(sharedRoot);
+  sharedSeed = createSeedRepo(repoRoot, join(sharedRoot, 'seed'), sharedRoot);
 });
 
 afterEach(() => {
@@ -185,6 +195,7 @@ type RunOpts = {
   kill?: number;
   tz?: string;
   skipCommit?: boolean;
+  extraEnv?: Record<string, string>;
 };
 
 function spawnAsync(
@@ -204,7 +215,7 @@ function spawnAsync(
   });
 }
 
-function createScenario() {
+function createScenario(seedRepo = sharedSeed) {
   const root = mkdtempSync(join(tmpdir(), 'genrank-wf-'));
   tempRoots.push(root);
   const remote = join(root, 'remote.git');
@@ -242,7 +253,7 @@ function createScenario() {
     return res;
   }
 
-  shSync('git', ['clone', '-q', '--bare', sharedSeed, remote], root);
+  shSync('git', ['clone', '-q', '--bare', seedRepo, remote], root);
 
   let runCounter = 0;
   const totalCost = () =>
@@ -275,6 +286,7 @@ function createScenario() {
       ...(opts.tz ? { TZ: opts.tz } : {}),
       ...(opts.kill ? { QA_KILL_AT: String(countLines() + opts.kill) } : {}),
       ...(opts.fail ? { QA_FAIL: opts.fail } : {}),
+      ...(opts.extraEnv ?? {}),
     };
   }
 
@@ -325,7 +337,7 @@ function createScenario() {
     return Number(shSync('git', ['--git-dir', remote, 'rev-list', '--count', 'main'], root).stdout.trim());
   }
 
-  return { root, remote, baseEnv, checkout, collect, commit, run, totalCost, remoteUsage, remoteCommitCount, collectEnv };
+  return { root, remote, baseEnv, shSync, sh, checkout, collect, commit, run, totalCost, remoteUsage, remoteCommitCount, collectEnv };
 }
 
 describe('refresh workflow integration', () => {
@@ -511,5 +523,164 @@ describe('refresh workflow integration', () => {
       expect(r.cost, `${tz} ${now}`).toBe(expectedCost);
     }
     expect(s.remoteUsage()).toEqual({ '2026-W53': 48, '2027-W01': 48 });
+  });
+
+  it('seeds workflow tests with a clean temporary ledger even when the source repo has recorded usage', async () => {
+    const work = mkdtempSync(join(tmpdir(), 'genrank-wf-dirty-'));
+    tempRoots.push(work);
+    const dirtySource = join(work, 'dirty-source');
+    const env = seedEnv(work);
+    const git = (args: string[], cwd: string) => {
+      const res = spawnSync('git', args, { cwd, env, encoding: 'utf8' });
+      if (res.status !== 0) throw new Error(`git ${args.join(' ')}: ${res.stderr}`);
+      return res;
+    };
+    git(['clone', '-q', '--no-hardlinks', sharedSeed, dirtySource], work);
+    writeFileSync(
+      join(dirtySource, 'data', 'usage.json'),
+      JSON.stringify({ weeks: { '2027-W01': { calls: 48, runs: 1, updatedAt: '2027-01-05T01:17:00.000Z' } } }, null, 2) + '\n',
+      'utf8',
+    );
+    git(['add', 'data/usage.json'], dirtySource);
+    git(['-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-q', '-m', 'record usage'], dirtySource);
+
+    const cleanSeed = createSeedRepo(dirtySource, join(work, 'clean-seed'), work);
+    expect(JSON.parse(readFileSync(join(cleanSeed, 'data', 'usage.json'), 'utf8'))).toEqual({ weeks: {} });
+    expect(JSON.parse(git(['show', 'HEAD:data/usage.json'], cleanSeed).stdout)).toEqual({ weeks: {} });
+
+    const s = createScenario(cleanSeed);
+    const a = await s.run();
+    expect(a.collectExit, a.collectOutput).toBe(0);
+    expect(a.commitExit, a.commitOutput).toBe(0);
+    expect(a.cost).toBe(48);
+    expect(a.remoteUsage).toEqual({ '2027-W01': 48 });
+  });
+
+  it('runs test before collect and continues through build and deploy conditions when weekly cap is reached', async () => {
+    const testIdx = workflowText.indexOf('- run: npm test');
+    const collectIdx = workflowText.indexOf('id: collect');
+    const commitIdx = workflowText.indexOf('- name: Commit snapshot and usage');
+    const buildIdx = workflowText.indexOf('- run: npm run build');
+    const secretsIdx = workflowText.indexOf('- run: npm run check:secrets');
+    const uploadIdx = workflowText.indexOf('actions/upload-pages-artifact@v3');
+    const deploySection = workflowText.slice(workflowText.indexOf('\n  deploy:'));
+
+    expect(testIdx).toBeGreaterThan(-1);
+    expect(testIdx).toBeLessThan(collectIdx);
+    expect(collectIdx).toBeLessThan(commitIdx);
+    expect(commitIdx).toBeLessThan(buildIdx);
+    expect(buildIdx).toBeLessThan(secretsIdx);
+    expect(secretsIdx).toBeLessThan(uploadIdx);
+    expect(deploySection).toMatch(/needs:\s*build/);
+    expect(deploySection).not.toMatch(/^\s*if:/m);
+
+    const s = createScenario();
+    const first = await s.run();
+    expect(first.collectExit, first.collectOutput).toBe(0);
+    expect(first.commitExit, first.commitOutput).toBe(0);
+    expect(s.remoteUsage()).toEqual({ '2027-W01': 48 });
+
+    // Next weekly run checks out main with usage already recorded on disk.
+    const d2 = s.checkout();
+    expect(JSON.parse(readFileSync(join(d2, 'data', 'usage.json'), 'utf8')).weeks['2027-W01'].calls).toBe(48);
+
+    // Confirm test seed derived from a usage-recorded repo still gets an isolated empty ledger.
+    const seededFromRecorded = createSeedRepo(d2, join(s.root, 'seed-from-recorded'), s.root);
+    expect(JSON.parse(readFileSync(join(seededFromRecorded, 'data', 'usage.json'), 'utf8'))).toEqual({ weeks: {} });
+
+    const skipped = await s.collect(d2, { force: false });
+    expect(skipped.status, skipped.output).toBe(0);
+    expect(skipped.updated).toBe('false');
+    expect(skipped.reserved).toBe('false');
+    expect(s.totalCost()).toBe(48);
+
+    // Commit step condition (steps.collect.outputs.reserved == 'true') is false; build and secret check still succeed.
+    const build = await s.sh(BASH, ['--noprofile', '--norc', '-eo', 'pipefail', '-c', 'npm run build'], d2, {}, true);
+    expect(build.status, `${build.stdout}\n${build.stderr}`).toBe(0);
+    expect(existsSync(join(d2, 'dist', 'index.html'))).toBe(true);
+
+    const secrets = await s.sh(BASH, ['--noprofile', '--norc', '-eo', 'pipefail', '-c', 'npm run check:secrets'], d2, {}, true);
+    expect(secrets.status, `${secrets.stdout}\n${secrets.stderr}`).toBe(0);
+  });
+
+  it('blocks a second runner deterministically when both reserve at the exact same commit timestamp', async () => {
+    const fixedDate = '2027-01-05T10:17:00+09:00';
+    const s = createScenario();
+    const d1 = s.checkout();
+    const d2 = s.checkout();
+
+    const c1 = await s.collect(d1, {
+      extraEnv: { GIT_AUTHOR_DATE: fixedDate, GIT_COMMITTER_DATE: fixedDate },
+    });
+    const c2 = await s.collect(d2, {
+      extraEnv: { GIT_AUTHOR_DATE: fixedDate, GIT_COMMITTER_DATE: fixedDate },
+    });
+
+    expect(c1.status, c1.output).toBe(0);
+    expect(c2.status, c2.output).toBe(43);
+    expect(c2.reserved).toBe('false');
+    expect(s.totalCost()).toBe(48);
+
+    const k1 = await s.commit(d1, c1);
+    expect(k1.status, k1.output).toBe(0);
+    expect(s.remoteUsage()).toEqual({ '2027-W01': 48 });
+
+    // Also verify GitHub Actions run ID + attempt uniqueness under identical timestamps.
+    const sGh = createScenario();
+    const g1 = sGh.checkout();
+    const g2 = sGh.checkout();
+    const r1 = await sGh.collect(g1, {
+      extraEnv: {
+        GIT_AUTHOR_DATE: fixedDate,
+        GIT_COMMITTER_DATE: fixedDate,
+        GITHUB_RUN_ID: '987654321',
+        GITHUB_RUN_ATTEMPT: '1',
+      },
+    });
+    const r2 = await sGh.collect(g2, {
+      extraEnv: {
+        GIT_AUTHOR_DATE: fixedDate,
+        GIT_COMMITTER_DATE: fixedDate,
+        GITHUB_RUN_ID: '987654321',
+        GITHUB_RUN_ATTEMPT: '2',
+      },
+    });
+    expect(r1.status, r1.output).toBe(0);
+    expect(r2.status, r2.output).toBe(43);
+    expect(sGh.totalCost()).toBe(48);
+    const msg = sGh.shSync('git', ['log', '-1', '--format=%s'], g1).stdout.trim();
+    expect(msg).toContain('987654321');
+    expect(msg).toContain('1');
+  });
+
+  it('aborts with zero API calls when remote SHA verification mismatches or fails after push', async () => {
+    // Case 1: remote ref does not match our pushed reservation SHA.
+    const sMismatch = createScenario();
+    const mismatchHook = join(sMismatch.remote, 'hooks', 'post-receive');
+    writeFileSync(
+      mismatchHook,
+      '#!/bin/sh\nwhile read oldrev newrev ref; do git update-ref "$ref" "$oldrev"; done\n',
+      { mode: 0o755 },
+    );
+    const d1 = sMismatch.checkout();
+    const c1 = await sMismatch.collect(d1);
+    expect(c1.status, c1.output).toBe(43);
+    expect(c1.reserved).toBe('false');
+    expect(sMismatch.totalCost()).toBe(0);
+    expect(sMismatch.remoteUsage()).toEqual({});
+
+    // Case 2: remote ref lookup (ls-remote) fails after push.
+    const sMissingRef = createScenario();
+    const missingHook = join(sMissingRef.remote, 'hooks', 'post-receive');
+    writeFileSync(
+      missingHook,
+      '#!/bin/sh\nwhile read oldrev newrev ref; do git update-ref -d "$ref"; done\n',
+      { mode: 0o755 },
+    );
+    const d2 = sMissingRef.checkout();
+    const c2 = await sMissingRef.collect(d2);
+    expect(c2.status, c2.output).toBe(43);
+    expect(c2.reserved).toBe('false');
+    expect(sMissingRef.totalCost()).toBe(0);
   });
 }, 120_000);
