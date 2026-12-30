@@ -8,23 +8,29 @@ import { readUsage, UsageLedgerError } from './usage';
 const BOT_NAME = '907jyj-jung';
 const BOT_EMAIL = '261475905+907jyj-jung@users.noreply.github.com';
 
-function runGit(args: string[], cwd: string): string {
+const LS_REMOTE_TIMEOUT_MS = 20_000;
+
+function runGit(args: string[], cwd: string, timeout?: number): string {
   return execFileSync('git', args, {
     cwd,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
+    ...(timeout !== undefined ? { timeout, killSignal: 'SIGKILL' as const } : {}),
   });
 }
 
-function tryGit(args: string[], cwd: string): { ok: boolean; stdout: string; stderr: string } {
+function tryGit(args: string[], cwd: string, timeout?: number): { ok: boolean; stdout: string; stderr: string } {
   try {
-    return { ok: true, stdout: runGit(args, cwd), stderr: '' };
+    return { ok: true, stdout: runGit(args, cwd, timeout), stderr: '' };
   } catch (error) {
-    const err = error as { stdout?: string | Buffer; stderr?: string | Buffer };
+    const err = error as { stdout?: string | Buffer; stderr?: string | Buffer; code?: string };
+    const stderr = String(err.stderr ?? '');
     return {
       ok: false,
       stdout: String(err.stdout ?? ''),
-      stderr: String(err.stderr ?? ''),
+      stderr: timeout !== undefined && err.code === 'ETIMEDOUT'
+        ? `git ${args[0]} timed out after ${timeout} ms (ETIMEDOUT)`
+        : stderr,
     };
   }
 }
@@ -34,12 +40,13 @@ function toGitPath(repoRoot: string, filePath: string): string {
 }
 
 function reservationId(): string {
+  const nonce = randomBytes(12).toString('hex');
   const runId = process.env.GITHUB_RUN_ID?.trim();
   if (runId) {
     const attempt = process.env.GITHUB_RUN_ATTEMPT?.trim();
-    return attempt ? `run ${runId}-${attempt}` : `run ${runId}`;
+    return attempt ? `run ${runId}-${attempt}-${nonce}` : `run ${runId}-${nonce}`;
   }
-  return `nonce ${randomBytes(12).toString('hex')}`;
+  return `nonce ${nonce}`;
 }
 
 export function reserveUsageCommitAndPush(
@@ -88,7 +95,7 @@ export function reserveUsageCommitAndPush(
   }
 
   const ref = `refs/heads/${branch}`;
-  const verified = tryGit(['ls-remote', '--exit-code', remote, ref], repoRoot);
+  const verified = tryGit(['ls-remote', '--exit-code', remote, ref], repoRoot, LS_REMOTE_TIMEOUT_MS);
   const remoteSha = verified.ok
     ? verified.stdout
       .trim()

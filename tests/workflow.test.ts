@@ -683,4 +683,114 @@ describe('refresh workflow integration', () => {
     expect(c2.reserved).toBe('false');
     expect(sMissingRef.totalCost()).toBe(0);
   });
+
+  it('creates different reservations for the same run ID and attempt in the same second', async () => {
+    const fixedDate = '2027-01-05T10:17:00+09:00';
+    const s = createScenario();
+    const d1 = s.checkout();
+    const d2 = s.checkout();
+    const head = (dir: string) => s.shSync('git', ['rev-parse', 'HEAD'], dir).stdout.trim();
+    const base = head(d1);
+    expect(head(d2)).toBe(base);
+    const extraEnv = {
+      GIT_AUTHOR_DATE: fixedDate,
+      GIT_COMMITTER_DATE: fixedDate,
+      GITHUB_RUN_ID: '999',
+      GITHUB_RUN_ATTEMPT: '1',
+    };
+
+    const first = await s.collect(d1, { extraEnv });
+    const firstSha = head(d1);
+    const firstCost = s.totalCost();
+    const second = await s.collect(d2, { extraEnv });
+
+    expect(first.status, first.output).toBe(0);
+    expect(firstCost).toBe(48);
+    expect(second.status, second.output).toBe(43);
+    expect(second.reserved).toBe('false');
+    expect(s.totalCost() - firstCost).toBe(0);
+    expect(head(d2)).toBe(base);
+    expect(s.shSync('git', ['--git-dir', s.remote, 'rev-parse', 'main'], s.root).stdout.trim()).toBe(firstSha);
+    const message = s.shSync('git', ['log', '-1', '--format=%s'], d1).stdout.trim();
+    expect(message).toMatch(/Reserve GenRank weekly usage \(run 999-1-[0-9a-f]{24}\)/);
+    const losing = s.shSync('git', ['reflog', '--format=%H %gs', 'HEAD'], d2).stdout
+      .split(/\r?\n/)
+      .find((line) => line.includes('commit') && line.includes('Reserve GenRank weekly usage'));
+    expect(losing).toBeDefined();
+    const losingSha = losing!.split(' ')[0];
+    expect(losingSha).not.toBe(firstSha);
+    const losingMessage = s.shSync('git', ['log', '-1', '--format=%s', losingSha], d2).stdout.trim();
+    expect(losingMessage).toMatch(/Reserve GenRank weekly usage \(run 999-1-[0-9a-f]{24}\)/);
+    expect(losingMessage).not.toBe(message);
+  });
+
+  it('aborts with zero API calls when ls-remote hangs after push', async () => {
+    const s = createScenario();
+    const d = s.checkout();
+    const base = s.shSync('git', ['rev-parse', 'HEAD'], d).stdout.trim();
+    const hang = join(s.root, 'hang-upload-pack.cjs');
+    const marker = join(s.root, 'hang.pid');
+    const observed = join(s.root, 'timeout.json');
+    const preload = join(s.root, 'short-timeout.mjs');
+    writeFileSync(hang, [
+      "const fs = require('node:fs');",
+      'fs.writeFileSync(' + JSON.stringify(marker) + ', String(process.pid));',
+      "// Eventually answer so a missing timeout fails the test instead of hanging the suite.",
+      "// The collector preload accelerates setTimeout, so wait synchronously here.",
+      "Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);",
+      "const child = require('node:child_process').spawnSync('git', ['upload-pack', ...process.argv.slice(2)], { stdio: 'inherit' });",
+      "process.exit(child.status ?? 1);",
+    ].join('\n'), 'utf8');
+    writeFileSync(preload, [
+      "import childProcess from 'node:child_process';",
+      "import fs from 'node:fs';",
+      "import { syncBuiltinESMExports } from 'node:module';",
+      "const original = childProcess.execFileSync;",
+      "childProcess.execFileSync = function (file, args, options) {",
+      "  if (file === 'git' && Array.isArray(args) && args[0] === 'ls-remote') {",
+      "    const timeout = options && options.timeout;",
+      "    fs.writeFileSync(process.env.TEST_TIMEOUT_FILE, JSON.stringify({ timeout: timeout ?? null }));",
+      "    if (timeout) options = { ...options, timeout: Math.min(timeout, 1500) };",
+      "  }",
+      "  return original.call(this, file, args, options);",
+      "};",
+      "syncBuiltinESMExports();",
+    ].join('\n'), 'utf8');
+    const quote = (value: string) => '"' + value.replaceAll('\\', '/') + '"';
+    s.shSync('git', ['config', 'remote.origin.uploadpack', quote(process.execPath) + ' ' + quote(hang)], d);
+
+    try {
+      const out = join(s.root, 'timeout.out');
+      const result = await s.sh(
+        process.execPath,
+        ['--import', pathToFileURL(join(repoRoot, 'node_modules', 'tsx', 'dist', 'loader.mjs')).href, 'scripts/collect.ts', '--push-reservation', '--force'],
+        d,
+        {
+          ...s.collectEnv(out),
+          NODE_OPTIONS: '--import=' + sharedPreloadUrl + ' --import=' + pathToFileURL(preload).href,
+          TEST_TIMEOUT_FILE: observed,
+        },
+        true,
+      );
+      const output = result.stdout + '\n' + result.stderr;
+      expect(existsSync(marker), output).toBe(true);
+      expect(result.status, output).toBe(43);
+      expect(s.totalCost(), output).toBe(0);
+      expect(output).toContain('ETIMEDOUT');
+      const configured = JSON.parse(readFileSync(observed, 'utf8')) as { timeout: number | null };
+      expect(configured.timeout).toBeGreaterThanOrEqual(15_000);
+      expect(configured.timeout).toBeLessThanOrEqual(30_000);
+      expect(headOf(d)).toBe(base);
+      // The unconfirmed reservation remains on the remote and still counts against the cap.
+      expect(Object.values(s.remoteUsage())).toEqual([60]);
+    } finally {
+      if (existsSync(marker)) {
+        try { process.kill(Number(readFileSync(marker, 'utf8'))); } catch { /* already exited */ }
+      }
+    }
+
+    function headOf(dir: string) {
+      return s.shSync('git', ['rev-parse', 'HEAD'], dir).stdout.trim();
+    }
+  });
 }, 120_000);
