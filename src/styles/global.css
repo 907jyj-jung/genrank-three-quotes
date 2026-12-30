@@ -197,6 +197,9 @@ body:has(.workspace) { padding-bottom: calc(60px + env(safe-area-inset-bottom));
   .comparison-desktop .sum-row td { padding-block: 12px; }
 }
 @media (max-width: 430px) {
+  /* Keep the three controls on one line, including on the narrowest of the three cards. */
+  .sheet-actions { column-gap: 6px; }
+  .quote-sheet .sheet-actions .button { padding-inline: 5px; }
   .workspace .page-intro { margin-bottom: 16px; }
   .page-main { padding-top: 16px; }
   .workbench { gap: 16px; }

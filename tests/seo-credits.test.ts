@@ -25,9 +25,10 @@ describe('SEO and creator credits', () => {
       expect(meta.title).toBe(`${region.name} 이사 견적, 세 곳에 같은 조건으로 물어보기 | 이사 견적 세 장`);
       expect(meta.description).toBe(`${region.name}에서 출발하는 이사 견적을 물어볼 곳 세 곳을 고릅니다. 셋째 장은 ${region.name} 기록을 먼저 봅니다. 출처: GenRank.com`);
     }
-    for (const { entity, meta } of moverPages) {
-      expect(meta.title).toBe(`${entity.displayName} 이사 견적 문의 전에 볼 기록 | 이사 견적 세 장`);
-      expect(meta.description).toBe(`${entity.displayName}가 어떤 이사 조건과 지역 질문의 AI 답변에 나왔는지 최근 4주 기록으로 봅니다. 이 업체를 넣어 견적 요청서를 쓸 수 있습니다.`);
+    for (const { entity, regions, meta } of moverPages) {
+      const label = entity.displayName + ' (' + (regions.length ? regions.map(({ name }) => name).join(', ') : '전국') + ')';
+      expect(meta.title).toBe(label + ' 이사 견적 문의 전에 볼 기록 | 이사 견적 세 장');
+      expect(meta.description).toBe(label + '가 어떤 이사 조건과 지역 질문의 AI 답변에 나왔는지 최근 4주 기록으로 봅니다. 이 업체를 넣어 견적 요청서를 쓸 수 있습니다.');
     }
     expect(methodMeta.title).toBe('세 곳을 고르는 방법 | 이사 견적 세 장');
     expect(methodMeta.description).toBe('언급 기록에서 견적 문의처 세 곳을 고르는 규칙과 업체 분류 기준, 측정 한계를 설명합니다.');
@@ -53,6 +54,22 @@ describe('SEO and creator credits', () => {
       expect(`${meta.title} ${meta.description}`).not.toMatch(/이사업체 순위|이사업체 비교 사이트/);
     }
   });
+
+  it('gives every page a unique title and description and identifies movers by company and region', () => {
+    const titles = pageMetadata.map(({ title }) => title);
+    const descriptions = pageMetadata.map(({ description }) => description);
+    expect(new Set(titles).size, 'duplicate page titles').toBe(pageMetadata.length);
+    expect(new Set(descriptions).size, 'duplicate page descriptions').toBe(pageMetadata.length);
+
+    for (const { entity, regions, meta } of moverPages) {
+      const region = regions.length ? regions.map(({ name }) => name).join(', ') : '전국';
+      expect(meta.title.startsWith(`${entity.displayName} (${region}`), meta.title).toBe(true);
+      expect(meta.title).toMatch(/ 이사 견적 문의 전에 볼 기록 \| 이사 견적 세 장$/);
+      expect(meta.description.startsWith(`${entity.displayName} (${region}`), meta.description).toBe(true);
+      expect(meta.description.endsWith('가 어떤 이사 조건과 지역 질문의 AI 답변에 나왔는지 최근 4주 기록으로 봅니다. 이 업체를 넣어 견적 요청서를 쓸 수 있습니다.')).toBe(true);
+    }
+  });
+
 
   it('allows all crawlers and points to the sitemap under the GitHub Pages base', () => {
     const path = 'public/robots.txt';

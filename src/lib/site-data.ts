@@ -53,13 +53,32 @@ export function moverPath(id: string) {
   return `mover/${keys.get(id)}/`;
 }
 
+const moverLabels = (() => {
+  const base = Object.entries(snapshot.entities).map(([id, entity]) => {
+    const regions = snapshot.regions.filter(({ mentions }) => mentions[id] > 0);
+    // Entities without regional mentions were recorded only for national questions.
+    const region = regions.length ? regions.map(({ name }) => name).join(', ') : '전국';
+    return { id, name: entity.displayName, region };
+  });
+  const counts = new Map<string, number>();
+  for (const { name, region } of base) {
+    const label = name + ' (' + region + ')';
+    counts.set(label, (counts.get(label) ?? 0) + 1);
+  }
+  return new Map(base.map(({ id, name, region }) => {
+    const label = name + ' (' + region + ')';
+    return [id, (counts.get(label) ?? 0) > 1 ? name + ' (' + region + ', ' + keys.get(id)! + ')' : label] as const;
+  }));
+})();
+
 export const moverPages = Object.entries(snapshot.entities).map(([id, entity]) => {
   const key = keys.get(id)!;
   const conditions = snapshot.conditions.filter(({ mentions }) => mentions[id] > 0);
   const regions = snapshot.regions.filter(({ mentions }) => mentions[id] > 0);
+  const label = moverLabels.get(id)!;
   return { id, key, entity, conditions, regions, meta: {
-    title: `${entity.displayName} 이사 견적 문의 전에 볼 기록 | 이사 견적 세 장`,
-    description: `${entity.displayName}가 어떤 이사 조건과 지역 질문의 AI 답변에 나왔는지 최근 4주 기록으로 봅니다. 이 업체를 넣어 견적 요청서를 쓸 수 있습니다.`,
+    title: `${label} 이사 견적 문의 전에 볼 기록 | 이사 견적 세 장`,
+    description: `${label}가 어떤 이사 조건과 지역 질문의 AI 답변에 나왔는지 최근 4주 기록으로 봅니다. 이 업체를 넣어 견적 요청서를 쓸 수 있습니다.`,
     path: moverPath(id), image: `mover/${key}`, imageTitle: `${entity.displayName} 업체 기록`,
   } satisfies PageMeta };
 });
