@@ -1,9 +1,14 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import brands from '../data/brands.json';
 import { brandsSchema, buildSnapshot } from '../scripts/build-snapshot';
 import { replacementCandidates, selectQuotes, type Card } from '../src/lib/select';
 import { fixtureInputs } from './fixture-inputs';
 
+const root = fileURLToPath(new URL('../', import.meta.url));
 const input = await fixtureInputs();
 const { snapshot, unreviewed } = buildSnapshot(input);
 const entries = Object.values(brands.byId);
@@ -13,6 +18,34 @@ describe('brand classification', () => {
     const entry = entries.find((item) => item.name === name)!;
     expect(entry.kind).toBe('platform');
     expect(snapshot.entities[entry.id]).toMatchObject({ name, kind: 'platform' });
+  });
+
+  it('keeps official evidence URL for 24번가 without rank phrasing', () => {
+    const byIdEntry = entries.find((item) => item.name === '24번가')!;
+    const familyEntry = brands.families.find((item) => item.family === '24번가')!;
+    expect(byIdEntry.note).toContain('https://www.24st.co.kr/24st/');
+    expect(familyEntry.note).toContain('https://www.24st.co.kr/24st/');
+  });
+
+  it('contains no numeric rank expressions in any tracked file', () => {
+    const rankChar = String.fromCodePoint(0xc704);
+    const rankPattern = new RegExp(`\\d+\\s*${rankChar}`);
+    const sample = ['전국 ', '9', rankChar].join('');
+    expect(rankPattern.test(sample)).toBe(true);
+
+    const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' })
+      .split('\0')
+      .filter(Boolean);
+    const hits: string[] = [];
+    for (const rel of tracked) {
+      const buf = readFileSync(join(root, rel));
+      if (buf.includes(0)) continue;
+      const lines = buf.toString('utf8').split(/\r?\n/);
+      lines.forEach((line, index) => {
+        if (rankPattern.test(line)) hits.push(`${rel}:${index + 1}`);
+      });
+    }
+    expect(hits).toEqual([]);
   });
 
   it('ships only reviewed candidates and requires reasons for exclusions', () => {

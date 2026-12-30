@@ -3,7 +3,7 @@ import { withBase } from '../lib/links';
 import { snapshotSchema } from '../lib/schema';
 import { selectQuotes, type Slot } from '../lib/select';
 import { staleMessage } from '../lib/freshness';
-import { initialState, restoreState, resolveCards, saveCard, SLOTS, STAGES, STORAGE_KEY, type Selection, type Stage } from '../lib/workspace';
+import { initialState, reconcileState, restoreState, STAGES, STORAGE_KEY, type Selection, type Stage } from '../lib/workspace';
 import { bindCards } from './card-actions';
 import { bindComparison } from './comparison';
 import { bindConditions } from './conditions';
@@ -123,7 +123,7 @@ function start(root: HTMLElement) {
 
   let restored = null;
   try {
-    restored = restoreState(localStorage.getItem(STORAGE_KEY));
+    restored = restoreState(localStorage.getItem(STORAGE_KEY), snapshot);
   } catch {
     storageFailure();
   }
@@ -167,11 +167,7 @@ function start(root: HTMLElement) {
       if (JSON.stringify(next) !== JSON.stringify(model.snapshot)) {
         model.snapshot = next;
         if (!hasUserState) model.state = initialState(selection, selectQuotes(next, selection).cards);
-        const current = resolveCards(next, model.state);
-        for (const slot of SLOTS) {
-          const card = current[slot];
-          if (card && card.source !== 'manual') model.state.cards[slot] = saveCard(card);
-        }
+        else model.state = reconcileState(next, model.state);
         conditions.render(true);
         cards.render();
         comparison.render(true);

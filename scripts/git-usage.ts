@@ -1,0 +1,142 @@
+import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { readUsage, UsageLedgerError } from './usage';
+
+const BOT_NAME = '907jyj-jung';
+const BOT_EMAIL = '261475905+907jyj-jung@users.noreply.github.com';
+
+function runGit(args: string[], cwd: string): string {
+  return execFileSync('git', args, {
+    cwd,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+}
+
+function tryGit(args: string[], cwd: string): { ok: boolean; stdout: string; stderr: string } {
+  try {
+    return { ok: true, stdout: runGit(args, cwd), stderr: '' };
+  } catch (error) {
+    const err = error as { stdout?: string | Buffer; stderr?: string | Buffer };
+    return {
+      ok: false,
+      stdout: String(err.stdout ?? ''),
+      stderr: String(err.stderr ?? ''),
+    };
+  }
+}
+
+function toGitPath(repoRoot: string, filePath: string): string {
+  return relative(repoRoot, resolve(filePath)).replace(/\\/g, '/');
+}
+
+export function reserveUsageCommitAndPush(
+  usagePath: string,
+  options: { remote?: string; branch?: string } = {},
+): void {
+  const remote = options.remote ?? 'origin';
+  const branch = options.branch ?? 'main';
+  const dir = dirname(resolve(usagePath));
+  const rootCheck = tryGit(['rev-parse', '--show-toplevel'], dir);
+  if (!rootCheck.ok) {
+    throw new UsageLedgerError('RESERVE_FAILED', '예약 사용량을 기록할 Git 저장소를 찾지 못했습니다.');
+  }
+  const repoRoot = rootCheck.stdout.trim();
+  const relUsage = toGitPath(repoRoot, usagePath);
+
+  const staged = tryGit(['add', '--', relUsage], repoRoot);
+  if (!staged.ok) {
+    throw new UsageLedgerError('RESERVE_FAILED', `사용량 장부 스테이징에 실패했습니다: ${staged.stderr.trim()}`);
+  }
+  if (tryGit(['diff', '--cached', '--quiet', '--', relUsage], repoRoot).ok) {
+    throw new UsageLedgerError('RESERVE_FAILED', '예약 사용량 변경 사항이 없어 push를 중단했습니다.');
+  }
+
+  const committed = tryGit(
+    ['-c', `user.name=${BOT_NAME}`, '-c', `user.email=${BOT_EMAIL}`, 'commit', '--only', '-m', 'Reserve GenRank weekly usage', '--', relUsage],
+    repoRoot,
+  );
+  if (!committed.ok) {
+    tryGit(['reset', 'HEAD', '--', relUsage], repoRoot);
+    throw new UsageLedgerError('RESERVE_FAILED', `예약 사용량 커밋에 실패했습니다: ${committed.stderr.trim()}`);
+  }
+
+  // Never force-push or pull --rebase on reservation failure; abort cleanly so other runners' ledgers are never overwritten.
+  const pushed = tryGit(['push', remote, `HEAD:${branch}`], repoRoot);
+  if (!pushed.ok) {
+    tryGit(['reset', '--mixed', 'HEAD~1'], repoRoot);
+    throw new UsageLedgerError('RESERVE_FAILED', `예약 사용량 push에 실패했습니다: ${pushed.stderr.trim()}`);
+  }
+}
+
+export async function commitRefreshAndPush(options: {
+  cwd?: string;
+  collected?: boolean;
+  reserved?: string;
+  remote?: string;
+  branch?: string;
+} = {}): Promise<boolean> {
+  const cwd = options.cwd ?? process.cwd();
+  const collected = options.collected ?? process.env.COLLECTED === 'true';
+  const reserved = options.reserved ?? process.env.RESERVED;
+  const remote = options.remote ?? 'origin';
+  const branch = options.branch ?? 'main';
+
+  if (reserved === 'false') return false;
+
+  const repoRoot = runGit(['rev-parse', '--show-toplevel'], cwd).trim();
+  if (!collected) {
+    if (tryGit(['cat-file', '-e', 'HEAD:data/snapshot.json'], repoRoot).ok) {
+      runGit(['checkout', '--', 'data/snapshot.json'], repoRoot);
+    }
+  }
+
+  const usageFullPath = join(repoRoot, 'data', 'usage.json');
+  if (!existsSync(usageFullPath)) {
+    if (reserved === 'true') throw new UsageLedgerError('MISSING', '최종 커밋 단계에서 data/usage.json을 찾지 못했습니다.');
+    return false;
+  }
+  try {
+    await readUsage(usageFullPath);
+  } catch (error) {
+    if (reserved === 'true') throw error;
+    return false;
+  }
+
+  const files = ['data/usage.json'];
+  if (collected && existsSync(join(repoRoot, 'data', 'snapshot.json'))) {
+    files.push('data/snapshot.json');
+  }
+  runGit(['add', '--', ...files], repoRoot);
+  if (tryGit(['diff', '--cached', '--quiet', '--', ...files], repoRoot).ok) {
+    return false;
+  }
+
+  runGit(
+    ['-c', `user.name=${BOT_NAME}`, '-c', `user.email=${BOT_EMAIL}`, 'commit', '--only', '-m', 'Record GenRank usage and refresh snapshot', '--', ...files],
+    repoRoot,
+  );
+
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const pushed = tryGit(['push', remote, `HEAD:${branch}`], repoRoot);
+    if (pushed.ok) return true;
+    const rebased = tryGit(['pull', '--rebase', remote, branch], repoRoot);
+    if (!rebased.ok) {
+      tryGit(['rebase', '--abort'], repoRoot);
+      throw new Error(`Could not rebase before pushing data/usage.json: ${rebased.stderr.trim()}`);
+    }
+  }
+  throw new Error('Could not save data/usage.json');
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  const command = process.argv[2];
+  if (command === 'commit') {
+    await commitRefreshAndPush();
+  } else {
+    console.error(`Unknown command: ${command ?? ''}`);
+    process.exitCode = 1;
+  }
+}

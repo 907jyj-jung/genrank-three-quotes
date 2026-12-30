@@ -5,6 +5,7 @@ dist/
 !.env.example
 /public/data/snapshot.json
 /data/.snapshot-*.tmp
+.usage.lock
 coverage/
 *.tsbuildinfo
 npm-debug.log*

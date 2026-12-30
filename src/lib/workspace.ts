@@ -79,14 +79,19 @@ export function initialState(selection: Selection, cards: Cards): WorkspaceState
   };
 }
 
-export function restoreState(serialized: string | null): WorkspaceState | null {
+function syncSavedCard(saved: SavedCard, card: Card): SavedCard {
+  if (card.source !== 'manual') return saveCard(card)!;
+  return { ...saved, family: card.family, kind: card.kind };
+}
+
+export function restoreState(serialized: string | null, snapshot?: Snapshot): WorkspaceState | null {
   if (!serialized) return null;
   try {
     const parsed = stateSchema.safeParse(JSON.parse(serialized));
     if (!parsed.success) return null;
     const state = parsed.data;
     if (state.decided !== null && !state.cards[state.decided]) state.decided = null;
-    return state;
+    return snapshot ? reconcileState(snapshot, state) : state;
   } catch {
     return null;
   }
@@ -111,7 +116,39 @@ export function resolveCard(snapshot: Snapshot, saved: SavedCard | null): Card |
 }
 
 export function resolveCards(snapshot: Snapshot, state: WorkspaceState): Cards {
-  return [resolveCard(snapshot, state.cards[0]), resolveCard(snapshot, state.cards[1]), resolveCard(snapshot, state.cards[2])];
+  const resolved: [Card | null, Card | null, Card | null] = [
+    resolveCard(snapshot, state.cards[0]),
+    resolveCard(snapshot, state.cards[1]),
+    resolveCard(snapshot, state.cards[2]),
+  ];
+  let hasPlatform = false;
+  for (const slot of SLOTS) {
+    const card = resolved[slot];
+    if (!card) continue;
+    const kind = card.source === 'manual' ? card.kind : card.entity.kind;
+    if (kind === 'platform') {
+      if (state.selection.excludePlatforms || hasPlatform) {
+        resolved[slot] = null;
+      } else {
+        hasPlatform = true;
+      }
+    }
+  }
+  return resolved;
+}
+
+export function reconcileState(snapshot: Snapshot, state: WorkspaceState): WorkspaceState {
+  const resolved = resolveCards(snapshot, state);
+  const cards = SLOTS.map((slot) => {
+    const card = resolved[slot];
+    const saved = state.cards[slot];
+    if (!card || !saved) return null;
+    return syncSavedCard(saved, card);
+  }) as WorkspaceState['cards'];
+  const calls = SLOTS.map((slot) => (cards[slot] ? state.calls[slot] : emptyCall())) as WorkspaceState['calls'];
+  const decided = state.decided !== null && cards[state.decided] ? state.decided : null;
+  const visitDate = decided !== null ? state.visitDate : '';
+  return { ...state, cards, calls, decided, visitDate };
 }
 
 export function hasCall(call: Call) {
@@ -135,7 +172,7 @@ export function applySelection(snapshot: Snapshot, state: WorkspaceState, select
   }
   const next = initialState(selection, cards);
   for (const slot of SLOTS) {
-    if (kept[slot]) next.cards[slot] = state.cards[slot];
+    if (kept[slot]) next.cards[slot] = syncSavedCard(state.cards[slot]!, cards[slot]!);
     else {
       cards[slot] = replacementCandidates(snapshot, selection, cards, slot)[0] ?? null;
       next.cards[slot] = saveCard(cards[slot]);

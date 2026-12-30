@@ -6,7 +6,7 @@ import { moverKeys } from '../src/lib/routes';
 import { snapshotSchema } from '../src/lib/schema';
 import { selectQuotes } from '../src/lib/select';
 import { staleMessage } from '../src/lib/freshness';
-import { applySelection, finalParticle, formatMoneyInput, initialState, restoreState } from '../src/lib/workspace';
+import { applySelection, finalParticle, formatMoneyInput, initialState, resolveCards, restoreState } from '../src/lib/workspace';
 
 const snapshot = snapshotSchema.parse(rawSnapshot);
 const selection = { conditionSlugs: [conditions.defaultSlug], excludePlatforms: false, regionSlug: null };
@@ -45,6 +45,95 @@ describe('workspace state', () => {
     expect(html).toContain('이번 주 기록에는 없는 업체입니다');
     expect(html).toContain('href="/project/mover/');
     expect(html).not.toContain('<b>');
+  });
+
+  it('revalidates restored cards against current snapshot platform classification', () => {
+    const saved = buildState();
+    saved.selection = {
+      conditionSlugs: ['logistics-moving-transactional-packing-moving'],
+      regionSlug: 'gg-yongin',
+      excludePlatforms: false,
+    };
+    saved.cards = [
+      {
+        id: '506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2',
+        name: '영구크린',
+        family: 'younggu',
+        kind: 'mover',
+        source: 'national',
+        questions: ['logistics-moving-transactional-packing-moving'],
+      },
+      {
+        id: 'b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4',
+        name: '짐싸',
+        family: 'zimssa',
+        kind: 'platform',
+        source: 'national',
+        questions: ['logistics-moving-transactional-packing-moving'],
+      },
+      {
+        id: '0cd14039-edec-4e44-aa6e-7841c92a0626',
+        name: '모두이사',
+        family: '모두이사',
+        kind: 'mover',
+        source: 'regional',
+        questions: ['services-logistics-moving--gg-yongin'],
+      },
+    ];
+    const restored = restoreState(JSON.stringify(saved))!;
+    const resolved = resolveCards(snapshot, restored);
+    const platforms = resolved.filter((card) => card && (card.source === 'manual' ? card.kind : card.entity.kind) === 'platform');
+    expect(platforms).toHaveLength(1);
+    expect(resolved[1] && resolved[1].source !== 'manual' ? resolved[1].entity.name : '').toBe('짐싸');
+    expect(resolved[2]).toBeNull();
+    const html = renderSheets(snapshot, restored);
+    expect(html).toContain('짐싸');
+    expect(html).not.toContain('모두이사');
+
+    const reconciled = restoreState(JSON.stringify({ ...saved, decided: 2 }), snapshot)!;
+    expect(reconciled.cards[1]?.kind).toBe('platform');
+    expect(reconciled.cards[2]).toBeNull();
+    expect(reconciled.decided).toBeNull();
+  });
+
+  it('displays current platform label for reclassified saved cards and drops platforms when excludePlatforms is on', () => {
+    const saved = buildState();
+    saved.selection = {
+      conditionSlugs: ['logistics-moving-transactional-packing-moving'],
+      regionSlug: 'gg-yongin',
+      excludePlatforms: false,
+    };
+    saved.cards = [
+      {
+        id: '506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2',
+        name: '영구크린',
+        family: 'younggu',
+        kind: 'mover',
+        source: 'national',
+        questions: ['logistics-moving-transactional-packing-moving'],
+      },
+      {
+        id: '0cd14039-edec-4e44-aa6e-7841c92a0626',
+        name: '모두이사',
+        family: '모두이사',
+        kind: 'mover',
+        source: 'regional',
+        questions: ['services-logistics-moving--gg-yongin'],
+      },
+      null,
+    ];
+    const restored = restoreState(JSON.stringify(saved))!;
+    const html = renderSheets(snapshot, restored);
+    expect(html).toContain('모두이사');
+    expect(html).toMatch(/견적을 여러 업체에 이어 주는 곳<\/p>\s*<h3 id="sheet-name-1">모두이사<\/h3>/);
+
+    const excluded = restoreState(JSON.stringify({
+      ...saved,
+      selection: { ...saved.selection, excludePlatforms: true },
+    }))!;
+    const resolvedExcluded = resolveCards(snapshot, excluded);
+    expect(resolvedExcluded[0]).not.toBeNull();
+    expect(resolvedExcluded[1]).toBeNull();
   });
 });
 

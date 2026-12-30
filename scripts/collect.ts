@@ -3,8 +3,9 @@ import { appendFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/prom
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { z } from 'zod';
-import { BUDGET_EXIT_CODE, CALL_PLAN, MAX_PLANNED_CALLS, WEEKLY_CAP, isoWeek, monthlyBudget } from '../src/lib/budget';
-import { readUsage, usedIn, withUsage } from './usage';
+import { BUDGET_EXIT_CODE, CALL_PLAN, LEDGER_EXIT_CODE, MAX_PLANNED_CALLS, WEEKLY_CAP, isoWeek, monthlyBudget } from '../src/lib/budget';
+import { acquireUsageLock, readUsageFile, UsageLedgerError, usedIn, withUsage } from './usage';
+import { reserveUsageCommitAndPush } from './git-usage';
 import { snapshotSchema, type Snapshot } from '../src/lib/schema';
 import {
   detailSchema, graphSchema, questionsSchema, regionsSchema, resultsSchema, runsSchema,
@@ -29,6 +30,7 @@ type Options = {
   client?: GenRankClient;
   now?: () => Date;
   report?: (message: string) => void | Promise<void>;
+  onReserve?: (info: { usagePath: string; week: string; reservedCalls: number }) => void | Promise<void>;
 };
 
 async function readJson(path: string): Promise<unknown> {
@@ -93,25 +95,50 @@ export async function collectSnapshot({
   client: suppliedClient,
   now = () => new Date(),
   report = () => {},
+  onReserve,
 }: Options = {}) {
   const mode = apiKey && !fixtureMode ? 'live' : 'fixture';
   const live = mode === 'live' && apiKey ? apiKey : undefined;
   const reportSafe = (message: string) => report(redact(message, apiKey));
   let status = '수집 실패';
   let client: GenRankClient | undefined;
-  let ledger: { week: string; before: Awaited<ReturnType<typeof readUsage>> } | undefined;
+  let releaseLock: (() => Promise<void>) | undefined;
+  let observedWeek: string | undefined;
+  let observedUsed = 0;
+  let ledger: { week: string; before: Awaited<ReturnType<typeof readUsageFile>>['usage']; started: Date } | undefined;
   try {
-    const previous = await readPrevious(snapshotPath);
+    let preflight: {
+      started: Date;
+      week: string;
+      before: Awaited<ReturnType<typeof readUsageFile>>['usage'];
+      beforeRaw: string;
+      remaining: number;
+    } | undefined;
     if (live) {
+      releaseLock = await acquireUsageLock(usagePath);
       const started = now();
       const week = isoWeek(started);
-      const before = await readUsage(usagePath);
-      const remaining = WEEKLY_CAP - usedIn(before, week);
+      observedWeek = week;
+      const { usage: before, raw: beforeRaw } = await readUsageFile(usagePath, week);
+      observedUsed = usedIn(before, week);
+      const remaining = WEEKLY_CAP - observedUsed;
       if (remaining < MAX_PLANNED_CALLS) throw new BudgetExceededError();
+      preflight = { started, week, before, beforeRaw, remaining };
+    }
+    const previous = await readPrevious(snapshotPath);
+    if (live && preflight) {
+      const { started, week, before, beforeRaw, remaining } = preflight;
       client = suppliedClient ?? createGenRankClient({ apiKey: live, cap: remaining });
       // Reserve the rest of the week up front so a killed run cannot lose its count.
       await atomicWrite(usagePath, withUsage(before, week, remaining, started, true));
-      ledger = { week, before };
+      try {
+        await onReserve?.({ usagePath, week, reservedCalls: remaining });
+      } catch (error) {
+        await atomicWrite(usagePath, beforeRaw);
+        if (error instanceof UsageLedgerError) throw error;
+        throw new UsageLedgerError('RESERVE_FAILED', '예약 사용량을 기록하지 못해 수집을 중단했습니다.', { cause: error });
+      }
+      ledger = { week, before, started };
     }
     let built: ReturnType<typeof buildSnapshot>;
 
@@ -193,15 +220,22 @@ export async function collectSnapshot({
     return { status: 'written', snapshot } as const;
   } catch (error) {
     if (error instanceof BudgetExceededError) status = '주간 호출 예산 초과';
+    else if (error instanceof UsageLedgerError) status = `사용량 장부 중단 (${error.code})`;
     throw error;
   } finally {
-    let weekly = 0;
-    if (ledger && client) {
-      weekly = usedIn(ledger.before, ledger.week) + client.used;
-      await atomicWrite(usagePath, withUsage(ledger.before, ledger.week, client.used, now(), true));
+    let weekly = observedUsed;
+    try {
+      if (ledger && client) {
+        const finished = now();
+        const stamp = isoWeek(finished) === ledger.week ? finished : ledger.started;
+        weekly = usedIn(ledger.before, ledger.week) + client.used;
+        await atomicWrite(usagePath, withUsage(ledger.before, ledger.week, client.used, stamp, true));
+      }
+    } finally {
+      await releaseLock?.();
     }
     const monthly = monthlyBudget();
-    await reportSafe(`${status} · ${mode} · 이번 실행 ${client?.used ?? 0}건 · 주간 누적 ${ledger?.week ?? '-'} ${weekly}/${WEEKLY_CAP}건 · 월평균 상한 ${monthly.estimated}건 · 5주 상한 ${monthly.fiveWeeks}건`);
+    await reportSafe(`${status} · ${mode} · 이번 실행 ${client?.used ?? 0}건 · 주간 누적 ${observedWeek ?? '-'} ${weekly}/${WEEKLY_CAP}건 · 월평균 상한 ${monthly.estimated}건 · 5주 상한 ${monthly.fiveWeeks}건`);
   }
 }
 
@@ -209,12 +243,16 @@ export async function runCli(snapshotPath = dataPath) {
   const apiKey = process.env.GENRANK_API_KEY?.trim() || undefined;
   const summary = process.env.GITHUB_STEP_SUMMARY;
   const args = new Set(process.argv.slice(2));
+  const pushReservation = args.has('--push-reservation');
   try {
     await collectSnapshot({
       apiKey,
       snapshotPath,
       fixtureMode: args.has('--fixtures'),
       force: args.has('--force'),
+      onReserve: pushReservation
+        ? ({ usagePath }) => { reserveUsageCommitAndPush(usagePath); }
+        : undefined,
       report: async (message) => {
         console.log(message.split('\n', 1)[0]);
         if (summary) {
@@ -227,9 +265,13 @@ export async function runCli(snapshotPath = dataPath) {
       },
     });
   } catch (error) {
-    const known = error instanceof BudgetExceededError || error instanceof GenRankError;
+    const known = error instanceof BudgetExceededError || error instanceof GenRankError || error instanceof UsageLedgerError;
     console.error(known ? error.message : '스냅샷 수집 또는 데이터 검증에 실패했습니다.');
-    process.exitCode = error instanceof BudgetExceededError ? BUDGET_EXIT_CODE : 1;
+    process.exitCode = error instanceof BudgetExceededError
+      ? BUDGET_EXIT_CODE
+      : error instanceof UsageLedgerError
+        ? LEDGER_EXIT_CODE
+        : 1;
   }
 }
 

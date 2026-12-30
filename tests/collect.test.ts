@@ -18,6 +18,7 @@ const directories: string[] = [];
 async function temporaryOutput() {
   const dir = await mkdtemp(join(tmpdir(), 'genrank-test-'));
   directories.push(dir);
+  await writeFile(join(dir, 'usage.json'), '{"weeks":{}}\n');
   return { dir, path: join(dir, 'snapshot.json') };
 }
 

@@ -53,11 +53,12 @@ export function renderSheets(snapshot: Snapshot, state: WorkspaceState, base?: s
       : '';
     const fallback = card && card.source !== 'manual' && card.fallbackReason
       ? `<p class="fallback-note">${e(fallbackMessage(card.fallbackReason))}</p>` : '';
+    const cardKind = card ? (card.source === 'manual' ? card.kind : card.entity.kind) : null;
     return `<article class="sheet quote-sheet" data-card="${slot}" aria-labelledby="sheet-name-${slot}">
       ${state.decided === slot ? '<p class="decision-tape">정한 업체</p>' : ''}
       <div class="sheet-heading">
         <p class="sheet-order">${label}</p>
-        ${card ? `<p class="sheet-kind">${saved?.kind === 'platform' ? '견적을 여러 업체에 이어 주는 곳' : '이사업체'}</p>` : ''}
+        ${card ? `<p class="sheet-kind">${cardKind === 'platform' ? '견적을 여러 업체에 이어 주는 곳' : '이사업체'}</p>` : ''}
         <h3 id="sheet-name-${slot}">${safeName}</h3>
       </div>
       ${card ? `<div class="sheet-evidence">${evidence}

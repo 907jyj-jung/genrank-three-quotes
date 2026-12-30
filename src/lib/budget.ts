@@ -1,5 +1,6 @@
 export const WEEKLY_CAP = 60;
 export const BUDGET_EXIT_CODE = 42;
+export const LEDGER_EXIT_CODE = 43;
 export const MONTHLY_CAP = 400;
 
 export const CALL_PLAN = {
@@ -29,6 +30,21 @@ export function isoWeek(date: Date): string {
   const year = thursday.getUTCFullYear();
   const week = Math.floor((thursday.getTime() - Date.UTC(year, 0, 1)) / DAY / 7) + 1;
   return `${year}-W${String(week).padStart(2, '0')}`;
+}
+
+export function isoWeeksInYear(year: number): number {
+  // Dec 28 is always in the final ISO week of its year.
+  const dec28KstNoon = new Date(Date.UTC(year, 11, 28, 3, 0, 0));
+  return Number(isoWeek(dec28KstNoon).slice(-2));
+}
+
+export function isValidIsoWeek(value: string): boolean {
+  const match = /^(\d{4})-W(\d{2})$/.exec(value);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const week = Number(match[2]);
+  if (year < 1970 || year > 9999) return false;
+  return week >= 1 && week <= isoWeeksInYear(year);
 }
 
 export function monthlyBudget(weekly = WEEKLY_CAP) {
