@@ -47,7 +47,7 @@ export function createCalendarEvent(event: CalendarEvent): string {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//907jyj-jung//GenRank Three Quotes//KO',
+    'PRODID:-//injaej//GenRank Three Quotes//KO',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
     `UID:${escapeCalendarText(event.uid)}`,

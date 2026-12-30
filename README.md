@@ -1,4 +1,4 @@
-# 견적 세 장
+# 이사 견적 세 장
 
 이사 조건을 고르면 최근 4주 AI 답변의 언급 기록에서 견적 문의처 세 곳을 골라 줍니다. 같은 내용으로 견적을 물어보고, 업체마다 들은 금액과 작업 조건을 적어 비교할 수 있습니다.
 
@@ -85,6 +85,8 @@ node scripts/smoke.mjs
 
 ## AI 사용과 라이선스
 
-앱은 실시간 AI 기능을 사용하지 않습니다. GenRank가 이미 측정한 AI 답변의 언급과 공동 언급 집계를 사용합니다. 앱 개발에는 Codex를 사용했습니다.
+앱은 실시간 AI 기능을 사용하지 않습니다. GenRank가 이미 측정한 AI 답변의 언급과 공동 언급 집계를 사용합니다. 초기 구현은 Codex CLI로 했고, 이후 일부 수정과 회귀 테스트는 Antigravity(Gemini)로 했습니다. 검토와 검증, 일부 수정은 Grok Bot 팀의 개발 담당 봇이 맡았습니다.
+
+제작자: injaej
 
 앱 코드는 [MIT 라이선스](LICENSE)입니다. Do Hyeon과 Gothic A1은 SIL Open Font License 1.1에 따라 배포하며, 사본은 각각 [Do Hyeon OFL](public/fonts/OFL-do-hyeon.txt)과 [Gothic A1 OFL](public/fonts/OFL-gothic-a1.txt)에 있습니다. GenRank 데이터는 이 저장소의 MIT 라이선스 적용 대상에서 제외됩니다.

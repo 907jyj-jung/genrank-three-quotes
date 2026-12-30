@@ -46,7 +46,7 @@ export const GET: APIRoute<{ meta: PageMeta }> = async ({ props }) => {
               style: { display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
                 margin: `${contentY}px ${contentX}px`, width: contentWidth, height: panelHeight - 2 * (border + contentY) },
               children: [
-                { type: 'div', props: { style: { fontSize: 32 }, children: '견적 세 장' } },
+                { type: 'div', props: { style: { fontSize: 32 }, children: '이사 견적 세 장' } },
                 { type: 'div', props: { style: { fontSize, lineHeight: 1.16, wordBreak: 'break-word' }, children: title } },
                 { type: 'div', props: { style: { display: 'flex', justifyContent: 'space-between',
                   borderTop: '2px solid #1F2A36', paddingTop: 24, fontSize: 27 }, children: [

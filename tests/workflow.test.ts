@@ -94,6 +94,8 @@ function createSeedRepo(sourceRepo: string, destDir: string, root: string): stri
     return res;
   };
   git(['clone', '-q', '--no-hardlinks', sourceRepo, destDir], root);
+  // Workflow scenarios use main, including when CI runs on a pull request or a detached HEAD.
+  git(['checkout', '-q', '-B', 'main'], destDir);
   for (const rel of [
     '.github/workflows/refresh.yml',
     '.gitignore',
