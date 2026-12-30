@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "mode": "fixture",
+  "mode": "live",
   "weekStart": "2026-12-27",
   "methodologyVersion": "7.3",
-  "fetchedAt": "2026-12-29T02:33:26.206Z",
+  "fetchedAt": "2026-12-30T21:45:21.816Z",
   "window": {
     "from": "2026-12-06",
     "to": "2026-12-27"
@@ -266,24 +266,24 @@
       "kind": "mover",
       "family": "lozen",
       "website": null,
-      "description": null,
-      "detailsAt": null,
+      "description": "대한민국의 통합 물류 기업인 로젠㈜에서 제공하는 이사 서비스 브랜드입니다.",
+      "detailsAt": "2026-12-27",
       "parentEntityId": null,
       "sources": [
+        {
+          "url": "https://miso.kr/moving-rfq",
+          "domain": "miso.kr",
+          "title": "포장이사견적비교, 이사짐센터 | 대한민국 1등 홈서비스 - 미소"
+        },
+        {
+          "url": "http://www.xn--sh1byf250bnsg72bg96a.com/",
+          "domain": "www.xn--sh1byf250bnsg72bg96a.com",
+          "title": "xn--sh1byf250bnsg72bg96a.com"
+        },
         {
           "url": "https://blog.naver.com/nyou70707/224510126582",
           "domain": "blog.naver.com",
           "title": "이사업체 견적 5군데 받아보고 고른 베스트이사몰 솔직후기｜추가요금 0원, 옷장 정리서비스까지"
-        },
-        {
-          "url": "https://m.mcygclean.com/mobile/house/storage.jsp",
-          "domain": "m.mcygclean.com",
-          "title": "mcygclean.com"
-        },
-        {
-          "url": "https://miso.kr/blog/%EC%9D%B4%EC%82%AC%EC%97%85%EC%B2%B4-%EC%88%9C%EC%9C%84",
-          "domain": "miso.kr",
-          "title": "현시점 이사업체 순위 확인 및 이삿짐센터 비용은? - 미소"
         }
       ]
     },
@@ -367,19 +367,19 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://cleaningmap.kr/%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C",
+          "domain": "cleaningmap.kr",
+          "title": "광주광역시 청소업체 1002곳 시군구별 비교 2026"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/2026_in_South_Korean_music",
+          "domain": "en.wikipedia.org",
+          "title": "2026 in South Korean music"
+        },
+        {
           "url": "https://en.wikipedia.org/wiki/Gwangju_FC",
           "domain": "en.wikipedia.org",
           "title": "Gwangju FC"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Gwangju_Songjeong_station_(Gwangju_Metro)",
-          "domain": "en.wikipedia.org",
-          "title": "Gwangju Songjeong station (Gwangju Metro)"
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Gwangju_University",
-          "domain": "en.wikipedia.org",
-          "title": "Gwangju University"
         }
       ]
     },
@@ -567,6 +567,11 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://da24.co.kr/review/52932477",
+          "domain": "da24.co.kr",
+          "title": "da24.co.kr"
+        },
+        {
           "url": "https://da24.co.kr/review/a4413",
           "domain": "da24.co.kr",
           "title": "da24.co.kr"
@@ -575,11 +580,6 @@
           "url": "https://da24.co.kr/review/b4664",
           "domain": "da24.co.kr",
           "title": "da24.co.kr"
-        },
-        {
-          "url": "https://www.ajd.co.kr/community/review/detail/%EB%B6%80%EC%B2%9C_%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC_%EC%95%84%EC%A0%95%EB%8B%B9_%EC%9D%B4%EC%82%AC_%ED%9B%84%EA%B8%B0__%EC%95%84%EC%82%B0%EC%9C%BC%EB%A1%9C%EC%9D%98_%EC%9D%B4%EC%82%AC_%EA%B2%AC%EC%A0%81_%EB%B9%84%EA%B5%90_%EB%B0%8F_%EC%9D%B4%EC%9C%A0_%ED%99%95%EC%9D%B8%ED%95%98%EA%B8%B0-88629",
-          "domain": "www.ajd.co.kr",
-          "title": "ajd.co.kr"
         }
       ]
     },
@@ -725,9 +725,9 @@
           "title": "이사타임 이사 후기 포장이삿짐센터 무료방문견적 이사지원금 받으세요!"
         },
         {
-          "url": "https://cleaveliving.com/%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0-%EA%B3%A0%EB%A5%B4%EB%8A%94-%EB%B2%95-%EA%B3%84%EC%95%BD-%EC%A0%84-%EC%A3%BC%EC%9D%98%ED%95%A0-%EC%A0%90-5%EA%B0%80%EC%A7%80%EC%99%80-%ED%97%88%EA%B0%80/",
-          "domain": "cleaveliving.com",
-          "title": "이삿짐센터 고르는 법, 계약 전 주의할 점 5가지와 허가업체 조회 방법"
+          "url": "https://blog.naver.com/abba13871/224418498665",
+          "domain": "blog.naver.com",
+          "title": "대구포장이사추천 이삿짐 정리가 꼼꼼했던 제일코리아 후기"
         }
       ]
     },
@@ -799,19 +799,19 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "http://www.xn--sh1byf250bnsg72bg96a.com/",
+          "domain": "www.xn--sh1byf250bnsg72bg96a.com",
+          "title": "다해주는이사"
+        },
+        {
           "url": "https://blog.naver.com/jamesunmarry/224383317900",
           "domain": "blog.naver.com",
           "title": "보관이사준비 및 이사업체 선정 (유명업체 vs 지역업체)"
         },
         {
-          "url": "https://blog.naver.com/luyluy_/224498401294",
+          "url": "https://blog.naver.com/justinkiss2/224340901532",
           "domain": "blog.naver.com",
-          "title": "보관이사 비용 이삿짐보관 견적 이삿짐센터 업체 후기"
-        },
-        {
-          "url": "https://blog.naver.com/rmflsak/224411288476",
-          "domain": "blog.naver.com",
-          "title": "[내돈내산] 오이사 보관이사 후기 솔직리뷰"
+          "title": "보관이사 업체 5곳 비교 후 선택! 6주간 보관이사 내돈내산 솔직 후기 (+비용·장단점)"
         }
       ]
     },
@@ -921,9 +921,9 @@
           "title": "soomgo.com"
         },
         {
-          "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%EC%88%9C%EC%B2%9C_%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC%2C_%EB%B0%98%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC%2C_%EC%9D%BC%EB%B0%98%EC%9D%B4%EC%82%AC_%EB%B9%84%EC%9A%A9_%EC%B0%A8%EC%9D%B4_%3A_%EA%B0%80%EA%B2%A9%2C_%EA%B2%AC%EC%A0%81%2C_%EB%B2%94%EC%9C%84_%EB%B9%84%EA%B5%90-42250",
-          "domain": "www.ajd.co.kr",
-          "title": "ajd.co.kr"
+          "url": "https://supereros.tistory.com/29",
+          "domain": "supereros.tistory.com",
+          "title": "tistory.com"
         }
       ]
     },
@@ -1069,14 +1069,14 @@
           "title": "국내 이사 한번에 견적비교"
         },
         {
-          "url": "https://blog.naver.com/PostView.naver?blogId=totos1207&logNo=224481858490&trackingCode=rss",
-          "domain": "blog.naver.com",
-          "title": "이삿짐센터 비용 포장이사 업체 견적비교 후기"
+          "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC_%EC%97%85%EC%B2%B4_%EC%88%9C%EC%9C%84_%EB%B9%84%EA%B5%90_%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0_%EC%B6%94%EC%B2%9C-37260",
+          "domain": "www.ajd.co.kr",
+          "title": "포장이사 업체 순위 비교 이삿짐센터 추천"
         },
         {
-          "url": "https://gblue.co.kr/",
-          "domain": "gblue.co.kr",
-          "title": "포장이사 견적 비용 업체 순위 추천 후기 디시 이삿짐센터 가격비교 사이트"
+          "url": "https://1544-0024.co.kr/",
+          "domain": "1544-0024.co.kr",
+          "title": "로젠이사 | 포장이사견적비교 | 이삿짐센터 | 원룸이사 | 이사짐업체비용"
         }
       ]
     },
@@ -1097,14 +1097,14 @@
           "title": "천안이삿짐센터 추천 포장이사 잘하는곳 후기 모음 ..."
         },
         {
+          "url": "https://24packing.co.kr/%EC%B2%9C%EC%95%88%EC%97%AD-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0/",
+          "domain": "24packing.co.kr",
+          "title": "천안역 이삿짐센터 저렴한 업체 5곳 추천"
+        },
+        {
           "url": "https://bsdomdgn.com/38436/",
           "domain": "bsdomdgn.com",
           "title": "천안 동남구 포장이사 이삿짐센터 잘하는 곳 업체 ..."
-        },
-        {
-          "url": "https://tm-coupon.co.kr/2026/03/25/%EC%B2%9C%EC%95%88%EC%8B%9C-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0/",
-          "domain": "tm-coupon.co.kr",
-          "title": "천안시 이삿짐센터 저렴한 업체 TOP 5 추천"
         }
       ]
     },
@@ -1295,9 +1295,9 @@
           "title": "soomgo.com"
         },
         {
-          "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%EC%88%9C%EC%B2%9C_%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC%2C_%EB%B0%98%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC%2C_%EC%9D%BC%EB%B0%98%EC%9D%B4%EC%82%AC_%EB%B9%84%EC%9A%A9_%EC%B0%A8%EC%9D%B4_%3A_%EA%B0%80%EA%B2%A9%2C_%EA%B2%AC%EC%A0%81%2C_%EB%B2%94%EC%9C%84_%EB%B9%84%EA%B5%90-42250",
-          "domain": "www.ajd.co.kr",
-          "title": "ajd.co.kr"
+          "url": "https://supereros.tistory.com/29",
+          "domain": "supereros.tistory.com",
+          "title": "tistory.com"
         }
       ]
     },
@@ -1313,6 +1313,11 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "http://2854224.com/?V=pc",
+          "domain": "2854224.com",
+          "title": "2854224.com"
+        },
+        {
           "url": "https://010-4587-8778.ezbuilder.co.kr/m/",
           "domain": "010-4587-8778.ezbuilder.co.kr",
           "title": "ezbuilder.co.kr"
@@ -1321,11 +1326,6 @@
           "url": "https://24packing.co.kr/%EB%AA%A9%ED%8F%AC%EC%8B%9C-%ED%95%98%EB%8B%B9%EB%8F%99-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0/",
           "domain": "24packing.co.kr",
           "title": "목포시 하당동 이삿짐센터 비교 추천 업체 5곳"
-        },
-        {
-          "url": "https://tm-coupon.co.kr/2026/03/23/%EB%AA%A9%ED%8F%AC%EC%8B%9C-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0/",
-          "domain": "tm-coupon.co.kr",
-          "title": "목포시 이삿짐센터 저렴한 업체 5곳 추천"
         }
       ]
     },
@@ -1369,6 +1369,11 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://blog.naver.com/bajawa123/224514973408",
+          "domain": "blog.naver.com",
+          "title": "대전이사업체추천: 믿음직한 정다운이사와 함께한 만족스러운 포장이사 후기"
+        },
+        {
           "url": "https://blog.naver.com/brhanu/224520375660",
           "domain": "blog.naver.com",
           "title": "대전이삿짐센터 정다운이사로 이사 스트레스 싹 날려버리기!"
@@ -1377,11 +1382,6 @@
           "url": "https://blog.naver.com/dlwlsdur/224502527321",
           "domain": "blog.naver.com",
           "title": "대전이사업체추천: 정다운이사와 함께라면 이사도 예술입니다!"
-        },
-        {
-          "url": "https://cafe.naver.com/chatbottest1/2874?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haS1icmllZmluZw.eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiYXJ0aWNsZUlkIjoyODc0LCJjYWZlVXJsIjoiY2hhdGJvdHRlc3QxIiwiaXNzdWVkQXQiOjE3OTgzMTY2ODE3NDB9.VfXEPFZPk907U08EplaOxTM0cvNseDM7Sxww9Q0jr8Y&tc=naver_search_aib",
-          "domain": "cafe.naver.com",
-          "title": "대전이삿짐센터 잘하는 곳 추천해주실 수 있나요?"
         }
       ]
     },
@@ -1435,9 +1435,9 @@
           "title": "용인 이삿짐센터 해보신분 추천 좀 부탁드려요..."
         },
         {
-          "url": "https://cafe.naver.com/sujilovemom/824934?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoic3VqaWxvdmVtb20iLCJhcnRpY2xlSWQiOjgyNDkzNCwiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzEzNTkzMDI4fQ.VdQFBbo7YtZG3nlyYHK_pyae1kDS5x7Ew26MiKBJsFs",
+          "url": "https://cafe.naver.com/sandhi/215297?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoic2FuZGhpIiwiYXJ0aWNsZUlkIjoyMTUyOTcsImNhZmVUeXBlIjoiQ0FGRV9VUkwiLCJpc3N1ZWRBdCI6MTc5ODMxMzU5MzA2NX0.52A8yNBgvfxm1f1GerPCCYvOapou8VFV0RKQyfMwJGM",
           "domain": "cafe.naver.com",
-          "title": "이사짐센타 소개 부탁드려요~"
+          "title": "용인 이삿짐센터 추가금 없는 곳 추천되시는분.. ㅠ"
         }
       ]
     },
@@ -1494,14 +1494,14 @@
           "title": "포장이사 내돈내산 후기, 강서구에서 인천 검단 가정이사 추가금없는 이삿짐센터"
         },
         {
+          "url": "https://cafe.naver.com/kyungmammo/6593257?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoia3l1bmdtYW1tbyIsImFydGljbGVJZCI6NjU5MzI1NywiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzEyNDc4MzM3fQ.jQ978VigC4KsWvLGo0t1Kzh1PcMwYe6kjdfsNiJ9vsw",
+          "domain": "cafe.naver.com",
+          "title": "이삿짐센터 진짜 잘 만났어요 후기 남겨요"
+        },
+        {
           "url": "https://cafe.naver.com/kyungmammo/6608301?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoia3l1bmdtYW1tbyIsImFydGljbGVJZCI6NjYwODMwMSwiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzEyNDc4MzM3fQ.hqb1MflBPDYE-nmSQ4_jLomrabj9se-ObXe3G4YZmn4",
           "domain": "cafe.naver.com",
           "title": "찐 내 돈 내산 이사 후기! 이삿짐 센터 후기 올려 보아용~"
-        },
-        {
-          "url": "https://cafe.naver.com/kyungmammo/6621208?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoia3l1bmdtYW1tbyIsImFydGljbGVJZCI6NjYyMTIwOCwiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzEyNDc4MzIyfQ.7zdXvCluYxvEoVLwQrd1ecm8rhT7WROY75lYyCOO1jc",
-          "domain": "cafe.naver.com",
-          "title": "이삿짐 센터 추천 해주세요~광고사절"
         }
       ]
     },
@@ -1619,9 +1619,9 @@
           "title": "da24.co.kr"
         },
         {
-          "url": "https://mcygclean.com/board/read.jsp?id=10103371&code=praise",
-          "domain": "mcygclean.com",
-          "title": "mcygclean.com"
+          "url": "https://goodinfo2u.com/%EC%95%88%EC%82%B0-%EC%9A%A9%EB%8B%AC%EC%9D%B4%EC%82%AC-%EC%9B%90%EB%A3%B8-%ED%8F%AC%EC%9E%A5-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0-%EC%97%85%EC%B2%B4/",
+          "domain": "goodinfo2u.com",
+          "title": "goodinfo2u.com"
         }
       ]
     },
@@ -1694,14 +1694,14 @@
           "title": "순천포장이사,남도익스프레스"
         },
         {
-          "url": "https://map.naver.com/p/entry/place/1533008203?entry=pai&placePath=%2Fhome%3Fentry%3Dpai",
-          "domain": "map.naver.com",
-          "title": "가고파익스프레스"
+          "url": "https://m.place.naver.com/place/1060191573/home?entry=pai",
+          "domain": "m.place.naver.com",
+          "title": "남도익스프레스"
         },
         {
-          "url": "https://map.naver.com/p/entry/place/1571084214?entry=pai&placePath=%2Fhome%3Fentry%3Dpai",
-          "domain": "map.naver.com",
-          "title": "정원.조은익스프레스"
+          "url": "https://m.place.naver.com/place/1414082638/home?entry=pai",
+          "domain": "m.place.naver.com",
+          "title": "문도리 문광득"
         }
       ]
     },
@@ -1780,24 +1780,24 @@
       "kind": "mover",
       "family": "younggu",
       "website": null,
-      "description": null,
-      "detailsAt": null,
+      "description": "대한민국의 생활 서비스 전문 기업으로, 이사, 청소, 정리수납 등 다양한 홈케어 서비스를 제공합니다.",
+      "detailsAt": "2026-12-27",
       "parentEntityId": null,
       "sources": [
         {
-          "url": "https://blog.naver.com/nyou70707/224510126582",
-          "domain": "blog.naver.com",
-          "title": "이사업체 견적 5군데 받아보고 고른 베스트이사몰 솔직후기｜추가요금 0원, 옷장 정리서비스까지"
+          "url": "https://miso.kr/moving-rfq",
+          "domain": "miso.kr",
+          "title": "포장이사견적비교, 이사짐센터 | 대한민국 1등 홈서비스 - 미소"
         },
         {
-          "url": "https://m.24mall.co.kr/",
-          "domain": "m.24mall.co.kr",
-          "title": "포장이사 견적비교, 이사비용 실시간 비교 | 이사몰"
+          "url": "https://mcygclean.com/blog/moving/moving-cost/how-to-choose-moving-company/",
+          "domain": "mcygclean.com",
+          "title": "이삿짐센터 순위와 고르는 기준 - 허가증 및 추가요금 없는지 확인하는 법"
         },
         {
-          "url": "https://m.mcygclean.com/mobile/house/storage.jsp",
-          "domain": "m.mcygclean.com",
-          "title": "mcygclean.com"
+          "url": "https://miso.kr/blog/%EC%9D%B4%EC%82%AC%EC%97%85%EC%B2%B4-%EC%88%9C%EC%9C%84",
+          "domain": "miso.kr",
+          "title": "현시점 이사업체 순위 확인 및 이삿짐센터 비용은? - 미소"
         }
       ]
     },
@@ -1823,9 +1823,9 @@
           "title": "평택이사 포장이사 잘하는곳 이삿짐센터 추천"
         },
         {
-          "url": "https://mcygclean.com/blog/uncategorized/pyeongtaek-moving-company/",
-          "domain": "mcygclean.com",
-          "title": "평택 포장이사 업체 추천 | 평택에서 추가요금 없이 이사하는 방법 - 영구크린"
+          "url": "https://m.blog.naver.com/mobileappinfo/222953353484",
+          "domain": "m.blog.naver.com",
+          "title": "[경기평택] 평택이삿짐센터/평택포장이사전문/경기이삿짐센타/평택이사전문/평택원룸이사/평택일반이사/평택쌍용익스프레스 : 네이버 블로그"
         }
       ]
     },
@@ -1864,19 +1864,19 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://ilsacheonri-express.com/packing",
+          "domain": "ilsacheonri-express.com",
+          "title": "ilsacheonri-express.com"
+        },
+        {
+          "url": "https://kindmovesi.cafe24.com/m/",
+          "domain": "kindmovesi.cafe24.com",
+          "title": "cafe24.com"
+        },
+        {
           "url": "https://mcygclean.com/blog/uncategorized/changwon-moving-company/",
           "domain": "mcygclean.com",
           "title": "mcygclean.com"
-        },
-        {
-          "url": "https://www.kgb2482.com/html/04_moving/moving2.html",
-          "domain": "www.kgb2482.com",
-          "title": "kgb2482.com"
-        },
-        {
-          "url": "https://www.newhomeclean.co.kr/tips/%EC%B0%BD%EC%9B%90-%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC-%EB%B9%84%EC%9A%A9-%EA%B2%AC%EC%A0%81%EB%B9%84%EA%B5%90",
-          "domain": "www.newhomeclean.co.kr",
-          "title": "newhomeclean.co.kr"
         }
       ]
     },
@@ -1916,19 +1916,19 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "http://gs2482.kr/",
+          "domain": "gs2482.kr",
+          "title": "청주포장이사 gs익스프레스"
+        },
+        {
           "url": "https://blog.naver.com/jieun0327/224051292750",
           "domain": "blog.naver.com",
           "title": "청주이삿짐센터 견적비교부터 꼼꼼하게 : 네이버 블로그"
         },
         {
-          "url": "https://mcygclean.com/blog/uncategorized/cheongju-moving-company/",
-          "domain": "mcygclean.com",
-          "title": "청주 포장이사 업체 추천, 청주에서 추가요금 없이 이사하는 방법"
-        },
-        {
-          "url": "https://mobeomexpress.com/",
-          "domain": "mobeomexpress.com",
-          "title": "청주포장이사"
+          "url": "https://brunch.co.kr/@instructor26/108",
+          "domain": "brunch.co.kr",
+          "title": "청주 이삿짐센터 추천: 고민해봤자 소용이 없네요."
         }
       ]
     },
@@ -2081,14 +2081,14 @@
           "title": "포장이사견적비교, 이사짐센터 | 대한민국 1등 홈서비스 - 미소"
         },
         {
-          "url": "https://sendy.ai/blog/%EC%9B%90%EB%A3%B8-%EC%9D%B4%EC%82%AC-%EA%B2%AC%EC%A0%81-1%EB%B6%84-%ED%99%95%EC%9D%B8",
-          "domain": "sendy.ai",
-          "title": "sendy.ai"
+          "url": "https://1666-1646.com/",
+          "domain": "1666-1646.com",
+          "title": "착한이사 | 전국 용달이사·원룸이사 무료견적 상담 1666-1646"
         },
         {
-          "url": "https://da24.co.kr/",
-          "domain": "da24.co.kr",
-          "title": "da24.co.kr"
+          "url": "https://mcygclean.com/blog/uncategorized/seoul-packing-moving-company/",
+          "domain": "mcygclean.com",
+          "title": "서울 포장이사 업체 추천, 서울에서 추가요금 없이 이사하는 방법 - 영구크린 생활가이드"
         }
       ]
     },
@@ -2121,14 +2121,14 @@
           "title": "천안이삿짐센터 추천 포장이사 잘하는곳 후기 모음 ..."
         },
         {
+          "url": "https://24packing.co.kr/%EC%B2%9C%EC%95%88%EC%97%AD-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0/",
+          "domain": "24packing.co.kr",
+          "title": "천안역 이삿짐센터 저렴한 업체 5곳 추천"
+        },
+        {
           "url": "https://bsdomdgn.com/38436/",
           "domain": "bsdomdgn.com",
           "title": "천안 동남구 포장이사 이삿짐센터 잘하는 곳 업체 ..."
-        },
-        {
-          "url": "https://tm-coupon.co.kr/2026/03/25/%EC%B2%9C%EC%95%88%EC%8B%9C-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0/",
-          "domain": "tm-coupon.co.kr",
-          "title": "천안시 이삿짐센터 저렴한 업체 TOP 5 추천"
         }
       ]
     },
@@ -2184,19 +2184,19 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://brunch.co.kr/@montravel/28",
+          "domain": "brunch.co.kr",
+          "title": "울산이삿짐센터 추천 이렇게만 고르시면 됩니다! - 브런치"
+        },
+        {
           "url": "https://ekfrrktmatkf.tistory.com/entry/%EC%9A%B8%EC%82%B0-%EB%82%A8%EA%B5%AC-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0-%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC-%EB%B9%84%EA%B5%90-%EC%B6%94%EC%B2%9C-%EB%B0%94%EB%A1%9C%EA%B0%80%EA%B8%B0-%ED%9B%84%EA%B8%B0-TOP5-%EC%A0%80%EB%A0%B4%ED%95%9C%EA%B3%B3-%ED%9B%84%EA%B8%B0-%EB%B9%84%EC%9A%A9",
           "domain": "ekfrrktmatkf.tistory.com",
           "title": "울산 남구 이삿짐센터 포장이사 비교 추천 바로가기 | 후기 TOP5 ..."
         },
         {
-          "url": "https://mcygclean.com/blog/uncategorized/ulsan-moving-company/",
-          "domain": "mcygclean.com",
-          "title": "울산 포장이사 업체 추천, 울산에서 추가요금 없이 이사하는 방법"
-        },
-        {
-          "url": "https://soonwidot.co.kr/rank/list.php?id=16998",
-          "domain": "soonwidot.co.kr",
-          "title": "울산 이사 - 인기순위 추천 순위닷"
+          "url": "https://m.blog.naver.com/kingboy252/222283688064",
+          "domain": "m.blog.naver.com",
+          "title": "울산이삿짐센터 이사업체 고민이라면 울산이사마을에서!"
         }
       ]
     },
@@ -2217,14 +2217,14 @@
           "title": "포장이사 내돈내산 후기, 강서구에서 인천 검단 가정이사 추가금없는 이삿짐센터"
         },
         {
+          "url": "https://cafe.naver.com/kyungmammo/6593257?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoia3l1bmdtYW1tbyIsImFydGljbGVJZCI6NjU5MzI1NywiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzEyNDc4MzM3fQ.jQ978VigC4KsWvLGo0t1Kzh1PcMwYe6kjdfsNiJ9vsw",
+          "domain": "cafe.naver.com",
+          "title": "이삿짐센터 진짜 잘 만났어요 후기 남겨요"
+        },
+        {
           "url": "https://cafe.naver.com/kyungmammo/6608301?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoia3l1bmdtYW1tbyIsImFydGljbGVJZCI6NjYwODMwMSwiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzEyNDc4MzM3fQ.hqb1MflBPDYE-nmSQ4_jLomrabj9se-ObXe3G4YZmn4",
           "domain": "cafe.naver.com",
           "title": "찐 내 돈 내산 이사 후기! 이삿짐 센터 후기 올려 보아용~"
-        },
-        {
-          "url": "https://cafe.naver.com/kyungmammo/6621208?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoia3l1bmdtYW1tbyIsImFydGljbGVJZCI6NjYyMTIwOCwiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzEyNDc4MzIyfQ.7zdXvCluYxvEoVLwQrd1ecm8rhT7WROY75lYyCOO1jc",
-          "domain": "cafe.naver.com",
-          "title": "이삿짐 센터 추천 해주세요~광고사절"
         }
       ]
     },
@@ -2285,14 +2285,14 @@
           "title": "iposkr.com"
         },
         {
+          "url": "https://24-hub.co.kr/region/gyeonggi/uijeongbu/",
+          "domain": "24-hub.co.kr",
+          "title": "24-hub.co.kr"
+        },
+        {
           "url": "https://cafe.naver.com/1sejongcity/1997573?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoiMXNlam9uZ2NpdHkiLCJhcnRpY2xlSWQiOjE5OTc1NzMsImNhZmVUeXBlIjoiQ0FGRV9VUkwiLCJpc3N1ZWRBdCI6MTc5ODMxMjczNTM0OX0.UxOj4d8K2jywKp6ZNC66oMnklE05yufgyM6Fc3gW8ys",
           "domain": "cafe.naver.com",
           "title": "의정부포장이사업체 이삿짐센터 24번가 활용해 업체 고른 과정"
-        },
-        {
-          "url": "https://cafe.naver.com/directwedding/7770309?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoiZGlyZWN0d2VkZGluZyIsImFydGljbGVJZCI6Nzc3MDMwOSwiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzEyNzM1MzcxfQ.Z30IOHV_MgCciG7tPm8_Mgadt6tFhADJ0n8V2zjEYtk",
-          "domain": "cafe.naver.com",
-          "title": "의정부이사업체 진짜 잘하는 곳 추천"
         }
       ]
     },
@@ -2308,19 +2308,19 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://24bang.qovri.kr/%EC%B0%BD%EC%9B%90-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0-%EB%B9%84%EC%9A%A9-%EB%B9%84%EA%B5%90-%EC%97%85%EC%B2%B4-%EC%B6%94%EC%B2%9C",
+          "domain": "24bang.qovri.kr",
+          "title": "창원 이삿짐센터 비용 비교 | 추천 업체 2곳 무료 견적"
+        },
+        {
           "url": "https://blog.naver.com/bylee886/224469333753",
           "domain": "blog.naver.com",
           "title": "창원이삿짐센터 삼성익스프레스 안전하고 편안한 이사를 도와드립니다!"
         },
         {
-          "url": "https://blog.naver.com/sydctlnzyptxfe/224521045882",
+          "url": "https://blog.naver.com/elaine1004/224434201686",
           "domain": "blog.naver.com",
-          "title": "창원포장이사 전문 효성홈트랜스 견적과 이사 준비 과정"
-        },
-        {
-          "url": "https://blog.naver.com/wjdtkfkd012/224512875402",
-          "domain": "blog.naver.com",
-          "title": "창원이사업체 찾는 신혼부부라면 로젠이사 주목"
+          "title": "창원포장이사업체 추천 비용 견적 잘하는 곳 선택 방법"
         }
       ]
     },
@@ -2599,6 +2599,11 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://apps.apple.com/app/id6757782264",
+          "domain": "apps.apple.com",
+          "title": "이사타임 - 포장이사 원룸이사 입주청소 견적비교 플랫폼"
+        },
+        {
           "url": "https://benefitview.co.kr/%EC%9D%B4%EC%82%AC%EB%B9%84%EC%9A%A9-%EC%B4%9D%EC%A0%95%EB%A6%AC/",
           "domain": "benefitview.co.kr",
           "title": "이사비용 총정리 2026｜포장이사 시세·사다리차 요금표, 견적 비교법은?"
@@ -2607,11 +2612,6 @@
           "url": "https://blanclucy.co.kr/one-room-moving-cost-comparison/",
           "domain": "blanclucy.co.kr",
           "title": "원룸·오피스텔 포장이사 견적 비교 '용달 vs 반포장' 20만원 아끼기 트랜드 플래닛"
-        },
-        {
-          "url": "https://dasaja.co.kr/saja_guide/89",
-          "domain": "dasaja.co.kr",
-          "title": "이사 비용 절약법 총정리 — 2026년 4월 최신"
         }
       ]
     },
@@ -2771,14 +2771,14 @@
           "title": "포장이사 견적비교, 이사비용 실시간 비교 | 이사몰"
         },
         {
-          "url": "https://blog.naver.com/PostView.naver?blogId=totos1207&logNo=224481858490&trackingCode=rss",
-          "domain": "blog.naver.com",
-          "title": "이삿짐센터 비용 포장이사 업체 견적비교 후기"
+          "url": "https://miso.kr/blog/%EC%9D%B4%EC%82%AC%EC%97%85%EC%B2%B4-%EC%88%9C%EC%9C%84",
+          "domain": "miso.kr",
+          "title": "현시점 이사업체 순위 확인 및 이삿짐센터 비용은? - 미소"
         },
         {
-          "url": "https://da24.co.kr/",
-          "domain": "da24.co.kr",
-          "title": "da24.co.kr"
+          "url": "https://miso.kr/moving-rfq",
+          "domain": "miso.kr",
+          "title": "포장이사견적비교, 이사짐센터 | 대한민국 1등 홈서비스 - 미소"
         }
       ]
     },
@@ -2867,14 +2867,14 @@
           "title": "현대이사서비스 - 경기 의정부시 포장이사 견적 | 자리톡 비교견적"
         },
         {
+          "url": "https://fortunetabloid.com/%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%9C-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0/",
+          "domain": "fortunetabloid.com",
+          "title": "의정부시 이삿짐센터 싸게 잘하는 업체 추천! ..."
+        },
+        {
           "url": "https://fortunetabloid.com/%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%9C-%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC/",
           "domain": "fortunetabloid.com",
           "title": "의정부시 포장이사 너무 저렴한 업체 (이삿짐센터 ..."
-        },
-        {
-          "url": "https://narangnews.com/%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%9C-%EC%9D%98%EC%A0%95%EB%B6%80%EB%8F%99-%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0-%EC%B6%94%EC%B2%9C-top-5-%EB%B9%84/",
-          "domain": "narangnews.com",
-          "title": "의정부시 의정부동 포장이사 이삿짐센터 추천 TOP ..."
         }
       ]
     },
@@ -2981,6 +2981,11 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://da24.co.kr/review/52932477",
+          "domain": "da24.co.kr",
+          "title": "da24.co.kr"
+        },
+        {
           "url": "https://da24.co.kr/review/a4413",
           "domain": "da24.co.kr",
           "title": "da24.co.kr"
@@ -2989,11 +2994,6 @@
           "url": "https://da24.co.kr/review/b4664",
           "domain": "da24.co.kr",
           "title": "da24.co.kr"
-        },
-        {
-          "url": "https://www.ajd.co.kr/community/review/detail/%EB%B6%80%EC%B2%9C_%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC_%EC%95%84%EC%A0%95%EB%8B%B9_%EC%9D%B4%EC%82%AC_%ED%9B%84%EA%B8%B0__%EC%95%84%EC%82%B0%EC%9C%BC%EB%A1%9C%EC%9D%98_%EC%9D%B4%EC%82%AC_%EA%B2%AC%EC%A0%81_%EB%B9%84%EA%B5%90_%EB%B0%8F_%EC%9D%B4%EC%9C%A0_%ED%99%95%EC%9D%B8%ED%95%98%EA%B8%B0-88629",
-          "domain": "www.ajd.co.kr",
-          "title": "ajd.co.kr"
         }
       ]
     },
@@ -3019,9 +3019,9 @@
           "title": "xn--fg4b0is8npqay2boybw33a.kr"
         },
         {
-          "url": "https://www.barun24.com/",
-          "domain": "www.barun24.com",
-          "title": "barun24.com"
+          "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%EC%A0%84%EC%A3%BC_%EC%9D%B4%EC%82%AC%EC%97%85%EC%B2%B4_%EC%B6%94%EC%B2%9C_%EB%B0%8F_%EA%B2%AC%EC%A0%81_%EB%B9%84%EA%B5%90-43006",
+          "domain": "www.ajd.co.kr",
+          "title": "ajd.co.kr"
         }
       ]
     },
@@ -3082,14 +3082,14 @@
           "title": "인천 이삿짐센터 추천, 스트레스 없이 마치는 방법!"
         },
         {
+          "url": "https://m.blog.naver.com/driari/224367053736",
+          "domain": "m.blog.naver.com",
+          "title": "인천 이삿짐센터 추천 오실장 프리미엄 이사 내돈내산 후기"
+        },
+        {
           "url": "https://mcygclean.com/blog/uncategorized/what-is-incheon-moving-center/",
           "domain": "mcygclean.com",
           "title": "인천 이삿짐센터 알아볼 때, 건물 유형과 주차 조건까지 확인하세요"
-        },
-        {
-          "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%EC%9D%B8%EC%B2%9C_%EC%9D%B4%EC%82%AC_%EC%97%85%EC%B2%B4_%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0_%EA%B2%AC%EC%A0%81_%EB%B9%84%EA%B5%90_%EC%A0%95%EB%A6%AC_%EB%B0%8F_%EC%A3%BC%EC%9D%98%EC%82%AC%ED%95%AD-40594",
-          "domain": "www.ajd.co.kr",
-          "title": "인천 이사 업체 이삿짐센터 견적 비교 정리 및 주의사항"
         }
       ]
     },
@@ -3133,14 +3133,14 @@
           "title": "xn--lj2b62srkdmyo9ta.com"
         },
         {
+          "url": "https://mcygclean.com/blog/uncategorized/daejeon-moving-company/",
+          "domain": "mcygclean.com",
+          "title": "mcygclean.com"
+        },
+        {
           "url": "http://seosanhyosung.co.kr/%EB%8C%80%EC%A0%84%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC-%EC%9E%98%ED%95%98%EB%8A%94-%EC%97%85%EC%B2%B4-%EC%B6%94%EC%B2%9C-%EC%9E%85%EC%86%8C%EB%AC%B8%EB%82%9C-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC/",
           "domain": "seosanhyosung.co.kr",
           "title": "대전포장이사 잘하는 업체 추천 입소문난 ..."
-        },
-        {
-          "url": "http://www.appleex.co.kr/",
-          "domain": "www.appleex.co.kr",
-          "title": "애플익스프레스"
         }
       ]
     },
@@ -3156,6 +3156,11 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://apps.apple.com/app/id6757782264",
+          "domain": "apps.apple.com",
+          "title": "이사타임 - 포장이사 원룸이사 입주청소 견적비교 플랫폼"
+        },
+        {
           "url": "https://benefitview.co.kr/%EC%9D%B4%EC%82%AC%EB%B9%84%EC%9A%A9-%EC%B4%9D%EC%A0%95%EB%A6%AC/",
           "domain": "benefitview.co.kr",
           "title": "이사비용 총정리 2026｜포장이사 시세·사다리차 요금표, 견적 비교법은?"
@@ -3164,11 +3169,6 @@
           "url": "https://blanclucy.co.kr/one-room-moving-cost-comparison/",
           "domain": "blanclucy.co.kr",
           "title": "원룸·오피스텔 포장이사 견적 비교 '용달 vs 반포장' 20만원 아끼기 트랜드 플래닛"
-        },
-        {
-          "url": "https://dasaja.co.kr/saja_guide/89",
-          "domain": "dasaja.co.kr",
-          "title": "이사 비용 절약법 총정리 — 2026년 4월 최신"
         }
       ]
     },
@@ -3212,19 +3212,19 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://ilsacheonri-express.com/packing",
+          "domain": "ilsacheonri-express.com",
+          "title": "ilsacheonri-express.com"
+        },
+        {
+          "url": "https://kindmovesi.cafe24.com/m/",
+          "domain": "kindmovesi.cafe24.com",
+          "title": "cafe24.com"
+        },
+        {
           "url": "https://mcygclean.com/blog/uncategorized/changwon-moving-company/",
           "domain": "mcygclean.com",
           "title": "mcygclean.com"
-        },
-        {
-          "url": "https://www.kgb2482.com/html/04_moving/moving2.html",
-          "domain": "www.kgb2482.com",
-          "title": "kgb2482.com"
-        },
-        {
-          "url": "https://www.newhomeclean.co.kr/tips/%EC%B0%BD%EC%9B%90-%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC-%EB%B9%84%EC%9A%A9-%EA%B2%AC%EC%A0%81%EB%B9%84%EA%B5%90",
-          "domain": "www.newhomeclean.co.kr",
-          "title": "newhomeclean.co.kr"
         }
       ]
     },
@@ -3264,6 +3264,11 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "http://www.xn--2e0bx9yhqdnoi.kr/",
+          "domain": "www.xn--2e0bx9yhqdnoi.kr",
+          "title": "구미포장이사 모든이사"
+        },
+        {
           "url": "http://www.xn--2e0bx9yhqdnoi.kr/page/sub2_2",
           "domain": "www.xn--2e0bx9yhqdnoi.kr",
           "title": "xn--2e0bx9yhqdnoi.kr"
@@ -3272,11 +3277,6 @@
           "url": "http://xn--i20bz6b39f9pal83bba247foj2a.com/",
           "domain": "xn--i20bz6b39f9pal83bba247foj2a.com",
           "title": "xn--i20bz6b39f9pal83bba247foj2a.com"
-        },
-        {
-          "url": "https://blog.naver.com/mjsug/223275123612",
-          "domain": "blog.naver.com",
-          "title": "구미 대구 경북 이삿짐센터 포장이사는 마무리까지 의리 있는 의리이사 : 네이버 블로그"
         }
       ]
     },
@@ -3320,19 +3320,19 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://h-yeoun.com/storage-moving-guide/",
+          "domain": "h-yeoun.com",
+          "title": "보관이사 총정리 : 비용·절차·주의사항 완벽 가이드"
+        },
+        {
+          "url": "https://mcygclean.com/blog/moving/storage-moving-company-guide/",
+          "domain": "mcygclean.com",
+          "title": "보관이사 선택 기준 7가지, 보관 장소·환경부터 확인하세요 - 영구크린 생활가이드"
+        },
+        {
           "url": "https://view.nate.com/travel/view/369385/",
           "domain": "view.nate.com",
           "title": "보관이사 비용 합리적이고 후기 좋은 보관이사전문업체 오이사 추천!"
-        },
-        {
-          "url": "https://www.oh24.co.kr/main/main.html",
-          "domain": "www.oh24.co.kr",
-          "title": "보관이사 전문업체 오이사 - 프리미엄 실내 이삿짐 창고"
-        },
-        {
-          "url": "https://www.tonginexp.com/board/compliment/72/%EB%B3%B4%EA%B4%80%EC%9D%B4%EC%82%AC-%EC%B5%9C%EA%B3%A0",
-          "domain": "www.tonginexp.com",
-          "title": "보관이사 최고"
         }
       ]
     },
@@ -3404,14 +3404,14 @@
           "title": "애플익스프레스"
         },
         {
+          "url": "https://blog.naver.com/PostView.naver?blogId=haleejjang1&logNo=224433004118",
+          "domain": "blog.naver.com",
+          "title": "대전포장이사 이사짐센터 비용 견적 비교, 업체 선택한 과정 후기 총정리!"
+        },
+        {
           "url": "https://mcygclean.com/blog/uncategorized/daejeon-moving-company/",
           "domain": "mcygclean.com",
           "title": "대전 포장이사 업체 추천, 대전에서 추가요금 없이 이사하는 방법"
-        },
-        {
-          "url": "https://ocoy.tistory.com/131",
-          "domain": "ocoy.tistory.com",
-          "title": "대전 이삿짐센터 추천할 만 한 이사업체 (ft.드림익스프레스)"
         }
       ]
     },
@@ -3483,6 +3483,11 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://blog.naver.com/kyj8628/222967010592",
+          "domain": "blog.naver.com",
+          "title": "고양시 일산 이삿짐센터 포장이사가 최고였네 (백마익스프레스 후기)"
+        },
+        {
           "url": "https://blog.naver.com/yosolid/223547951973",
           "domain": "blog.naver.com",
           "title": "일산 용달이사, 원룸, 포장이삿짐센터 업체 추천 (반포장, 보관 등) : 네이버 블로그"
@@ -3491,11 +3496,6 @@
           "url": "https://brunch.co.kr/@movinghistory/13",
           "domain": "brunch.co.kr",
           "title": "일산 이삿짐센터 스트레스 전혀 없이 마친 솔직 후기!"
-        },
-        {
-          "url": "https://map.naver.com/p/entry/place/1321969628?entry=pai&placePath=%2Fhome%3Fentry%3Dpai",
-          "domain": "map.naver.com",
-          "title": "이편한이사 78호지점"
         }
       ]
     },
@@ -3506,24 +3506,24 @@
       "kind": "mover",
       "family": "tongin",
       "website": null,
-      "description": null,
-      "detailsAt": null,
+      "description": "1970년에 설립된 대한민국의 대표적인 이사 및 물류 전문 기업입니다.",
+      "detailsAt": "2026-12-27",
       "parentEntityId": null,
       "sources": [
+        {
+          "url": "https://mcygclean.com/blog/moving/moving-cost/how-to-choose-moving-company/",
+          "domain": "mcygclean.com",
+          "title": "이삿짐센터 순위와 고르는 기준 - 허가증 및 추가요금 없는지 확인하는 법"
+        },
+        {
+          "url": "https://miso.kr/moving-rfq",
+          "domain": "miso.kr",
+          "title": "포장이사견적비교, 이사짐센터 | 대한민국 1등 홈서비스 - 미소"
+        },
         {
           "url": "https://blog.naver.com/nyou70707/224510126582",
           "domain": "blog.naver.com",
           "title": "이사업체 견적 5군데 받아보고 고른 베스트이사몰 솔직후기｜추가요금 0원, 옷장 정리서비스까지"
-        },
-        {
-          "url": "https://m.24mall.co.kr/",
-          "domain": "m.24mall.co.kr",
-          "title": "포장이사 견적비교, 이사비용 실시간 비교 | 이사몰"
-        },
-        {
-          "url": "https://miso.kr/blog/%EC%9D%B4%EC%82%AC%EC%97%85%EC%B2%B4-%EC%88%9C%EC%9C%84",
-          "domain": "miso.kr",
-          "title": "현시점 이사업체 순위 확인 및 이삿짐센터 비용은? - 미소"
         }
       ]
     },
@@ -3551,19 +3551,19 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://ilsacheonri-express.com/packing",
+          "domain": "ilsacheonri-express.com",
+          "title": "ilsacheonri-express.com"
+        },
+        {
+          "url": "https://kindmovesi.cafe24.com/m/",
+          "domain": "kindmovesi.cafe24.com",
+          "title": "cafe24.com"
+        },
+        {
           "url": "https://mcygclean.com/blog/uncategorized/changwon-moving-company/",
           "domain": "mcygclean.com",
           "title": "mcygclean.com"
-        },
-        {
-          "url": "https://www.kgb2482.com/html/04_moving/moving2.html",
-          "domain": "www.kgb2482.com",
-          "title": "kgb2482.com"
-        },
-        {
-          "url": "https://www.newhomeclean.co.kr/tips/%EC%B0%BD%EC%9B%90-%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC-%EB%B9%84%EC%9A%A9-%EA%B2%AC%EC%A0%81%EB%B9%84%EA%B5%90",
-          "domain": "www.newhomeclean.co.kr",
-          "title": "newhomeclean.co.kr"
         }
       ]
     },
@@ -3597,8 +3597,8 @@
       "kind": "platform",
       "family": "miso",
       "website": null,
-      "description": null,
-      "detailsAt": null,
+      "description": "미소.kr은 2015년 출시된 홈클리닝, 이사 등 다양한 생활 편의 서비스를 중개하는 플랫폼입니다.",
+      "detailsAt": "2026-12-27",
       "parentEntityId": null,
       "sources": [
         {
@@ -3607,14 +3607,14 @@
           "title": "포장이사견적비교, 이사짐센터 | 대한민국 1등 홈서비스 - 미소"
         },
         {
-          "url": "https://m.24mall.co.kr/",
-          "domain": "m.24mall.co.kr",
-          "title": "포장이사 견적비교, 이사비용 실시간 비교 | 이사몰"
-        },
-        {
           "url": "https://miso.kr/blog/%EC%9D%B4%EC%82%AC%EC%97%85%EC%B2%B4-%EC%88%9C%EC%9C%84",
           "domain": "miso.kr",
           "title": "현시점 이사업체 순위 확인 및 이삿짐센터 비용은? - 미소"
+        },
+        {
+          "url": "https://1544-0024.co.kr/",
+          "domain": "1544-0024.co.kr",
+          "title": "로젠이사 | 포장이사견적비교 | 이삿짐센터 | 원룸이사 | 이사짐업체비용"
         }
       ]
     },
@@ -3654,6 +3654,11 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "http://xn--jt2by4lyofa53fe1e.com/",
+          "domain": "xn--jt2by4lyofa53fe1e.com",
+          "title": "xn--jt2by4lyofa53fe1e.com"
+        },
+        {
           "url": "http://xn--vf4b95icoa9fn7d934a.net/",
           "domain": "xn--vf4b95icoa9fn7d934a.net",
           "title": "xn--vf4b95icoa9fn7d934a.net"
@@ -3662,11 +3667,6 @@
           "url": "https://bsdomdgn.com/37910/",
           "domain": "bsdomdgn.com",
           "title": "원주시 포장이사 이삿짐센터 잘하는 곳 업체 추천 ..."
-        },
-        {
-          "url": "https://goodinfo2u.com/%EC%9B%90%EC%A3%BC-%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC-%EC%97%85%EC%B2%B4-%EB%B0%98%ED%8F%AC%EC%9E%A5-%EB%B3%B4%EA%B4%80-%EC%9B%90%EB%A3%B8-%EC%9A%A9%EB%8B%AC/",
-          "domain": "goodinfo2u.com",
-          "title": "goodinfo2u.com"
         }
       ]
     },
@@ -3723,14 +3723,14 @@
           "title": "포장이사 내돈내산 후기, 강서구에서 인천 검단 가정이사 추가금없는 이삿짐센터"
         },
         {
+          "url": "https://cafe.naver.com/kyungmammo/6593257?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoia3l1bmdtYW1tbyIsImFydGljbGVJZCI6NjU5MzI1NywiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzEyNDc4MzM3fQ.jQ978VigC4KsWvLGo0t1Kzh1PcMwYe6kjdfsNiJ9vsw",
+          "domain": "cafe.naver.com",
+          "title": "이삿짐센터 진짜 잘 만났어요 후기 남겨요"
+        },
+        {
           "url": "https://cafe.naver.com/kyungmammo/6608301?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoia3l1bmdtYW1tbyIsImFydGljbGVJZCI6NjYwODMwMSwiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzEyNDc4MzM3fQ.hqb1MflBPDYE-nmSQ4_jLomrabj9se-ObXe3G4YZmn4",
           "domain": "cafe.naver.com",
           "title": "찐 내 돈 내산 이사 후기! 이삿짐 센터 후기 올려 보아용~"
-        },
-        {
-          "url": "https://cafe.naver.com/kyungmammo/6621208?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoia3l1bmdtYW1tbyIsImFydGljbGVJZCI6NjYyMTIwOCwiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzEyNDc4MzIyfQ.7zdXvCluYxvEoVLwQrd1ecm8rhT7WROY75lYyCOO1jc",
-          "domain": "cafe.naver.com",
-          "title": "이삿짐 센터 추천 해주세요~광고사절"
         }
       ]
     },
@@ -3746,19 +3746,19 @@
       "parentEntityId": null,
       "sources": [
         {
-          "url": "https://blog.naver.com/PostView.naver?blogId=totos1207&logNo=224481858490&trackingCode=rss",
-          "domain": "blog.naver.com",
-          "title": "이삿짐센터 비용 포장이사 업체 견적비교 후기"
+          "url": "http://www.xn--sh1byf250bnsg72bg96a.com/",
+          "domain": "www.xn--sh1byf250bnsg72bg96a.com",
+          "title": "다해주는이사"
         },
         {
-          "url": "https://blog.naver.com/jamesunmarry/224383317900",
-          "domain": "blog.naver.com",
-          "title": "보관이사준비 및 이사업체 선정 (유명업체 vs 지역업체)"
+          "url": "https://1544-0024.co.kr/",
+          "domain": "1544-0024.co.kr",
+          "title": "로젠이사 | 포장이사견적비교 | 이삿짐센터 | 원룸이사 | 이사짐업체비용"
         },
         {
-          "url": "https://blog.naver.com/luyluy_/224498401294",
-          "domain": "blog.naver.com",
-          "title": "보관이사 비용 이삿짐보관 견적 이삿짐센터 업체 후기"
+          "url": "https://24st.co.kr/go24/b_6193.php",
+          "domain": "24st.co.kr",
+          "title": "포장이사비용ㅣ이삿짐센터가격비교업체추천 [24번가]"
         }
       ]
     },
@@ -3854,19 +3854,19 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://mcygclean.com/blog/moving/moving-cost/how-to-choose-moving-company/",
+          "domain": "mcygclean.com",
+          "title": "이삿짐센터 순위와 고르는 기준 - 허가증 및 추가요금 없는지 확인하는 법"
+        },
+        {
           "url": "https://soojerev.com/%EC%9D%B4%EC%82%AC-%EC%97%85%EC%B2%B4-%ED%94%8C%EB%9E%AB%ED%8F%BC-%EB%B9%84%EA%B5%90/",
           "domain": "soojerev.com",
           "title": "soojerev.com"
         },
         {
-          "url": "https://benefitview.co.kr/%EC%9D%B4%EC%82%AC%EB%B9%84%EC%9A%A9-%EC%B4%9D%EC%A0%95%EB%A6%AC/",
-          "domain": "benefitview.co.kr",
-          "title": "이사비용 총정리 2026｜포장이사 시세·사다리차 요금표, 견적 비교법은?"
-        },
-        {
-          "url": "https://blanclucy.co.kr/one-room-moving-cost-comparison/",
-          "domain": "blanclucy.co.kr",
-          "title": "원룸·오피스텔 포장이사 견적 비교 '용달 vs 반포장' 20만원 아끼기 트랜드 플래닛"
+          "url": "https://www.youtube.com/watch?t=60&v=dZGj3kd1utE",
+          "domain": "www.youtube.com",
+          "title": "#3 이사짐센터를 \"잘\" 고르는 방법(포장이사보다 반포장이사가 난 좋은걸..)"
         }
       ]
     },
@@ -3955,14 +3955,14 @@
           "title": "mcygclean.com"
         },
         {
+          "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%EB%B6%80%EC%82%B0_%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC_%EC%A0%84%EB%AC%B8_%EC%97%85%EC%B2%B4%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0_%EC%B6%94%EC%B2%9C-40245",
+          "domain": "www.ajd.co.kr",
+          "title": "ajd.co.kr"
+        },
+        {
           "url": "https://blog.naver.com/hyanga3/224515440257",
           "domain": "blog.naver.com",
           "title": "부산이삿짐센터 고를 때 꼭 확인할 이사연구소 이사 방식과 결제 기준"
-        },
-        {
-          "url": "https://blog.naver.com/kylfkaftg7248/224525703762",
-          "domain": "blog.naver.com",
-          "title": "부산 포장이사 견적 비교 이삿짐센터에 미리 알려야 할 운반 조건"
         }
       ]
     },
@@ -4039,9 +4039,14 @@
           "title": "이사타임 이사 후기 포장이삿짐센터 무료방문견적 이사지원금 받으세요!"
         },
         {
-          "url": "https://blog.naver.com/nyou70707/224510126582",
+          "url": "https://blog.naver.com/abba13871/224418498665",
           "domain": "blog.naver.com",
-          "title": "이사업체 견적 5군데 받아보고 고른 베스트이사몰 솔직후기｜추가요금 0원, 옷장 정리서비스까지"
+          "title": "대구포장이사추천 이삿짐 정리가 꼼꼼했던 제일코리아 후기"
+        },
+        {
+          "url": "https://blog.naver.com/dudtjs0693/224462917588",
+          "domain": "blog.naver.com",
+          "title": "대전 이삿짐센터 정다운이사 막막했던 이사 준비 보양 꼼꼼해서 안심했어요"
         }
       ]
     },
@@ -4057,6 +4062,11 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://blog.naver.com/jappum/224523539650",
+          "domain": "blog.naver.com",
+          "title": "일반이사 vs 반포장이사 vs 포장이사 차이 완벽 비교! 내 집에 맞는 이사 종류와 평균 비용은?"
+        },
+        {
           "url": "https://blog.naver.com/suzy_0620/224455255561",
           "domain": "blog.naver.com",
           "title": "원룸이사 비용 소형이사 견적 비교 후기"
@@ -4065,11 +4075,6 @@
           "url": "https://cafe.naver.com/0404ab/4101672?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoiMDQwNGFiIiwiYXJ0aWNsZUlkIjo0MTAxNjcyLCJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiaXNzdWVkQXQiOjE3OTgyOTg4MTg0OTl9.BHFejud-cSF0A9PVKXwgXiPPnZ2B8-LfO4jfC9qYtjQ",
           "domain": "cafe.naver.com",
           "title": "원룸이사 소형 비용 견적 추천업체 정보"
-        },
-        {
-          "url": "https://hysk1222.com/%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0-%EB%B9%84%EC%9A%A9-%EB%B9%84%EA%B5%90%EF%BD%9C%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC-%EA%B2%AC%EC%A0%81-%EC%B4%9D%EC%A0%95%EB%A6%AC/",
-          "domain": "hysk1222.com",
-          "title": "이삿짐센터 비용 비교｜포장이사 견적 총정리"
         }
       ]
     },
@@ -4158,14 +4163,14 @@
           "title": "mcygclean.com"
         },
         {
-          "url": "https://haymans.tistory.com/entry/%EB%B6%80%EC%82%B0%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0-%EC%B6%94%EC%B2%9C-10%EA%B3%B3-%EC%86%8C%EA%B0%9C-%EB%A6%AC%EB%B7%B0-%EC%A2%8B%EC%9D%80%EA%B3%B3%EB%93%A4%EB%A7%8C",
-          "domain": "haymans.tistory.com",
-          "title": "부산이삿짐센터 추천 10곳 소개 리뷰 좋은곳들만"
+          "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%EB%B6%80%EC%82%B0_%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC_%EC%A0%84%EB%AC%B8_%EC%97%85%EC%B2%B4%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0_%EC%B6%94%EC%B2%9C-40245",
+          "domain": "www.ajd.co.kr",
+          "title": "ajd.co.kr"
         },
         {
-          "url": "https://m.blog.naver.com/win8281/223962592476",
-          "domain": "m.blog.naver.com",
-          "title": "부산포장이사 비용 원룸 이삿짐 보관 반포장 전문 업체 추천 정리 (해운대 동래 용달 가격 비교)"
+          "url": "https://brunch.co.kr/@montravel/23",
+          "domain": "brunch.co.kr",
+          "title": "부산이삿짐센터 스트레스 없이 마친 솔직후기!"
         }
       ]
     },
@@ -4181,19 +4186,19 @@
       "parentEntityId": null,
       "sources": [
         {
-          "url": "https://miso.kr/blog/%EC%9D%B4%EC%82%AC%EC%97%85%EC%B2%B4-%EC%88%9C%EC%9C%84%EC%A0%95%EB%A6%AC",
-          "domain": "miso.kr",
-          "title": "포장이사 업체 순위 정리와 이삿짐센터 추천"
-        },
-        {
-          "url": "https://sendy.ai/blog/%EC%9B%90%EB%A3%B8-%EC%9D%B4%EC%82%AC-%EA%B2%AC%EC%A0%81-1%EB%B6%84-%ED%99%95%EC%9D%B8",
-          "domain": "sendy.ai",
-          "title": "sendy.ai"
-        },
-        {
           "url": "https://soomgo.com/hire/%EA%B5%AD%EB%82%B4-%EC%9D%B4%EC%82%AC",
           "domain": "soomgo.com",
           "title": "국내 이사 한번에 견적비교"
+        },
+        {
+          "url": "https://1544-0024.co.kr/",
+          "domain": "1544-0024.co.kr",
+          "title": "로젠이사 | 포장이사견적비교 | 이삿짐센터 | 원룸이사 | 이사짐업체비용"
+        },
+        {
+          "url": "https://mcygclean.com/blog/uncategorized/seoul-packing-moving-company/",
+          "domain": "mcygclean.com",
+          "title": "서울 포장이사 업체 추천, 서울에서 추가요금 없이 이사하는 방법 - 영구크린 생활가이드"
         }
       ]
     },
@@ -4254,14 +4259,14 @@
           "title": "hanmi24.com"
         },
         {
-          "url": "https://miso.kr/partners/13600",
-          "domain": "miso.kr",
-          "title": "miso.kr"
+          "url": "https://dj24.kr/",
+          "domain": "dj24.kr",
+          "title": "dj24.kr"
         },
         {
-          "url": "https://www.24plus.co.kr/index.asp?mobile=no",
-          "domain": "www.24plus.co.kr",
-          "title": "24plus.co.kr"
+          "url": "https://mcygclean.com/blog/uncategorized/daejeon-moving-company/",
+          "domain": "mcygclean.com",
+          "title": "mcygclean.com"
         }
       ]
     },
@@ -4333,6 +4338,11 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://da24.co.kr/review/52932477",
+          "domain": "da24.co.kr",
+          "title": "da24.co.kr"
+        },
+        {
           "url": "https://da24.co.kr/review/a4413",
           "domain": "da24.co.kr",
           "title": "da24.co.kr"
@@ -4341,11 +4351,6 @@
           "url": "https://da24.co.kr/review/b4664",
           "domain": "da24.co.kr",
           "title": "da24.co.kr"
-        },
-        {
-          "url": "https://www.ajd.co.kr/community/review/detail/%EB%B6%80%EC%B2%9C_%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC_%EC%95%84%EC%A0%95%EB%8B%B9_%EC%9D%B4%EC%82%AC_%ED%9B%84%EA%B8%B0__%EC%95%84%EC%82%B0%EC%9C%BC%EB%A1%9C%EC%9D%98_%EC%9D%B4%EC%82%AC_%EA%B2%AC%EC%A0%81_%EB%B9%84%EA%B5%90_%EB%B0%8F_%EC%9D%B4%EC%9C%A0_%ED%99%95%EC%9D%B8%ED%95%98%EA%B8%B0-88629",
-          "domain": "www.ajd.co.kr",
-          "title": "ajd.co.kr"
         }
       ]
     },
@@ -4366,14 +4371,14 @@
           "title": "진주 이삿짐센터 추천받아 결정한 포장이사 업체 비용과 조건"
         },
         {
+          "url": "https://blog.naver.com/ksy18233/224508246435",
+          "domain": "blog.naver.com",
+          "title": "진주 이삿짐센터 비용 비교로 고른 포장이사 업체 추천 후기"
+        },
+        {
           "url": "https://cafe.naver.com/jinjululu/2721157?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoiamluanVsdWx1IiwiYXJ0aWNsZUlkIjoyNzIxMTU3LCJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiaXNzdWVkQXQiOjE3OTgzMTY3NjQ1Mjd9.eXTaynPMVEbTfWJZR4S-kJ1IJGZTaA3BF6CY5L1-e30",
           "domain": "cafe.naver.com",
           "title": "이삿짐센터 추천해도되나요? (+본문에 업체 정보 있습니다)"
-        },
-        {
-          "url": "https://cafe.naver.com/mammami/1133439?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoibWFtbWFtaSIsImFydGljbGVJZCI6MTEzMzQzOSwiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzE2NzY0NTQ0fQ.gAz758s5UQXNH0wF49ASDNv0xW1Ai8qtRWb5XM4cpCw",
-          "domain": "cafe.naver.com",
-          "title": "탑익스프레스 후기 입니다."
         }
       ]
     },
@@ -4514,14 +4519,14 @@
           "title": "수원 포장이사 정다운이사 후기 / 포장이사업체 선정방법 : 네이버 블로그"
         },
         {
+          "url": "https://brunch.co.kr/@2e28b90f1451475/196",
+          "domain": "brunch.co.kr",
+          "title": "수원 이사짐센터 추천 비용 견적 비교 후기"
+        },
+        {
           "url": "https://brunch.co.kr/@movinghistory/11",
           "domain": "brunch.co.kr",
           "title": "수원 이삿짐센터 스트레스 없이 싸게 마친 솔직 후기!"
-        },
-        {
-          "url": "https://m.blog.naver.com/cnftp200/222652983865",
-          "domain": "m.blog.naver.com",
-          "title": "이사정리 깔끔한 수원 이삿짐센터"
         }
       ]
     },
@@ -4537,6 +4542,11 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://da24.co.kr/review/52932477",
+          "domain": "da24.co.kr",
+          "title": "da24.co.kr"
+        },
+        {
           "url": "https://da24.co.kr/review/a4413",
           "domain": "da24.co.kr",
           "title": "da24.co.kr"
@@ -4545,11 +4555,6 @@
           "url": "https://da24.co.kr/review/b4664",
           "domain": "da24.co.kr",
           "title": "da24.co.kr"
-        },
-        {
-          "url": "https://www.ajd.co.kr/community/review/detail/%EB%B6%80%EC%B2%9C_%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC_%EC%95%84%EC%A0%95%EB%8B%B9_%EC%9D%B4%EC%82%AC_%ED%9B%84%EA%B8%B0__%EC%95%84%EC%82%B0%EC%9C%BC%EB%A1%9C%EC%9D%98_%EC%9D%B4%EC%82%AC_%EA%B2%AC%EC%A0%81_%EB%B9%84%EA%B5%90_%EB%B0%8F_%EC%9D%B4%EC%9C%A0_%ED%99%95%EC%9D%B8%ED%95%98%EA%B8%B0-88629",
-          "domain": "www.ajd.co.kr",
-          "title": "ajd.co.kr"
         }
       ]
     },
@@ -4631,9 +4636,9 @@
           "title": "강릉 포장이사, 원룸, 용달이삿짐센터 업체 (반포장, 보관 등) : 네이버 블로그"
         },
         {
-          "url": "https://nuvleakx.com/25352/",
-          "domain": "nuvleakx.com",
-          "title": "강릉시 이삿짐센터: 포장 이사 가성비 5곳 저렴하고 ..."
+          "url": "https://da24.co.kr/review/A7543",
+          "domain": "da24.co.kr",
+          "title": "강원도 강릉시 업체 후기 30개 - 전문성·친절도·가격 평가 - 다이사"
         }
       ]
     },
@@ -4682,14 +4687,14 @@
           "title": "ajd.co.kr"
         },
         {
+          "url": "https://brunch.co.kr/@montravel/28",
+          "domain": "brunch.co.kr",
+          "title": "울산이삿짐센터 추천 이렇게만 고르시면 됩니다! - 브런치"
+        },
+        {
           "url": "https://ekfrrktmatkf.tistory.com/entry/%EC%9A%B8%EC%82%B0-%EB%82%A8%EA%B5%AC-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0-%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC-%EB%B9%84%EA%B5%90-%EC%B6%94%EC%B2%9C-%EB%B0%94%EB%A1%9C%EA%B0%80%EA%B8%B0-%ED%9B%84%EA%B8%B0-TOP5-%EC%A0%80%EB%A0%B4%ED%95%9C%EA%B3%B3-%ED%9B%84%EA%B8%B0-%EB%B9%84%EC%9A%A9",
           "domain": "ekfrrktmatkf.tistory.com",
           "title": "울산 남구 이삿짐센터 포장이사 비교 추천 바로가기 | 후기 TOP5 ..."
-        },
-        {
-          "url": "https://mcygclean.com/blog/uncategorized/ulsan-moving-company/",
-          "domain": "mcygclean.com",
-          "title": "울산 포장이사 업체 추천, 울산에서 추가요금 없이 이사하는 방법"
         }
       ]
     },
@@ -4899,19 +4904,19 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC_%EC%97%85%EC%B2%B4_%EC%88%9C%EC%9C%84_%EB%B9%84%EA%B5%90_%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0_%EC%B6%94%EC%B2%9C-37260",
+          "domain": "www.ajd.co.kr",
+          "title": "포장이사 업체 순위 비교 이삿짐센터 추천"
+        },
+        {
+          "url": "https://apps.apple.com/app/id6757782264",
+          "domain": "apps.apple.com",
+          "title": "이사타임 - 포장이사 원룸이사 입주청소 견적비교 플랫폼"
+        },
+        {
           "url": "https://benefitview.co.kr/%EC%9D%B4%EC%82%AC%EB%B9%84%EC%9A%A9-%EC%B4%9D%EC%A0%95%EB%A6%AC/",
           "domain": "benefitview.co.kr",
           "title": "이사비용 총정리 2026｜포장이사 시세·사다리차 요금표, 견적 비교법은?"
-        },
-        {
-          "url": "https://blanclucy.co.kr/one-room-moving-cost-comparison/",
-          "domain": "blanclucy.co.kr",
-          "title": "원룸·오피스텔 포장이사 견적 비교 '용달 vs 반포장' 20만원 아끼기 트랜드 플래닛"
-        },
-        {
-          "url": "https://da24.co.kr/",
-          "domain": "da24.co.kr",
-          "title": "da24.co.kr"
         }
       ]
     },
@@ -5109,19 +5114,19 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "http://041-548-2484.1004114.co.kr/",
+          "domain": "041-548-2484.1004114.co.kr",
+          "title": "아산이삿짐"
+        },
+        {
           "url": "https://amusez-vous.tistory.com/138",
           "domain": "amusez-vous.tistory.com",
           "title": "[내돈내산] KGB 천안아산점 포장이사 솔직 후기 - Amusez-vous"
         },
         {
-          "url": "https://brunch.co.kr/@smalltool/18",
-          "domain": "brunch.co.kr",
-          "title": "아산이삿짐센터 가격비교 이렇게 하면 후회가 없어요!"
-        },
-        {
-          "url": "https://icemc.ihope.co.kr/",
-          "domain": "icemc.ihope.co.kr",
-          "title": "아산원룸이사"
+          "url": "https://blog.naver.com/dhexpress22/222867116441?viewType=pc",
+          "domain": "blog.naver.com",
+          "title": "아산 포장이사 이삿짐센터 이용후기 : 네이버 블로그"
         }
       ]
     },
@@ -5142,14 +5147,14 @@
           "title": "iposkr.com"
         },
         {
+          "url": "https://24-hub.co.kr/region/gyeonggi/uijeongbu/",
+          "domain": "24-hub.co.kr",
+          "title": "24-hub.co.kr"
+        },
+        {
           "url": "https://mcygclean.com/blog/uncategorized/uijeongbu-moving-company/",
           "domain": "mcygclean.com",
           "title": "mcygclean.com"
-        },
-        {
-          "url": "https://www.xn--or3b21dm1hidok0x867d.com/",
-          "domain": "www.xn--or3b21dm1hidok0x867d.com",
-          "title": "xn--or3b21dm1hidok0x867d.com"
         }
       ]
     },
@@ -5170,14 +5175,14 @@
           "title": "목포 믿음익스프레스"
         },
         {
+          "url": "https://2306change33.tistory.com/97",
+          "domain": "2306change33.tistory.com",
+          "title": "전남 목포시 이삿짐센터, 잘하는 곳, 이사 비용 계산해보기 - 2306change33 - 티스토리"
+        },
+        {
           "url": "https://blog.naver.com/yosolid/223418304541",
           "domain": "blog.naver.com",
           "title": "목포 포장이사, 반포장, 보관, 원룸 용달 이삿짐센터 추천 및 후기 : 네이버 블로그"
-        },
-        {
-          "url": "https://m.blog.naver.com/wjdwlsdn54/222939184661",
-          "domain": "m.blog.naver.com",
-          "title": "목포이사 40년 전통으로 꼼꼼하고 믿을만한 곳 삼익이삿짐센터"
         }
       ]
     },
@@ -5205,6 +5210,11 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://cafe.naver.com/bluegray28rsc/872521?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoiYmx1ZWdyYXkyOHJzYyIsImFydGljbGVJZCI6ODcyNTIxLCJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiaXNzdWVkQXQiOjE3OTgzMTU3ODI0MTF9.xy1IplXdnPj8iCvRkaldkdCaFdiAVCZEn2nf8mtYLHw",
+          "domain": "cafe.naver.com",
+          "title": "이삿짐센터 추천"
+        },
+        {
           "url": "https://cafe.naver.com/bluegray28rsc/931017?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoiYmx1ZWdyYXkyOHJzYyIsImFydGljbGVJZCI6OTMxMDE3LCJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiaXNzdWVkQXQiOjE3OTgzMTU3ODI0MTF9.xZhhF27-h1eL6l3OMDMAvOORsUJ_iFJksW9W2s-jZME",
           "domain": "cafe.naver.com",
           "title": "이삿짐센터 추천부탁드려요"
@@ -5213,11 +5223,6 @@
           "url": "https://cafe.naver.com/bluegray28rsc/960400?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoiYmx1ZWdyYXkyOHJzYyIsImFydGljbGVJZCI6OTYwNDAwLCJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiaXNzdWVkQXQiOjE3OTgzMTU3ODI0MTJ9.mXD9sn1vWxGv1mwUsJ8ydnx93_iMk8tgbDb6IH2_VDw",
           "domain": "cafe.naver.com",
           "title": "이사했는데 싱글벙글이사업체 너무 만족해요^^"
-        },
-        {
-          "url": "https://cafe.naver.com/infotrade/445100?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoiaW5mb3RyYWRlIiwiYXJ0aWNsZUlkIjo0NDUxMDAsImNhZmVUeXBlIjoiQ0FGRV9VUkwiLCJpc3N1ZWRBdCI6MTc5ODMxNTc4MTAzNX0.-Q7A9VXmemH40i57RV8YvmeuRN7AbbswY_4J1spqUQc",
-          "domain": "cafe.naver.com",
-          "title": "원주 이삿짐센터 해보신분 추천 좀 부탁드려요..."
         }
       ]
     },
@@ -5290,14 +5295,14 @@
           "title": "mobeomexpress.com"
         },
         {
+          "url": "http://gs2482.kr/",
+          "domain": "gs2482.kr",
+          "title": "청주포장이사 gs익스프레스"
+        },
+        {
           "url": "http://www.5k24.com/bbs/board.php?bo_table=product&wr_id=16",
           "domain": "www.5k24.com",
           "title": "5k24.com"
-        },
-        {
-          "url": "https://blog.naver.com/cyoujin022100/224525331909",
-          "domain": "blog.naver.com",
-          "title": "똑똑이 익스프레스"
         }
       ]
     },
@@ -5341,6 +5346,11 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://24bang.qovri.kr/%EC%9B%90%EC%A3%BC-%EC%9D%B4%EC%82%AC%EC%97%85%EC%B2%B4-%EB%B9%84%EC%9A%A9-%EB%B9%84%EA%B5%90-%EC%97%85%EC%B2%B4-%EC%B6%94%EC%B2%9C",
+          "domain": "24bang.qovri.kr",
+          "title": "원주 이사업체 비용 비교 | 추천 업체 2곳 무료 견적"
+        },
+        {
           "url": "https://24bang.qovri.kr/%EC%9B%90%EC%A3%BC-%EC%9D%B4%EC%82%BF%EC%A7%90%EC%84%BC%ED%84%B0-%EB%B9%84%EC%9A%A9-%EB%B9%84%EA%B5%90-%EC%97%85%EC%B2%B4-%EC%B6%94%EC%B2%9C",
           "domain": "24bang.qovri.kr",
           "title": "원주 이삿짐센터 비용 비교 | 추천 업체 2곳 무료 견적"
@@ -5349,11 +5359,6 @@
           "url": "https://blog.naver.com/zxcv6653-/224528017719",
           "domain": "blog.naver.com",
           "title": "원주이삿짐센터 로젠이사 30평대 가족 이사 후기"
-        },
-        {
-          "url": "https://isa-wonju.netlify.app/",
-          "domain": "isa-wonju.netlify.app",
-          "title": "원주 포장이사 잘하는 곳 추천 Top.3 | 무료견적 비교｜비용 싸고 잘하는 이삿짐센터 후기"
         }
       ]
     },
@@ -5414,14 +5419,14 @@
           "title": "smileexpress24.com"
         },
         {
+          "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%EC%B2%9C%EC%95%88_%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC_%EB%B9%84%EC%9A%A9_%EB%B0%8F_%EA%B2%AC%EC%A0%81_%EB%B9%84%EA%B5%90_%ED%9B%84%EA%B8%B0,_%ED%95%A0%EC%9D%BC,_%EC%A7%90%EC%8B%B8%EA%B8%B0-40612",
+          "domain": "www.ajd.co.kr",
+          "title": "ajd.co.kr"
+        },
+        {
           "url": "https://www.xn--vf4b97fx1buf98u78l.com/",
           "domain": "www.xn--vf4b97fx1buf98u78l.com",
           "title": "xn--vf4b97fx1buf98u78l.com"
-        },
-        {
-          "url": "https://brunch.co.kr/@smalltool/79",
-          "domain": "brunch.co.kr",
-          "title": "천안 이삿짐센터 추천, 스트레스 없이 끝낸 꿀팁!"
         }
       ]
     },
@@ -5437,19 +5442,19 @@
       "parentEntityId": null,
       "sources": [
         {
-          "url": "https://soomgo.com/hire/%EA%B5%AD%EB%82%B4-%EC%9D%B4%EC%82%AC",
-          "domain": "soomgo.com",
-          "title": "국내 이사 한번에 견적비교"
-        },
-        {
-          "url": "https://blog.naver.com/PostView.naver?blogId=totos1207&logNo=224481858490&trackingCode=rss",
-          "domain": "blog.naver.com",
-          "title": "이삿짐센터 비용 포장이사 업체 견적비교 후기"
+          "url": "https://1544-0024.co.kr/",
+          "domain": "1544-0024.co.kr",
+          "title": "로젠이사 | 포장이사견적비교 | 이삿짐센터 | 원룸이사 | 이사짐업체비용"
         },
         {
           "url": "https://mcygclean.com/blog/uncategorized/seoul-packing-moving-company/",
           "domain": "mcygclean.com",
-          "title": "mcygclean.com"
+          "title": "서울 포장이사 업체 추천, 서울에서 추가요금 없이 이사하는 방법 - 영구크린 생활가이드"
+        },
+        {
+          "url": "https://soomgo.com/hire/%EA%B5%AD%EB%82%B4-%EC%9D%B4%EC%82%AC",
+          "domain": "soomgo.com",
+          "title": "국내 이사 한번에 견적비교"
         }
       ]
     },
@@ -5465,19 +5470,19 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "http://www.xn--sh1byf250bnsg72bg96a.com/",
+          "domain": "www.xn--sh1byf250bnsg72bg96a.com",
+          "title": "xn--sh1byf250bnsg72bg96a.com"
+        },
+        {
           "url": "https://m.mcygclean.com/mobile/house/storage.jsp",
           "domain": "m.mcygclean.com",
           "title": "mcygclean.com"
         },
         {
-          "url": "https://staybox.net/",
-          "domain": "staybox.net",
-          "title": "스테이박스 [STAYBOX]"
-        },
-        {
-          "url": "https://www.1544-0024.co.kr/vlogen/kr/home/home.php",
-          "domain": "www.1544-0024.co.kr",
-          "title": "로젠이사 | 포장이사견적비교 | 이삿짐센터 | 원룸이사 | 이사짐업체비용 - 가정이사 - 가정이사"
+          "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%EB%B3%B4%EA%B4%80%EC%9D%B4%EC%82%AC_%EC%B6%94%EC%B2%9C,_%ED%81%B4%EB%A6%AC%EC%95%99%EC%97%90%EC%84%9C_%EC%95%8C%EB%A0%A4%EC%A3%BC%EC%A7%80_%EC%95%8A%EB%8A%94_%EB%B9%84%EC%9A%A9_%EB%B0%8F_%EC%A3%BC%EC%9D%98%EC%A0%90_%EC%B4%9D%EC%A0%95%EB%A6%AC-77790",
+          "domain": "www.ajd.co.kr",
+          "title": "ajd.co.kr"
         }
       ]
     },
@@ -5498,14 +5503,14 @@
           "title": "xn--om2bn9ohwaba672d8uud5b.com"
         },
         {
+          "url": "http://xn--om2bn9ohwaba672d8uud5b.com/business/",
+          "domain": "xn--om2bn9ohwaba672d8uud5b.com",
+          "title": "xn--om2bn9ohwaba672d8uud5b.com"
+        },
+        {
           "url": "https://isapick.com/pyeongtaek/",
           "domain": "isapick.com",
           "title": "isapick.com"
-        },
-        {
-          "url": "https://www.ajd.co.kr/contents/basic-tip/detail/%ED%8F%89%ED%83%9D_%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC%2C_%EB%B0%98%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC%2C_%EC%9D%BC%EB%B0%98%EC%9D%B4%EC%82%AC_%EB%B9%84%EC%9A%A9_%EC%B0%A8%EC%9D%B4_%3A_%EA%B0%80%EA%B2%A9%2C_%EA%B2%AC%EC%A0%81%2C_%EB%B2%94%EC%9C%84_%EB%B9%84%EA%B5%90-39460",
-          "domain": "www.ajd.co.kr",
-          "title": "ajd.co.kr"
         }
       ]
     },
@@ -5521,6 +5526,11 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://blog.tpick.kr/%EC%9D%B8%EC%B2%9C-%EC%9D%B4%EC%82%AC%EC%A7%90%EC%84%BC%ED%84%B0-%EB%AF%BF%EC%9D%8C%EC%A7%81%ED%95%9C-%EC%97%85%EC%B2%B4-5%EA%B3%B3/",
+          "domain": "blog.tpick.kr",
+          "title": "인천 이사짐센터, 믿음직한 업체 5곳"
+        },
+        {
           "url": "https://brunch.co.kr/@movinglife/44",
           "domain": "brunch.co.kr",
           "title": "인천포장이사 추천, 이삿짐센터 싸게 마친 꿀팁 ..."
@@ -5529,11 +5539,6 @@
           "url": "https://en.wikipedia.org/wiki/Jung_District,_Incheon",
           "domain": "en.wikipedia.org",
           "title": "Jung District, Incheon"
-        },
-        {
-          "url": "https://moving114.co.kr/incheon-moving-companies/",
-          "domain": "moving114.co.kr",
-          "title": "moving114.co.kr"
         }
       ]
     },
@@ -5605,19 +5610,19 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://blog.naver.com/cookoo84/224526261133",
+          "domain": "blog.naver.com",
+          "title": "아산 이삿짐센터 가격비교 후 포장이사 업체 추천하는 이유"
+        },
+        {
+          "url": "https://blog.naver.com/yoygiajoylbjg/224516214281",
+          "domain": "blog.naver.com",
+          "title": "아산포장이사업체 친절하고 서비스 좋은 곳 추천드려요"
+        },
+        {
           "url": "https://cafe.naver.com/dakchi/3071365?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoiZGFrY2hpIiwiYXJ0aWNsZUlkIjozMDcxMzY1LCJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiaXNzdWVkQXQiOjE3OTgzMTQ5NjI4NjF9.sG2XgEyNnwkOjHJimCvYWZ0YHedo3tXMehlcPI-Asjk",
           "domain": "cafe.naver.com",
           "title": "아산 이삿짐센터 어느 업체가 좋은지 추천해주세요"
-        },
-        {
-          "url": "https://cafe.naver.com/ishift/1117356?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoiaXNoaWZ0IiwiYXJ0aWNsZUlkIjoxMTE3MzU2LCJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiaXNzdWVkQXQiOjE3OTgzMTQ5NjQwOTd9.x65d0Tgyb3n-BoK0kKFGLMGWLBzyTINvT_vJ4ezJKxA",
-          "domain": "cafe.naver.com",
-          "title": "아산이삿짐센터 일처리가 깔끔했어요"
-        },
-        {
-          "url": "https://cafe.naver.com/no1cheonan/4162956?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoibm8xY2hlb25hbiIsImFydGljbGVJZCI6NDE2Mjk1NiwiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzE0OTY0MDY5fQ.7CNcE2mr8CR7qwNroVw8XeDbwU63Q1BsxGr8usKL9-8",
-          "domain": "cafe.naver.com",
-          "title": "이삿짐센터 추천 부탁드려요!"
         }
       ]
     },
@@ -5633,19 +5638,19 @@
       "parentEntityId": null,
       "sources": [
         {
+          "url": "https://1666-1646.com/",
+          "domain": "1666-1646.com",
+          "title": "착한이사 | 전국 용달이사·원룸이사 무료견적 상담 1666-1646"
+        },
+        {
+          "url": "https://blog.naver.com/jeje_review/224387010235",
+          "domain": "blog.naver.com",
+          "title": "셀프 반셀프 포장이사 종류별 특징과 추천하는 경우 주의점까지! : 네이버 블로그"
+        },
+        {
           "url": "https://blog.naver.com/orozilove_/224519146972",
           "domain": "blog.naver.com",
           "title": "이삿짐센터 비용 포장이사 견적비교 업체 후기"
-        },
-        {
-          "url": "https://cafe.naver.com/directwedding/9140652?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoiZGlyZWN0d2VkZGluZyIsImFydGljbGVJZCI6OTE0MDY1MiwiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzAwNjg2NDgxfQ.Il7dTP-5LknMgfgFGYph8UeWzTrcKjmZI3_c114c8gU",
-          "domain": "cafe.naver.com",
-          "title": "[군포] 꼼꼼했던 포장이사 아정당이사 내돈내산 이사업체 이삿짐센터 후기"
-        },
-        {
-          "url": "https://cafe.naver.com/kyungmammo/6594857?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXRhYg.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjYWZlVXJsIjoia3l1bmdtYW1tbyIsImFydGljbGVJZCI6NjU5NDg1NywiY2FmZVR5cGUiOiJDQUZFX1VSTCIsImlzc3VlZEF0IjoxNzk4MzAwNjg2NDgwfQ.OLXIkV4jmeEWVHz229sZG95MvH0fpkM3nv5IP-1RGIw",
-          "domain": "cafe.naver.com",
-          "title": "이사 왔습니다! 이삿짐 센터 솔직한 후기 (이사 후기)"
         }
       ]
     },
@@ -5678,14 +5683,14 @@
           "title": "포장이사 견적 비용 업체 순위 추천 후기 디시 이삿짐센터 가격비교 사이트"
         },
         {
+          "url": "https://goodinfo.leedolife.com/%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC-%EB%B9%84%EC%9A%A9-30%EB%A7%8C-%EC%9B%90-%EC%95%84%EB%81%BC%EB%8A%94-7%EA%B0%80%EC%A7%80-%EB%B0%A9%EB%B2%95/",
+          "domain": "goodinfo.leedolife.com",
+          "title": "포장이사 비용, 30만 원 아끼는 7가지 방법 - 좋은정보모아"
+        },
+        {
           "url": "https://move-link.co.kr/%EA%B9%80%ED%95%B4-%ED%8F%AC%EC%9E%A5%EC%9D%B4%EC%82%AC/",
           "domain": "move-link.co.kr",
           "title": "김해 포장이사 비용 비교 - 이삿짐센터 · 이사업체 추천"
-        },
-        {
-          "url": "https://nantena.net/2400",
-          "domain": "nantena.net",
-          "title": "포장이사비용 아끼는 방법, 견적 받기 전에 이렇게 확인하세요"
         }
       ]
     },
@@ -5706,14 +5711,14 @@
           "title": "서비스소개 허가업체 검색"
         },
         {
+          "url": "https://blog.naver.com/PostView.naver?blogId=omm_ohmymi&logNo=224234540054&redirect=Dlog",
+          "domain": "blog.naver.com",
+          "title": "김포 포장이사 가격 70만원 차이 실제로 이사하며 정리한 업체 견적 비교"
+        },
+        {
           "url": "https://ct90.tistory.com/401",
           "domain": "ct90.tistory.com",
           "title": "김포 이삿짐센터 평점좋은곳"
-        },
-        {
-          "url": "https://m.mcygclean.com/mobile/board/read.jsp?id=314131&code=praise",
-          "domain": "m.mcygclean.com",
-          "title": "mcygclean.com"
         }
       ]
     },
