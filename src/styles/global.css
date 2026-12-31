@@ -148,10 +148,25 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
 .copy-sheet-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
 .copy-sheet-header h2 { flex: 1 1 220px; }
 .review-stamp {
-  width: max-content; max-width: 100%; padding: 2px 6px; border: 1px solid var(--stamp);
+  position: relative;
+  width: max-content; max-width: calc(100% - 8px); margin: 4px; padding: 2px 6px; border: 1px solid var(--stamp);
   color: var(--stamp); font: 13px/1.4 var(--display); letter-spacing: 0.04em; transform: rotate(-2deg);
+  overflow-wrap: anywhere;
 }
-.review-stamp span { display: block; }
+.review-stamp span:not(.visually-hidden) { display: block; }
+.overlap-description { margin-bottom: 8px; }
+.sheet-overlap-description { display: none; margin-top: 8px; }
+.workbench-sheets:has(#raw-compare-panel[hidden]):has(.sheet-overlap-term) .sheet-overlap-description { display: block; }
+@keyframes stamp-press {
+  from { opacity: 0; transform: rotate(-2deg) scale(1.15); }
+  to { opacity: 1; transform: rotate(-2deg) scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #raw-compare-panel:not([hidden]) .review-stamp { animation: stamp-press 300ms ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #raw-compare-panel .review-stamp { animation: none; transform: rotate(-2deg); opacity: 1; }
+}
 .copy-sheet p + p, .weekly-panel p + p, .weekly-history-condition p + p { margin-top: 4px; }
 #raw-compare-evidence:not(:empty) { margin-top: 8px; }
 #raw-compare-evidence { font-size: 14px; }

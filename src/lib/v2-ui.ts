@@ -3,6 +3,8 @@ import type { Snapshot } from './schema';
 import type { SelectionInput } from './select';
 import type { CardChange, CompositionStat, ConditionInsight, InsightCard, RawVsSelectedDiff, RegionInsight, WeeklyDiff } from './v2-contract';
 
+export const OVERLAP_DESCRIPTION = '겹침: 두 곳이 같은 AI 답변에 함께 나온 비율(덜 나온 곳 기준, 세 짝 평균)';
+
 export function conditionLabel(snapshot: Snapshot, slugs: readonly string[]) {
   return slugs.flatMap((slug) => {
     const condition = snapshot.conditions.find((row) => row.slug === slug);
@@ -37,21 +39,27 @@ function formatCards(cards: readonly InsightCard[]) {
 export function formatRawComparison(diff: RawVsSelectedDiff, selectedNames?: readonly string[]) {
   const raw = diff.rawAvgOverlapPct?.toFixed(1);
   const selected = diff.selectedAvgOverlapPct?.toFixed(1);
-  const stamp = [`중개 앱 ${diff.rawPlatformCount}/${diff.rawCards.length}`];
-  if (raw !== undefined) stamp.push(`평균 겹침 ${raw}%`);
+  const total = diff.rawCards.length;
+  const rawValue = raw === undefined ? '기록 없음' : raw + '%';
+  const selectedValue = selected === undefined ? '기록 없음' : selected + '%';
+  const stamp = [`중개 앱 ${diff.rawPlatformCount}/${total} · 겹침 ${rawValue} → ${selectedValue}`];
+  const stampLabel = `중개 앱 ${total}곳 중 ${diff.rawPlatformCount}곳, ` +
+    (raw === undefined || selected === undefined
+      ? `겹침 필터 없는 AI 세 곳 ${rawValue}, 견적 세 장 ${selectedValue}`
+      : `겹침 ${rawValue}에서 ${selectedValue}로`);
   let summary = '';
   if (diff.concentrated) {
-    const overlap = raw === undefined ? '' : `(평균 동반 언급 ${raw}%)`;
+    const overlap = raw === undefined ? '' : `(겹침 ${raw}%)`;
     summary = `이 조건은 AI 답변이 세 업체에 집중돼 있습니다${overlap}. 한 장 바꾸기로 다른 업체를 넣어 보세요.`;
   } else if (diff.rawAvgOverlapPct !== null && diff.selectedAvgOverlapPct !== null) {
-    const intro = `필터 없는 AI 세 곳의 평균 동반 언급은 ${raw}%입니다.`;
+    const intro = `필터 없는 AI 세 곳의 겹침은 ${raw}%입니다.`;
     summary = diff.selectedAvgOverlapPct < diff.rawAvgOverlapPct
       ? `${intro} 견적 세 장에서는 ${selected}%로 줄었습니다.`
       : `${intro} 현재 견적 세 장은 ${selected}%입니다.`;
   }
   const selectedCards = selectedNames?.join(', ') ?? formatCards(diff.selectedCards);
   return {
-    stamp, summary,
+    stamp, stampLabel, summary,
     rawCards: formatCards(diff.rawCards) || '이 조건의 원본 업체 기록이 없습니다.',
     selectedSummary: selectedCards ? `현재 견적 세 장: ${selectedCards}` : '현재 견적 장에 넣은 업체가 없습니다.',
   };

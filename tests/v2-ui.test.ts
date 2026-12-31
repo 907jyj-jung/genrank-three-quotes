@@ -54,8 +54,8 @@ describe('evidence sentences', () => {
 describe('raw comparison', () => {
   it('reports the reduced overlap and formats card counts and stamps', () => {
     const result = formatRawComparison(computeRawVsSelected(snapshot, selection));
-    expect(result.summary).toBe('필터 없는 AI 세 곳의 평균 동반 언급은 51.7%입니다. 견적 세 장에서는 4.0%로 줄었습니다.');
-    expect(result.stamp).toEqual(['중개 앱 3/3', '평균 겹침 51.7%']);
+    expect(result.summary).toBe('필터 없는 AI 세 곳의 겹침은 51.7%입니다. 견적 세 장에서는 4.0%로 줄었습니다.');
+    expect(result.stamp).toEqual(['중개 앱 3/3 · 겹침 51.7% → 4.0%']);
     expect(result.rawCards).toContain('짐싸(중개 12/24)');
     expect(result.selectedSummary).toContain('국가대표로지스(3/24)');
   });
@@ -64,12 +64,23 @@ describe('raw comparison', () => {
     'explains concentration and omits missing overlap for %s', (slug) => {
       const diff = computeRawVsSelected(snapshot, { conditionSlugs: [slug] });
       expect(formatRawComparison(diff).summary)
-        .toBe(`이 조건은 AI 답변이 세 업체에 집중돼 있습니다(평균 동반 언급 ${diff.rawAvgOverlapPct?.toFixed(1)}%). 한 장 바꾸기로 다른 업체를 넣어 보세요.`);
+        .toBe(`이 조건은 AI 답변이 세 업체에 집중돼 있습니다(겹침 ${diff.rawAvgOverlapPct?.toFixed(1)}%). 한 장 바꾸기로 다른 업체를 넣어 보세요.`);
       const missing = formatRawComparison({ ...diff, rawAvgOverlapPct: null });
       expect(missing.summary).toBe('이 조건은 AI 답변이 세 업체에 집중돼 있습니다. 한 장 바꾸기로 다른 업체를 넣어 보세요.');
-      expect(missing.stamp).toEqual(['중개 앱 0/3']);
+      expect(missing.stamp).toEqual([`중개 앱 0/3 · 겹침 기록 없음 → ${diff.selectedAvgOverlapPct?.toFixed(1)}%`]);
     },
   );
+
+  it('derives the stamp and its accessible text from the insight values', () => {
+    const diff = computeRawVsSelected(snapshot, selection);
+    const original = formatRawComparison(diff);
+    expect(original.stampLabel).toBe('중개 앱 3곳 중 3곳, 겹침 51.7%에서 4.0%로');
+    const changed = formatRawComparison({ ...diff, rawPlatformCount: 1, rawAvgOverlapPct: 68.26, selectedAvgOverlapPct: 12.34 });
+    expect(changed.stamp).toEqual(['중개 앱 1/3 · 겹침 68.3% → 12.3%']);
+    expect(changed.stampLabel).toBe('중개 앱 3곳 중 1곳, 겹침 68.3%에서 12.3%로');
+    expect(formatRawComparison(computeRawVsSelected(snapshot, { conditionSlugs: [packing] })).stamp)
+      .toEqual(['중개 앱 1/3 · 겹침 75.2% → 61.0%']);
+  });
 
   it('keeps the raw figures when excluding platforms and accounts for changed card IDs', () => {
     const filtered = { ...selection, excludePlatforms: true };
@@ -79,11 +90,12 @@ describe('raw comparison', () => {
     const diff = computeRawVsSelected(snapshot, filtered, currentIds);
     const after = formatRawComparison(diff);
     expect(after.rawCards).toBe(before.rawCards);
-    expect(after.stamp).toEqual(before.stamp);
+    expect(after.stamp[0].split(' → ')[0]).toBe(before.stamp[0].split(' → ')[0]);
+    expect(after.stamp).toEqual([`중개 앱 3/3 · 겹침 51.7% → ${diff.selectedAvgOverlapPct?.toFixed(1)}%`]);
     expect(after.selectedSummary).not.toContain('중개 ');
     expect(after.selectedSummary).not.toBe(before.selectedSummary);
     expect(formatRawComparison({ ...diff, selectedAvgOverlapPct: 60 }).summary)
-      .toBe('필터 없는 AI 세 곳의 평균 동반 언급은 51.7%입니다. 현재 견적 세 장은 60.0%입니다.');
+      .toBe('필터 없는 AI 세 곳의 겹침은 51.7%입니다. 현재 견적 세 장은 60.0%입니다.');
     expect(formatRawComparison(computeRawVsSelected(snapshot, filtered, []), ['직접 넣은 업체']).selectedSummary)
       .toContain('직접 넣은 업체');
   });

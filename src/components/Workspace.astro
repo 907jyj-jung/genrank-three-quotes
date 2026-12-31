@@ -5,7 +5,7 @@ import { questionLink, withBase } from '../lib/links';
 import { renderSheets } from '../lib/render-sheets';
 import { selectQuotes } from '../lib/select';
 import { snapshot, weeklyDiff } from '../lib/site-data';
-import { conditionLabel, formatConditionInsight, formatRawComparison, formatRegionInsight, formatWeeklyDiff, weeklyRegionAttributes } from '../lib/v2-ui';
+import { OVERLAP_DESCRIPTION, conditionLabel, formatConditionInsight, formatRawComparison, formatRegionInsight, formatWeeklyDiff, weeklyRegionAttributes } from '../lib/v2-ui';
 import { initialState, LARGE_ITEMS, regionGroups, type Selection } from '../lib/workspace';
 
 interface Props { heading: string; description: string; selection: Selection; preset?: boolean }
@@ -108,8 +108,9 @@ const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 
       <section id="raw-compare-panel" class="copy-sheet" aria-label="AI 원본 대조" hidden>
         <div class="copy-sheet-header">
           <h2>사본: 필터 없이 AI 답변 그대로 뽑은 세 곳</h2>
-          <div class="review-stamp" id="raw-compare-stamp">{raw.stamp.map((label) => <span>{label}</span>)}</div>
+          <div class="review-stamp" id="raw-compare-stamp"><span aria-hidden="true">{raw.stamp[0]}</span><span class="visually-hidden">{raw.stampLabel}</span></div>
         </div>
+        <p class="small overlap-description">{OVERLAP_DESCRIPTION}</p>
         <p id="raw-compare-cards">{raw.rawCards}</p>
         <p id="raw-compare-summary" hidden={!raw.summary}>{raw.summary}</p>
         <p id="raw-compare-selected">{raw.selectedSummary}</p>
@@ -128,6 +129,7 @@ const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 
       <section class="sheet-pile" id="sheets" aria-label="견적 문의처 세 곳" tabindex="-1">
         <p id="sheet-feedback" class="notice" hidden></p>
         <div class="sheet-stack" id="sheet-stack" set:html={renderSheets(snapshot, state)} />
+        <p class="small sheet-overlap-description">{OVERLAP_DESCRIPTION}</p>
         <p class="small weekly-refresh-note">다음 주 새 기록이 나오면 세 장이 바뀔 수 있어요</p>
         <div class="pile-actions inline-actions">
           <a href={withBase('method/')}>이 선택이 나온 규칙 보기</a>
