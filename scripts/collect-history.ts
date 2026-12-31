@@ -27,8 +27,18 @@ const questionHistorySchema = z.object({
 type HistoryClient = Pick<GenRankClient, 'request' | 'used'>;
 type MentionWeeks = Record<string, string[]>;
 
-async function getHistory<T>(client: HistoryClient, schema: z.ZodType<T>, path: string): Promise<T> {
-  const response = await client.request(path, { language: 'ko', weeks: WEEKS_REQUESTED });
+class BackfillDateExpired extends Error {}
+
+function toKstDate(date: Date) {
+  return new Date(date.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
+}
+
+async function getHistory<T>(client: HistoryClient, schema: z.ZodType<T>, path: string, now: () => Date): Promise<T> {
+  const checkDate = () => {
+    if (toKstDate(now()) !== BACKFILL_DATE) throw new BackfillDateExpired();
+  };
+  checkDate();
+  const response = await client.request(path, { language: 'ko', weeks: WEEKS_REQUESTED }, { beforeSend: checkDate });
   if (response.status !== 'ok') throw new Error('주간 이력 응답을 받지 못했습니다.');
   return schema.parse(response.data);
 }
@@ -102,7 +112,7 @@ export async function collectHistory({
     return 'skipped' as const;
   };
   const started = now();
-  const kstDate = new Date(started.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
+  const kstDate = toKstDate(started);
   if (kstDate !== BACKFILL_DATE) return skip('실행 날짜 아님');
   const outputPath = join(dataDir, 'weekly-history.json');
   const attemptPath = join(dataDir, 'history-backfill-attempt.json');
@@ -126,6 +136,7 @@ export async function collectHistory({
       client = createGenRankClient({ apiKey, cap: HISTORY_BACKFILL_CALLS, maxRetries: 0 });
     }
 
+    if (toKstDate(now()) !== BACKFILL_DATE) return skip('실행 날짜 아님');
     const usedBefore = client.used;
     await atomicWrite(usagePath, withUsage(usage, week, HISTORY_BACKFILL_CALLS, started, true));
     try {
@@ -137,10 +148,10 @@ export async function collectHistory({
     }
 
     try {
-      const categoryWeeks = [...new Set(await getHistory(client, categoryHistorySchema, `/categories/${CATEGORY}/history`))].sort();
+      const categoryWeeks = [...new Set(await getHistory(client, categoryHistorySchema, `/categories/${CATEGORY}/history`, now))].sort();
       const byCondition: Record<string, { weeks: MentionWeeks }> = {};
       for (const slug of slugs) {
-        const result = await getHistory(client, questionHistorySchema, `/questions/${slug}/history`);
+        const result = await getHistory(client, questionHistorySchema, `/questions/${slug}/history`, now);
         byCondition[slug] = { weeks: mentionWeeks(result) };
       }
       const weeklyHistory = summarize(byCondition);
@@ -150,6 +161,9 @@ export async function collectHistory({
       }, null, 2) + '\n');
       report('주간 이력 보강 완료');
       return 'written';
+    } catch (error) {
+      if (error instanceof BackfillDateExpired) return skip('실행 날짜 아님');
+      throw error;
     } finally {
       const finished = now();
       const stamp = isoWeek(finished) === week ? finished : started;
