@@ -5,8 +5,8 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readUsage, UsageLedgerError } from './usage';
 
-const BOT_NAME = '907jyj-jung';
-const BOT_EMAIL = '261475905+907jyj-jung@users.noreply.github.com';
+const BOT_NAME = 'injaej';
+const BOT_EMAIL = '261475905+injaej@users.noreply.github.com';
 
 const LS_REMOTE_TIMEOUT_MS = 20_000;
 
