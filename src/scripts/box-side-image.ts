@@ -1,4 +1,5 @@
 import { BOX_SIDE_LEGEND, BOX_SIDE_SOURCE, type BoxSide } from '../lib/box-side';
+import { withBase } from '../lib/links';
 import { canvasLines, downloadBlob } from './result-image';
 
 const WIDTH = 1080;
@@ -20,7 +21,7 @@ function drawNames(context: CanvasRenderingContext2D, names: readonly string[], 
   const lineHeight = large ? 94 : 43;
   context.save();
   context.font = large ? CENTER_FONT : EDGE_FONT;
-  context.globalAlpha = large ? 1 : 0.55;
+  context.globalAlpha = large ? 1 : 0.8;
   context.textAlign = 'center';
   context.textBaseline = 'middle';
 
@@ -54,7 +55,7 @@ function drawNames(context: CanvasRenderingContext2D, names: readonly string[], 
 }
 
 export async function saveBoxSideImage(side: BoxSide) {
-  const path = `/area/${encodeURIComponent(side.slug)}/`;
+  const path = withBase(`area/${encodeURIComponent(side.slug)}/`);
   await Promise.all([
     document.fonts.load(CENTER_FONT, [...side.centerNames, ...side.edgeNames].join(' ')),
     document.fonts.load(FACT_FONT, `${side.title} ${side.fact}`),

@@ -1,7 +1,7 @@
 import { nationalMentionFamilies } from './insights';
 import type { Snapshot, SnapshotEntity } from './schema';
 
-export const BOX_SIDE_LEGEND = '큰 글씨는 이 지역 질문에서만 나온 이름입니다.';
+export const BOX_SIDE_LEGEND = '큰 글씨는 이 지역 질문에서만 나온 이사업체입니다.';
 export const BOX_SIDE_SOURCE = '출처: GenRank.com';
 
 const EMPTY_BOX_SIDE = '이 지역 질문에서는 이 지역에서만 나온 이사업체 이름이 없습니다.';

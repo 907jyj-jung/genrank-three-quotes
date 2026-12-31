@@ -223,7 +223,7 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
   align-content: center; gap: 8px 16px; min-width: 0; text-align: center;
   font-family: var(--display); font-weight: 400;
 }
-.box-side-edge { color: color-mix(in srgb, var(--ink) 55%, var(--kraft)); font-size: 16px; }
+.box-side-edge { color: color-mix(in srgb, var(--ink) 80%, var(--kraft)); font-size: 16px; }
 .box-side-center { min-height: 116px; font-size: clamp(30px, 6vw, 40px); line-height: 1.15; }
 .box-side-center span { max-width: 100%; transform: rotate(-2deg); }
 .box-side-center span:nth-child(even) { transform: rotate(1.5deg); }
