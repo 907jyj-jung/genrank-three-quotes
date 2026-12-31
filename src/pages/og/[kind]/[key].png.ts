@@ -23,14 +23,20 @@ export function getStaticPaths() {
   });
 }
 
-export const GET: APIRoute<{ meta: PageMeta }> = async ({ props }) => {
-  const title = props.meta.imageTitle;
+function legacyTitleSize(title: string) {
   const glyphs = Array.from(title);
   const estimatedWidth = glyphs.reduce((sum, glyph) => sum + (/\s/u.test(glyph) ? 0.4 : 0.9), 0);
   // Aim for one line. For much longer names, allow wrapping before shrinking further.
   const oneLineSize = Math.floor(contentWidth / (estimatedWidth + 1));
   const twoLineSize = Math.floor(contentWidth / (Math.ceil(glyphs.length / 2) + 2));
-  const fontSize = Math.min(64, Math.max(42, oneLineSize), twoLineSize);
+  return Math.min(64, Math.max(42, oneLineSize), twoLineSize);
+}
+
+export async function renderOgImage({ imageTitle, imageFact }: PageMeta) {
+  const fontSize = imageFact ? 56 : legacyTitleSize(imageTitle);
+  const titleWrapping = imageFact
+    ? { wordBreak: 'keep-all', overflowWrap: 'break-word', textWrap: 'balance' }
+    : { wordBreak: 'break-word' };
   const svg = await satori({
     type: 'div',
     props: {
@@ -47,7 +53,8 @@ export const GET: APIRoute<{ meta: PageMeta }> = async ({ props }) => {
                 margin: `${contentY}px ${contentX}px`, width: contentWidth, height: panelHeight - 2 * (border + contentY) },
               children: [
                 { type: 'div', props: { style: { fontSize: 32 }, children: '이사 견적 세 장' } },
-                { type: 'div', props: { style: { fontSize, lineHeight: 1.16, wordBreak: 'break-word' }, children: title } },
+                { type: 'div', props: { style: { fontSize, lineHeight: 1.16, ...titleWrapping }, children: imageTitle } },
+                ...(imageFact ? [{ type: 'div', props: { style: { fontSize: 32 }, children: imageFact } }] : []),
                 { type: 'div', props: { style: { display: 'flex', justifyContent: 'space-between',
                   borderTop: '2px solid #1F2A36', paddingTop: 24, fontSize: 27 }, children: [
                   { type: 'span', props: { children: '출처: GenRank.com' } },
@@ -60,6 +67,10 @@ export const GET: APIRoute<{ meta: PageMeta }> = async ({ props }) => {
       },
     },
   }, { width, height, fonts: [{ name: 'Do Hyeon', data: await font, weight: 400 }] });
-  const png = new Resvg(svg, { font: { loadSystemFonts: false } }).render().asPng();
+  return new Resvg(svg, { font: { loadSystemFonts: false } }).render().asPng();
+}
+
+export const GET: APIRoute<{ meta: PageMeta }> = async ({ props }) => {
+  const png = await renderOgImage(props.meta);
   return new Response(Uint8Array.from(png), { headers: { 'Content-Type': 'image/png' } });
 };
