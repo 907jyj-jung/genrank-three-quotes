@@ -1,10 +1,21 @@
+![데스크톱 1440px 화면: 이사 조건을 고르고 견적 문의처 세 장을 보는 작업 화면](docs/screenshots/live-1440.png)
+![모바일 390px 화면: 이사 조건을 고르고 견적 문의처 세 장을 보는 작업 화면](docs/screenshots/live-390.png)
+
 # 이사 견적 세 장
 
-이사 조건을 고르면 최근 4주 AI 답변의 언급 기록에서 견적 문의처 세 곳을 골라 줍니다. 같은 내용으로 견적을 물어보고, 업체마다 들은 금액과 작업 조건을 적어 비교할 수 있습니다.
+[![Refresh and deploy](https://github.com/injaej/genrank-three-quotes/actions/workflows/refresh.yml/badge.svg)](https://github.com/injaej/genrank-three-quotes/actions/workflows/refresh.yml)
+
+이사 조건을 고르면 최근 4주 AI 답변의 언급 기록에서 견적 문의처 세 곳을 골라 줍니다. 같은 내용으로 견적을 물어보고, 업체마다 들은 금액과 작업 조건을 적어 비교할 수 있습니다. 매주 화요일 10:17 KST에 GitHub Actions가 주간 GenRank 기록을 새로 수집하고 정적 사이트를 다시 빌드해 배포합니다.
 
 출처: [GenRank.com](https://www.genrank.com/ko-kr/c/services-logistics-moving)
 
 GenRank.com은 AI 서비스의 답변을 센 기록이며 업체의 품질을 보증하지 않습니다. 세 곳을 고른 규칙은 이 앱이 만든 것입니다.
+
+## 페이지 예시
+
+- 조건 페이지 (포장이사, 가격 우선): https://injaej.github.io/genrank-three-quotes/move/logistics-moving-transactional-packing-moving/
+- 지역 페이지 (부산광역시): https://injaej.github.io/genrank-three-quotes/area/busan/
+- 업체 기록 페이지 (Allvan): https://injaej.github.io/genrank-three-quotes/mover/allvan/
 
 ## 사용 흐름
 
