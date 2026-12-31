@@ -10,7 +10,7 @@ describe('box side', () => {
   it('counts local-only mover families whose names include 익스프레스', () => {
     const summary = computeLocalOnlyExpressSummary(snapshot);
     expect(summary).toEqual({ regionCount: 32, localCount: 22, expressCount: 16, percentage: 72.7 });
-    expect(formatLocalOnlyExpressSummary(summary)).toBe("32개 지역 전체로 보면, 지역에서만 나온 이사업체 22곳 중 16곳(72.7%)이 '익스프레스'");
+    expect(formatLocalOnlyExpressSummary(summary)).toBe("32개 지역 전체로 보면, 지역에서만 나온 이사업체 22곳 중 16곳(72.7%)은 이름에 '익스프레스'가 들어간다");
   });
 
   it('uses Suncheon names and counts from its regional question', () => {

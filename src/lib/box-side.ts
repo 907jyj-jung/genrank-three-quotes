@@ -78,5 +78,5 @@ export function computeLocalOnlyExpressSummary(snapshot: Snapshot) {
 
 export function formatLocalOnlyExpressSummary({ regionCount, localCount, expressCount, percentage }: ReturnType<typeof computeLocalOnlyExpressSummary>) {
   return percentage === null ? null
-    : `${regionCount}개 지역 전체로 보면, 지역에서만 나온 이사업체 ${localCount}곳 중 ${expressCount}곳(${percentage.toFixed(1)}%)이 '익스프레스'`;
+    : `${regionCount}개 지역 전체로 보면, 지역에서만 나온 이사업체 ${localCount}곳 중 ${expressCount}곳(${percentage.toFixed(1)}%)은 이름에 '익스프레스'가 들어간다`;
 }
