@@ -34,11 +34,10 @@ async function ready(page, target = url) {
 }
 
 async function startServer() {
-  const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  server = spawn(npm, ['exec', '--', 'astro', 'preview', '--host', '127.0.0.1', '--port', port], {
+  const astroBin = resolve(project, 'node_modules/astro/astro.js');
+  server = spawn(process.execPath, [astroBin, 'preview', '--host', '127.0.0.1', '--port', port], {
     cwd: project,
     stdio: ['ignore', 'pipe', 'pipe'],
-    shell: process.platform === 'win32',
   });
   await new Promise((resolveReady, rejectReady) => {
     const timer = setTimeout(() => rejectReady(new Error('astro preview timeout')), 20000);
