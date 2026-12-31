@@ -76,7 +76,11 @@ const structured = {
     <script>
       import { staleMessage } from '../lib/freshness';
 
-      if (document.querySelector('#snapshot-status')) void import('../scripts/stability-states');
+      if (document.querySelector('#snapshot-status')) {
+        void import('../scripts/stability-states').catch(() => {
+          document.dispatchEvent(new Event('genrank:snapshot-observer'));
+        });
+      }
 
       const week = document.querySelector<HTMLTimeElement>('[data-week]')!;
       const notice = document.querySelector<HTMLElement>('[data-stale]')!;
@@ -87,7 +91,9 @@ const structured = {
     <script is:inline set:html={await (async () => {
       const { observeSnapshotFetch, SNAPSHOT_OBSERVER_EVENT } = await import('../scripts/stability-states');
       return `if (document.querySelector('#snapshot-status')) {
-        (${observeSnapshotFetch.toString()})(${JSON.stringify(SNAPSHOT_OBSERVER_EVENT)});
+        try {
+          (${observeSnapshotFetch.toString()})(${JSON.stringify(SNAPSHOT_OBSERVER_EVENT)});
+        } catch {}
       }`;
     })()}></script>
   </body>

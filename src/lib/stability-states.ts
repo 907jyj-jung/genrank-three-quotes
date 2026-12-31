@@ -13,27 +13,14 @@ export function emptyResultMessage(hasRegion: boolean, excludesPlatforms: boolea
   return sentences.join(' ');
 }
 
-export type SnapshotObservation =
-  | { type: 'request-error'; aborted: boolean }
-  | { type: 'http-error'; status: number }
-  | { type: 'body'; text: string };
-
 export type SnapshotFailure =
-  | { kind: 'network' | 'invalid-json' | 'schema' | 'timeout' }
+  | { kind: 'network' | 'invalid-json' | 'schema' | 'timeout' | 'render' }
   | { kind: 'http'; status: number };
 
-// Call only once the app has shown its snapshot error and retry button.
-export function classifySnapshotFailure(observation: SnapshotObservation, aborted = false): SnapshotFailure {
-  if (aborted || (observation.type === 'request-error' && observation.aborted)) return { kind: 'timeout' };
-  if (observation.type === 'request-error') return { kind: 'network' };
-  if (observation.type === 'http-error') return { kind: 'http', status: observation.status };
-
-  try {
-    JSON.parse(observation.text);
-  } catch {
-    return { kind: 'invalid-json' };
-  }
-  return { kind: 'schema' };
+export function snapshotReadFailure(error: unknown, signal: AbortSignal, stage: 'fetch' | 'json'): SnapshotFailure {
+  if (signal.aborted || (error instanceof DOMException && error.name === 'AbortError')) return { kind: 'timeout' };
+  if (stage === 'json' && error instanceof SyntaxError) return { kind: 'invalid-json' };
+  return { kind: 'network' };
 }
 
 export function snapshotFailureMessage(failure: SnapshotFailure): string {
@@ -43,5 +30,6 @@ export function snapshotFailureMessage(failure: SnapshotFailure): string {
     case 'invalid-json': return '문의처 기록 파일이 손상되어 불러오지 못했습니다. 다시 불러 주세요.';
     case 'schema': return '문의처 기록 파일의 형식이 맞지 않습니다. 다시 불러 주세요.';
     case 'timeout': return '문의처 기록을 불러오는 시간이 초과됐습니다. 다시 불러 주세요.';
+    case 'render': return '문의처 기록을 불러오지 못했습니다. 연결을 확인하고 다시 불러 주세요.';
   }
 }
