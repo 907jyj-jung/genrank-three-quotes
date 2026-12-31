@@ -4,9 +4,9 @@
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 html { font-family: var(--body); color: var(--ink); background: var(--kraft); }
-body { margin: 0; font-size: 16px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+body { margin: 0; font-size: 16px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 h1, h2, h3, p, form, fieldset, dl, dd { margin: 0; }
-h1, .wordmark, .quote-sheet h3 { font-family: var(--display); font-weight: 400; }
+h1, h2, h3, .wordmark { font-family: var(--display); font-weight: 400; }
 h1 { font-size: 30px; line-height: 1.25; }
 h2, h3 { line-height: 1.35; font-size: 20px; }
 p { max-width: 38em; }
@@ -97,6 +97,7 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
 .notice .button { margin-top: 8px; }
 .notice .inline-actions { margin-top: 8px; }
 .notice .inline-actions .button { margin-top: 0; }
+.return-banner { border-left: 0; border-bottom: 3px solid var(--tape); }
 .button {
   display: inline-flex; justify-content: center; align-items: center; max-width: 100%;
   min-height: 44px; min-width: 44px; padding: 8px 12px;
@@ -133,6 +134,29 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
 .platform-choice { margin-top: 8px; }
 .keep-records { border-top: var(--stroke); margin-top: 12px; padding-top: 12px; }
 .keep-records .inline-actions { margin-top: 8px; }
+
+.workbench-sheets { min-width: 0; }
+.evidence-strip { margin-bottom: 8px; border-bottom: 1px solid var(--ink); }
+.evidence-line { max-width: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; }
+.evidence-strip:not(:has(#evidence-region-line)) .evidence-line {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal;
+}
+.evidence-actions { column-gap: 12px; }
+.evidence-actions .toggle-button { font-size: 14px; }
+.copy-sheet, .weekly-panel { margin-bottom: 12px; padding: 12px; }
+.copy-sheet { border: 1.5px dashed var(--ink); background: rgba(31, 42, 54, 0.05); }
+.copy-sheet-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+.copy-sheet-header h2 { flex: 1 1 220px; }
+.review-stamp {
+  width: max-content; max-width: 100%; padding: 2px 6px; border: 1px solid var(--stamp);
+  color: var(--stamp); font: 13px/1.4 var(--display); letter-spacing: 0.04em; transform: rotate(-2deg);
+}
+.review-stamp span { display: block; }
+.copy-sheet p + p, .weekly-panel p + p, .weekly-history-condition p + p { margin-top: 4px; }
+#raw-compare-evidence:not(:empty) { margin-top: 8px; }
+#raw-compare-evidence { font-size: 14px; }
+.weekly-panel { border-block: 1px solid var(--ink); }
+.weekly-history-condition { border-top: var(--stroke); margin-top: 12px; padding-top: 12px; }
 
 .sheet-stack { padding: 0 3px 3px 0; }
 .quote-sheet, .empty-sheet { position: relative; min-width: 0; padding: 16px 16px 24px; }
@@ -211,6 +235,7 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
 #compare-warning, .form-note { margin: 12px 0 0; }
 .decision-result { font-family: var(--display); font-size: 24px; }
 #decision-tools > .inline-actions { margin-block: 12px; }
+.calendar-recheck-row { width: fit-content; }
 .visit-date { margin-block: 12px; }
 .visit-date .inline-actions { flex-wrap: wrap; }
 .visit-date .date-input { flex: 0 1 208px; }
@@ -237,7 +262,7 @@ body:has(.workspace) { padding-bottom: calc(60px + env(safe-area-inset-bottom));
   .page-main { padding-top: 32px; }
   .workbench { grid-template-columns: 264px minmax(0, 1fr); gap: 32px; }
   .conditions { padding: 16px; }
-  .conditions summary { display: none; }
+  .conditions details[open] > summary { display: none; }
   .conditions fieldset { margin-top: 0; }
   .quote-sheet { padding-inline: 24px; }
   .quote-sheet h3 { font-size: 28px; }

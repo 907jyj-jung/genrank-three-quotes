@@ -18,6 +18,7 @@ export function bindDecision(model: WorkspaceDom, cancel: () => void) {
   const visitDate = get<HTMLInputElement>('#visit-date');
   const setVisitDate = bindDateInput(visitDate);
   const moveButton = get<HTMLButtonElement>('#calendar-move');
+  const recheck = get<HTMLInputElement>('#calendar-recheck');
   const visitButton = get<HTMLButtonElement>('#calendar-visit');
   const saveImageButton = get<HTMLButtonElement>('#save-image');
   const statusBox = get('#decision-status');
@@ -63,7 +64,10 @@ export function bindDecision(model: WorkspaceDom, cancel: () => void) {
       const name = state.cards[slot].name;
       const uid = `${visit ? 'visit' : 'move'}-${date}-${encodeURIComponent(name)}@quote3`;
       const total = compareQuotes(state.calls.map(callAmounts)).rows[slot].total;
-      const text = createMoveCalendar({ date, moverName: name, total, phone: state.calls[slot].phone, uid, stamp: new Date(), visit });
+      const text = createMoveCalendar({
+        date, moverName: name, total, phone: state.calls[slot].phone, uid, stamp: new Date(), visit,
+        includeRecheckReminder: !visit && recheck.checked,
+      });
       downloadBlob(new Blob([text], { type: 'text/calendar;charset=utf-8' }), visit ? '방문-견적.ics' : '이사.ics');
       applyFeedback(succeedActionState(visit ? '방문 견적 캘린더 파일을 저장했습니다.' : '이사 캘린더 파일을 저장했습니다.'));
       if (fromRetry) trigger.focus();

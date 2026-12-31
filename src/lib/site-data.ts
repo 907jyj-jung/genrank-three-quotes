@@ -2,9 +2,11 @@ import rawSnapshot from '../../data/snapshot.json';
 import conditions from '../../data/conditions.json';
 import { moverKeys } from './routes';
 import { snapshotSchema } from './schema';
+import { builtWeeklyDiff } from './weekly-data';
 import type { Selection } from './workspace';
 
 export const snapshot = snapshotSchema.parse(rawSnapshot);
+export const weeklyDiff = builtWeeklyDiff(snapshot.weekStart);
 export const keys = moverKeys(snapshot.entities);
 export const defaultSelection: Selection = { conditionSlugs: [conditions.defaultSlug], regionSlug: null, excludePlatforms: false };
 export type PageMeta = { title: string; description: string; path: string; image: string; imageTitle: string };

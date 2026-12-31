@@ -37,7 +37,7 @@ type CalendarEvent = {
   stamp: Date;
 };
 
-export function createCalendarEvent(event: CalendarEvent): string {
+function eventLines(event: CalendarEvent) {
   const date = z.iso.date().parse(event.date);
   const end = new Date(`${date}T00:00:00.000Z`);
   end.setUTCDate(end.getUTCDate() + 1);
@@ -45,10 +45,6 @@ export function createCalendarEvent(event: CalendarEvent): string {
   const calendarDate = (value: string) => value.replaceAll('-', '');
   const stamp = event.stamp.toISOString().replace(/[-:]|\.\d{3}/g, '');
   return [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//injaej//GenRank Three Quotes//KO',
-    'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
     `UID:${escapeCalendarText(event.uid)}`,
     `DTSTAMP:${stamp}`,
@@ -57,8 +53,22 @@ export function createCalendarEvent(event: CalendarEvent): string {
     `SUMMARY:${escapeCalendarText(event.title)}`,
     ...(event.description ? [`DESCRIPTION:${escapeCalendarText(event.description)}`] : []),
     'END:VEVENT',
+  ];
+}
+
+function createCalendar(events: CalendarEvent[]) {
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//injaej//GenRank Three Quotes//KO',
+    'CALSCALE:GREGORIAN',
+    ...events.flatMap(eventLines),
     'END:VCALENDAR',
   ].map(foldCalendarLine).join(CRLF) + CRLF;
+}
+
+export function createCalendarEvent(event: CalendarEvent): string {
+  return createCalendar([event]);
 }
 
 export function createMoveCalendar(
@@ -67,13 +77,25 @@ export function createMoveCalendar(
     total?: number | null;
     phone?: string;
     visit?: boolean;
+    includeRecheckReminder?: boolean;
   },
 ) {
   const amount = event.total == null ? '' : `합계 ${event.total.toLocaleString('ko-KR')}원`;
   const phone = event.phone?.trim() ? `전화 ${event.phone.trim()}` : '';
-  return createCalendarEvent({
+  const move = {
     ...event,
     title: `${event.visit ? '방문 견적' : '이사'} (${event.moverName})`,
     description: [amount, phone].filter(Boolean).join('\n'),
-  });
+  };
+  if (event.includeRecheckReminder !== true) return createCalendarEvent(move);
+
+  const date = new Date(`${z.iso.date().parse(event.date)}T00:00:00.000Z`);
+  date.setUTCDate(date.getUTCDate() - 14);
+  return createCalendar([move, {
+    date: date.toISOString().slice(0, 10),
+    uid: `${event.uid}-recheck`,
+    stamp: event.stamp,
+    title: `이사 2주 전 주간 변화 다시 확인 (${event.moverName})`,
+    description: '매주 화요일 갱신되는 이사 견적 세 장에서 지난주와 달라진 업체를 다시 확인하세요.',
+  }]);
 }

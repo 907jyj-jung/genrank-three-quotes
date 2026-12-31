@@ -1,15 +1,18 @@
 import builtSnapshot from '../../data/snapshot.json';
 import { formatKstDateTime, staleMessage } from '../lib/freshness';
 import { withBase } from '../lib/links';
-import { readStoredState, resumeTarget } from '../lib/reliability';
+import { LOADING_NOTICE_MS, readStoredState, resumeTarget, SLOW_RESPONSE_MS, slowResponseNotice, snapshotErrorNotice } from '../lib/reliability';
 import { snapshotSchema } from '../lib/schema';
 import { selectQuotes, type Slot } from '../lib/select';
-import { initialState, reconcileState, STAGES, STORAGE_KEY, type Selection, type Stage } from '../lib/workspace';
+import { saveWorkspace } from '../lib/storage';
+import { builtWeeklyDiff } from '../lib/weekly-data';
+import { initialState, reconcileState, STAGES, STORAGE_KEY, type Selection, type Stage, type WorkspaceState } from '../lib/workspace';
 import { bindCards } from './card-actions';
 import { bindComparison } from './comparison';
 import { bindConditions } from './conditions';
 import { bindDecision } from './decision';
 import { bindRequest } from './request-form';
+import { bindV2Panels, fetchWeeklyDiff } from './v2-panels';
 import { note, type WorkspaceDom } from './workspace-dom';
 
 const workspace = document.querySelector<HTMLElement>('[data-workspace]');
@@ -30,12 +33,14 @@ function start(root: HTMLElement) {
   const resumeNotice = get('#resume-notice');
   const resumeLink = get<HTMLAnchorElement>('#resume-link');
   const snapshot = snapshotSchema.parse(builtSnapshot);
+  const fallbackWeeklyDiff = builtWeeklyDiff(snapshot.weekStart);
   const selection: Selection = JSON.parse(root.dataset.selection!);
   const isPreset = root.dataset.preset === 'true';
   let storageEnabled = true;
   let storageIssue: StorageIssue | null = null;
   let hasUserState = false;
   let loadingSnapshot = false;
+  let refreshController: AbortController | undefined;
 
   const model: WorkspaceDom = {
     root, get, all, snapshot,
@@ -45,7 +50,7 @@ function start(root: HTMLElement) {
       hasUserState = true;
       if (!storageEnabled || conditions.pending()) return;
       try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(model.state));
+        writeState();
       } catch {
         let unavailable = false;
         try {
@@ -63,9 +68,11 @@ function start(root: HTMLElement) {
   };
 
   const request = bindRequest(model);
-  const conditions = bindConditions(model, refresh);
+  const panels = bindV2Panels(model, fallbackWeeklyDiff);
+  const conditions = bindConditions(model, refresh, renderSelection);
   const cards = bindCards(model, {
-    refresh() { comparison.render(true); decision(); },
+    refresh() { comparison.render(true); decision(); panels.render(conditions.activeSelection()); },
+    regionSlug() { return conditions.activeSelection().regionSlug; },
     decide(slot) { decide(slot, 'sheets'); },
     restoreConditions() { conditions.finish(model.state, selection, true, ''); },
   });
@@ -82,11 +89,20 @@ function start(root: HTMLElement) {
     model.announce('업체 결정을 취소했습니다.');
   });
 
-  function refresh() {
+  function renderSelection() {
     cards.render();
+    panels.render(conditions.activeSelection());
+  }
+
+  function refresh() {
+    renderSelection();
     request();
     comparison.render(true);
     decision();
+  }
+
+  function writeState() {
+    saveWorkspace(window.localStorage, model.state, model.snapshot.weekStart);
   }
 
   function showStorageIssue(issue: StorageIssue) {
@@ -119,6 +135,18 @@ function start(root: HTMLElement) {
     resumeLink.href = target.href;
     resumeLink.textContent = target.label;
     resumeNotice.hidden = false;
+  }
+
+  function restore(state: WorkspaceState) {
+    hasUserState = true;
+    if (isPreset) conditions.ask(state, selection, '', true);
+    else {
+      model.state = state;
+      conditions.render();
+      refresh();
+    }
+    showResumeNotice(state.stage);
+    return panels.showReturn(state, conditions.activeSelection());
   }
 
   function decide(slot: Slot, stage: Stage) {
@@ -174,21 +202,18 @@ function start(root: HTMLElement) {
   } else if (stored.status === 'unavailable') {
     showStorageIssue('unavailable');
   }
-  if (restored) {
-    hasUserState = true;
-    if (isPreset) conditions.ask(restored, selection, '', true);
-    else model.state = restored;
-    showResumeNotice(restored.stage);
+  const returning = restored ? restore(restored) : false;
+  if (!restored || isPreset) {
+    conditions.render();
+    refresh();
   }
-  conditions.render();
-  refresh();
   const pageUrl = new URL(location.href);
   const add = pageUrl.searchParams.get('add');
   if (!isPreset && add) {
     cards.add(add);
     pageUrl.searchParams.delete('add');
     history.replaceState(null, '', pageUrl);
-  } else if (restored && !isPreset &&
+  } else if (restored && !isPreset && !returning &&
     (!location.hash || (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type === 'reload')) {
     requestAnimationFrame(() => {
       history.replaceState(null, '', `#${model.state.stage}`);
@@ -212,17 +237,10 @@ function start(root: HTMLElement) {
       }
       clearStorageIssue();
       if (result.status === 'ok' && !hasUserState) {
-        hasUserState = true;
-        if (isPreset) conditions.ask(result.state, selection, '', true);
-        else {
-          model.state = result.state;
-          conditions.render();
-          refresh();
-        }
-        showResumeNotice(result.state.stage);
+        restore(result.state);
       } else if (hasUserState && !conditions.pending()) {
         try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(model.state));
+          writeState();
         } catch {
           showStorageIssue('quota');
           model.announce('저장소에 기록하지 못했습니다.');
@@ -235,7 +253,7 @@ function start(root: HTMLElement) {
 
     if (hasUserState && !conditions.pending()) {
       try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(model.state));
+        writeState();
         clearStorageIssue();
         model.announce('저장소 연결을 복구했습니다.');
       } catch {
@@ -267,16 +285,7 @@ function start(root: HTMLElement) {
       return;
     }
     clearStorageIssue();
-    if (result.status === 'ok') {
-      hasUserState = true;
-      if (isPreset) conditions.ask(result.state, selection, '', true);
-      else {
-        model.state = result.state;
-        conditions.render();
-        refresh();
-      }
-      showResumeNotice(result.state.stage);
-    }
+    if (result.status === 'ok') restore(result.state);
     model.announce('저장소 연결을 복구했습니다.');
   });
 
@@ -285,7 +294,7 @@ function start(root: HTMLElement) {
       window.localStorage.removeItem(STORAGE_KEY);
       clearStorageIssue();
       if (hasUserState && !conditions.pending()) {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(model.state));
+        writeState();
       }
       model.announce('손상된 저장 기록을 지우고 저장을 다시 시작했습니다.');
     } catch {
@@ -301,29 +310,36 @@ function start(root: HTMLElement) {
     const message = get('#snapshot-message');
     const retry = get<HTMLButtonElement>('#snapshot-retry');
     const controller = new AbortController();
-    let loading = 0;
-    if (manual) {
-      status.hidden = false;
+    refreshController?.abort();
+    refreshController = controller;
+    function showLoading() {
+      status.dataset.state = 'loading';
       message.textContent = '최신 문의처 기록을 불러오고 있습니다.';
-    } else {
-      status.hidden = true;
-      loading = window.setTimeout(() => {
-        status.hidden = false;
-        message.textContent = '최신 문의처 기록을 불러오고 있습니다.';
-      }, 800);
+      status.hidden = false;
     }
+    let loading: number | undefined;
+    if (manual) showLoading();
+    else loading = window.setTimeout(showLoading, LOADING_NOTICE_MS);
+    const slow = window.setTimeout(() => {
+      status.dataset.state = 'slow';
+      message.textContent = slowResponseNotice();
+      status.hidden = false;
+    }, SLOW_RESPONSE_MS);
     const timeout = window.setTimeout(() => controller.abort(), 8000);
+    const weeklyRequest = fetchWeeklyDiff(fallbackWeeklyDiff, controller.signal);
     retry.hidden = true;
     try {
       const response = await fetch(withBase('data/snapshot.json'), { signal: controller.signal, cache: 'no-cache' });
       if (!response.ok) throw new Error('snapshot');
       const next = snapshotSchema.parse(await response.json());
       if (JSON.stringify(next) !== JSON.stringify(model.snapshot)) {
+        const changedWeek = next.weekStart !== model.snapshot.weekStart;
         model.snapshot = next;
         if (!hasUserState) model.state = initialState(selection, selectQuotes(next, selection).cards);
         else model.state = reconcileState(next, model.state);
         conditions.render(true);
-        cards.render();
+        renderSelection();
+        if (changedWeek) panels.showReturn(conditions.pendingState() ?? model.state, conditions.activeSelection());
         comparison.render(true);
         decision();
         const week = document.querySelector<HTMLTimeElement>('[data-week]')!;
@@ -335,19 +351,24 @@ function start(root: HTMLElement) {
           fetched.textContent = formatKstDateTime(next.fetchedAt);
         }
       }
+      delete status.dataset.state;
       status.hidden = true;
     } catch {
+      status.dataset.state = 'error';
+      message.textContent = snapshotErrorNotice();
       status.hidden = false;
-      message.textContent = '문의처 기록을 불러오지 못했습니다. 연결을 확인하고 다시 불러 주세요.';
       retry.hidden = false;
     } finally {
       loadingSnapshot = false;
       clearTimeout(loading);
-      clearTimeout(timeout);
+      clearTimeout(slow);
       const stale = document.querySelector<HTMLElement>('[data-stale]')!;
       note(stale, staleMessage(model.snapshot.weekStart));
       updateDock();
     }
+    const nextDiff = await weeklyRequest;
+    clearTimeout(timeout);
+    if (refreshController === controller) panels.setWeeklyDiff(nextDiff, conditions.activeSelection());
   }
   get('#snapshot-retry').addEventListener('click', () => { void loadSnapshot(true); });
   void loadSnapshot();

@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { withBase } from '../lib/links';
-import { areaPages, methodMeta, movePages } from '../lib/site-data';
+import { methodMeta, movePages, snapshot, weeklyDiff } from '../lib/site-data';
+import { formatWeeklyDiff } from '../lib/v2-ui';
 ---
 <Layout meta={methodMeta}>
   <div class="page-intro">
@@ -19,7 +20,7 @@ import { areaPages, methodMeta, movePages } from '../lib/site-data';
     <p>이 앱 제작자가 원본 이름과 제공하는 서비스를 보고 이사업체, 여러 업체에 견적을 연결하는 중개 앱, 이사 견적 목적에 맞지 않아 제외할 곳으로 분류합니다. 중개 앱은 여러 업체의 견적을 비교·연결하거나 공식 사이트에서 중개자임을 밝힌 곳입니다. 같은 브랜드군은 한 장만, 중개 앱도 한 장까지만 고릅니다. 조건에서 중개 앱을 뺄 수 있습니다.</p>
     <p>분류표에서 아직 검토하지 않은 업체는 세 장의 후보에 넣지 않습니다. 그래서 지역에 따라서는 검토한 지역 업체가 없어 셋째 장을 전국 기록에서 고를 수 있습니다.</p>
     <h2>가져오는 기록</h2>
-    <p>기록은 일주일에 한 번 새로 받습니다. 전국 이사 질문 8개와 지역 질문 32개의 최근 4주 언급 수, 함께 언급된 횟수, 언급된 답변의 인용 링크를 가져옵니다. 업체 웹사이트 같은 상세 정보는 한 번에 4~6곳씩 차례로 받아 두기 때문에, 상세 정보가 없는 업체도 있습니다.</p>
+    <p>기록은 일주일에 한 번 새로 받습니다. 전국 이사 질문과 지역 질문의 최근 4주 언급 수, 함께 언급된 횟수, 언급된 답변의 인용 링크를 가져옵니다. 업체 웹사이트 같은 상세 정보는 한 번에 4~6곳씩 차례로 받아 두기 때문에, 상세 정보가 없는 업체도 있습니다.</p>
     <h2>측정과 이용의 한계</h2>
     <p>언급은 AI 답변에 이름이 나온 횟수입니다. 실제 서비스 지역, 가격, 품질은 직접 문의해야 알 수 있습니다. 서울은 이사 카테고리의 별도 지역 측정이 없어 전국 기록을 사용합니다. 지역 목록은 측정이 있는 곳에 한정되며 해외이사 질문은 국내 후보 선정에서 제외합니다.</p>
     <p>업체 기록의 인용 페이지는 AI 답변에서 연결한 자료입니다. 견적 요청서와 통화 비교표의 항목은 이 앱이 정했습니다.</p>
@@ -27,9 +28,18 @@ import { areaPages, methodMeta, movePages } from '../lib/site-data';
       <summary>조건별로 견적 시작</summary>
       <ul class="source-list">{movePages.map(({ condition, meta }) => <li><a href={withBase(meta.path)}>{condition.label}</a></li>)}</ul>
     </details>
-    <details>
-      <summary>출발 지역별로 견적 시작</summary>
-      <ul class="source-list">{areaPages.map(({ region, meta }) => <li><a href={withBase(meta.path)}>{region.name}</a></li>)}</ul>
-    </details>
+  </section>
+  <section id="weekly-history" class="sheet workflow" aria-labelledby="weekly-history-heading">
+    <h2 id="weekly-history-heading">주간 변화 기록</h2>
+    <p>현재 측정 주 <time datetime={weeklyDiff.currentWeek}>{weeklyDiff.currentWeek}</time></p>
+    <p>다음 갱신 <time datetime={weeklyDiff.nextRefreshDate}>{weeklyDiff.nextRefreshDate}</time> 화요일</p>
+    {weeklyDiff.status === 'empty'
+      ? formatWeeklyDiff(weeklyDiff, snapshot, { conditionSlugs: [] }).map((line) => <p>{line}</p>)
+      : snapshot.conditions.map(({ slug, label }) => <div class="weekly-history-condition">
+          <h3>{label}</h3>
+          {formatWeeklyDiff(weeklyDiff, snapshot, { conditionSlugs: [slug] }).map((line) => <p>{line}</p>)}
+          {weeklyDiff.weeklyHistory?.avgChurnByCondition[slug] !== undefined &&
+            <p>기록 기간의 주간 평균 업체 변동률 {weeklyDiff.weeklyHistory.avgChurnByCondition[slug].toFixed(1)}%</p>}
+        </div>)}
   </section>
 </Layout>

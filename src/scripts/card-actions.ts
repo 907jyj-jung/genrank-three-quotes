@@ -4,7 +4,9 @@ import { canPlace, putManualCard, replaceCard, type Card, type Slot } from '../l
 import { emptyCall, finalParticle, hasCall, resolveCards, saveCard, SHEET_NAMES, SLOTS, type Stage } from '../lib/workspace';
 import { note, type WorkspaceDom } from './workspace-dom';
 
-export function bindCards(model: WorkspaceDom, actions: { refresh(): void; decide(slot: Slot): void; restoreConditions(): void }) {
+export function bindCards(model: WorkspaceDom, actions: {
+  refresh(): void; decide(slot: Slot): void; restoreConditions(): void; regionSlug(): string | null;
+}) {
   const { get, all } = model;
   const stack = get('#sheet-stack');
   const selector = (slot: Slot) => `[data-card="${slot}"]`;
@@ -21,7 +23,7 @@ export function bindCards(model: WorkspaceDom, actions: { refresh(): void; decid
         focus: article.contains(active) && active instanceof HTMLElement ? active.id || active.dataset.action : undefined,
       };
     });
-    stack.innerHTML = renderSheets(snapshot, state);
+    stack.innerHTML = renderSheets(snapshot, state, undefined, actions.regionSlug());
     note(get('#sheet-feedback'), state.selection.regionSlug === 'other' && !state.cards[2] && state.selection.conditionSlugs.length
       ? fallbackMessage('region-unavailable') : '');
     for (const editor of editors) {

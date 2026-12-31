@@ -4,11 +4,14 @@ import conditions from '../data/conditions.json';
 import { formatKstDateTime } from '../src/lib/freshness';
 import {
   classifyStoredState,
+  emptyResultNotice,
   failActionState,
   idleActionState,
   isAbortError,
   readStoredState,
   resumeTarget,
+  slowResponseNotice,
+  snapshotErrorNotice,
   startActionState,
   succeedActionState,
 } from '../src/lib/reliability';
@@ -19,6 +22,35 @@ import { initialState, STAGES, STORAGE_KEY } from '../src/lib/workspace';
 const snapshot = snapshotSchema.parse(rawSnapshot);
 const selection = { conditionSlugs: [conditions.defaultSlug], excludePlatforms: false, regionSlug: null };
 const buildState = () => initialState(selection, selectQuotes(snapshot, selection).cards);
+
+describe('workspace notices', () => {
+  it('preserves the prompt when no conditions are selected', () => {
+    expect(emptyResultNotice(0, true, true)).toBe('이사 종류를 하나 고르면 문의처 세 곳이 나옵니다.');
+  });
+
+  it('offers direct entry when no places match and neither filter is active', () => {
+    expect(emptyResultNotice(1, false, false)).toBe('고른 조건에 맞는 문의처가 0곳입니다. 아는 이사업체를 직접 넣을 수도 있습니다.');
+  });
+
+  it('suggests clearing the region when one is selected', () => {
+    expect(emptyResultNotice(1, false, true)).toContain('출발 지역을 ‘지역 선택 안 함’으로 바꿔 보세요.');
+  });
+
+  it('suggests restoring platforms when excluded', () => {
+    const notice = emptyResultNotice(2, true, false);
+    expect(notice).toContain('‘중개 앱 빼기’ 선택을 해제해 보세요.');
+    expect(notice).toContain('이사업체를 직접 넣을 수도 있습니다.');
+    expect(notice).not.toContain('출발 지역');
+  });
+
+  it('explains that work can continue during a slow response', () => {
+    expect(slowResponseNotice()).toBe('응답이 평소보다 늦어지고 있습니다. 현재 화면으로 먼저 작업하실 수 있으며, 잠시 후 다시 불러올 수 있습니다.');
+  });
+
+  it('asks the user to check the connection and retry a failed refresh', () => {
+    expect(snapshotErrorNotice()).toBe('문의처 기록을 불러오지 못했습니다. 연결을 확인하고 다시 불러 주세요.');
+  });
+});
 
 describe('formatKstDateTime', () => {
   it('formats UTC and offset ISO timestamps in Asia/Seoul (KST)', () => {
