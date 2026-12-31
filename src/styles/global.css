@@ -13,6 +13,11 @@ p { max-width: 38em; }
 a { color: inherit; text-underline-offset: 3px; }
 a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
 .sheet a:not(.button) { color: var(--carbon); }
+a.source-link:not(.button) {
+  min-height: 24px; min-width: 24px; padding-inline: 4px;
+  color: var(--carbon); font: 14px/1.6 var(--body); text-decoration: underline;
+}
+.source-link span { background: var(--paper); }
 button, input, select, textarea { color: inherit; font: inherit; }
 button, summary, select, input[type="checkbox"], label:has(input[type="checkbox"]) { cursor: pointer; }
 input:not([type="checkbox"]), select, textarea {
@@ -143,6 +148,7 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
 }
 .evidence-actions { column-gap: 12px; }
 .evidence-actions .toggle-button { font-size: 14px; }
+#evidence-week { font-size: 14px; white-space: nowrap; }
 .copy-sheet, .weekly-panel { margin-bottom: 12px; padding: 12px; }
 .copy-sheet { border: 1.5px dashed var(--ink); background: rgba(31, 42, 54, 0.05); }
 .copy-sheet-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
@@ -230,7 +236,7 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
 .box-side-center span:nth-child(even) { transform: rotate(1.5deg); }
 .box-side-facts { margin-top: 12px; padding: 10px 12px; background: var(--paper); font-size: 14px; }
 .box-side-fact { font-weight: 600; }
-.box-side-credit { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px; }
+.box-side-credit { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 4px; }
 .box-side [data-box-side-status] { margin-top: 4px; }
 
 .decision-tape {

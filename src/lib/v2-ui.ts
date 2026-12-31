@@ -1,4 +1,5 @@
 import { conditionKey } from './insights';
+import { categoryLink, questionLink } from './links';
 import type { Snapshot } from './schema';
 import type { SelectionInput } from './select';
 import type { CardChange, CompositionStat, ConditionInsight, InsightCard, RawVsSelectedDiff, RegionInsight, WeeklyDiff } from './v2-contract';
@@ -108,9 +109,15 @@ export function weeklyRegionAttributes(diff: WeeklyDiff, lines: readonly string[
   const key = conditionKey(snapshot, selection.conditionSlugs);
   const condition = Object.hasOwn(diff.byCondition, key) ? diff.byCondition[key] : undefined;
   const region = snapshot.regions.find((row) => row.slug === slug);
-  if (!condition || !region || !Object.hasOwn(condition.byRegion, slug)) return lines.map(() => undefined);
+  if (!condition || !region?.name || !Object.hasOwn(condition.byRegion, slug)) return lines.map(() => undefined);
   return lines.map((line, index) =>
     index === 0 || line.startsWith(region.name + ' 질문의 중개 앱 비중 변화 ') ? slug : undefined);
+}
+
+export function weeklySourceLink(snapshot: Snapshot, conditionSlugs: readonly string[], showsRegionalData: boolean) {
+  if (conditionSlugs.length !== 1 || showsRegionalData) return categoryLink();
+  const condition = snapshot.conditions.find(({ slug }) => slug === conditionSlugs[0]);
+  return questionLink(condition?.slug ?? null);
 }
 
 export function formatReturnBanner(

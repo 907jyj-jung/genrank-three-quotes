@@ -71,7 +71,7 @@ describe('box side', () => {
     for (const slug of [null, 'other', 'unknown']) {
       const side = computeBoxSide(snapshot, slug);
       expect(side).toBeNull();
-      expect(renderBoxSide(side)).toBe('');
+      expect(renderBoxSide(side, snapshot)).toBe('');
     }
   });
 });
