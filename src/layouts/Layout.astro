@@ -76,11 +76,19 @@ const structured = {
     <script>
       import { staleMessage } from '../lib/freshness';
 
+      if (document.querySelector('#snapshot-status')) void import('../scripts/stability-states');
+
       const week = document.querySelector<HTMLTimeElement>('[data-week]')!;
       const notice = document.querySelector<HTMLElement>('[data-stale]')!;
       const message = staleMessage(week.dateTime);
       notice.textContent = message;
       notice.hidden = !message;
     </script>
+    <script is:inline set:html={await (async () => {
+      const { observeSnapshotFetch, SNAPSHOT_OBSERVER_EVENT } = await import('../scripts/stability-states');
+      return `if (document.querySelector('#snapshot-status')) {
+        (${observeSnapshotFetch.toString()})(${JSON.stringify(SNAPSHOT_OBSERVER_EVENT)});
+      }`;
+    })()}></script>
   </body>
 </html>
