@@ -94,6 +94,17 @@ export function formatWeeklyDiff(diff: WeeklyDiff, snapshot: Snapshot, selection
   return lines;
 }
 
+export function weeklyRegionAttributes(diff: WeeklyDiff, lines: readonly string[], snapshot: Snapshot, selection: SelectionInput): (string | undefined)[] {
+  const slug = selection.regionSlug;
+  if (diff.status !== 'compared' || !slug || slug === 'other') return lines.map(() => undefined);
+  const key = conditionKey(snapshot, selection.conditionSlugs);
+  const condition = Object.hasOwn(diff.byCondition, key) ? diff.byCondition[key] : undefined;
+  const region = snapshot.regions.find((row) => row.slug === slug);
+  if (!condition || !region || !Object.hasOwn(condition.byRegion, slug)) return lines.map(() => undefined);
+  return lines.map((line, index) =>
+    index === 0 || line.startsWith(region.name + ' 질문의 중개 앱 비중 변화 ') ? slug : undefined);
+}
+
 export function formatReturnBanner(
   savedWeekStart: string | undefined, savedCardIds: readonly string[] | undefined,
   currentWeekStart: string, currentDefaultCardIds: readonly string[], label: string,

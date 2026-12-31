@@ -1,4 +1,4 @@
-import { createMoveCalendar } from '../lib/calendar';
+import { canAddRecheckReminder, createMoveCalendar } from '../lib/calendar';
 import { compareQuotes } from '../lib/quote';
 import {
   failActionState,
@@ -19,6 +19,15 @@ export function bindDecision(model: WorkspaceDom, cancel: () => void) {
   const setVisitDate = bindDateInput(visitDate);
   const moveButton = get<HTMLButtonElement>('#calendar-move');
   const recheck = get<HTMLInputElement>('#calendar-recheck');
+  const recheckReason = get('#calendar-recheck-reason');
+  function syncRecheck(now = new Date()) {
+    const date = model.state.request.date;
+    const unavailable = !!date && !canAddRecheckReminder(date, now);
+    recheck.disabled = unavailable;
+    recheckReason.hidden = !unavailable;
+    if (unavailable) recheck.checked = false;
+    return unavailable;
+  }
   const visitButton = get<HTMLButtonElement>('#calendar-visit');
   const saveImageButton = get<HTMLButtonElement>('#save-image');
   const statusBox = get('#decision-status');
@@ -42,6 +51,7 @@ export function bindDecision(model: WorkspaceDom, cancel: () => void) {
     if (card) get('#decision-result').textContent = `${card.name}${finalParticle(card.name)} 정했습니다.`;
     setVisitDate(state.visitDate);
     visitButton.disabled = !visitDate.value;
+    syncRecheck();
     get('#date-warning').hidden = true;
     applyFeedback(idleActionState());
   }
@@ -57,6 +67,8 @@ export function bindDecision(model: WorkspaceDom, cancel: () => void) {
       return;
     }
     get('#date-warning').hidden = true;
+    const now = new Date();
+    const recheckUnavailable = syncRecheck(now);
     const trigger = visit ? visitButton : moveButton;
     trigger.disabled = true;
     applyFeedback(startActionState(visit ? '방문 견적 캘린더 파일을 만들고 있습니다.' : '이사 캘린더 파일을 만들고 있습니다.'));
@@ -65,8 +77,8 @@ export function bindDecision(model: WorkspaceDom, cancel: () => void) {
       const uid = `${visit ? 'visit' : 'move'}-${date}-${encodeURIComponent(name)}@quote3`;
       const total = compareQuotes(state.calls.map(callAmounts)).rows[slot].total;
       const text = createMoveCalendar({
-        date, moverName: name, total, phone: state.calls[slot].phone, uid, stamp: new Date(), visit,
-        includeRecheckReminder: !visit && recheck.checked,
+        date, moverName: name, total, phone: state.calls[slot].phone, uid, stamp: now, visit,
+        includeRecheckReminder: !visit && !recheckUnavailable && recheck.checked,
       });
       downloadBlob(new Blob([text], { type: 'text/calendar;charset=utf-8' }), visit ? '방문-견적.ics' : '이사.ics');
       applyFeedback(succeedActionState(visit ? '방문 견적 캘린더 파일을 저장했습니다.' : '이사 캘린더 파일을 저장했습니다.'));
@@ -105,6 +117,14 @@ export function bindDecision(model: WorkspaceDom, cancel: () => void) {
     }
     model.announce(feedback.textContent!);
   }
+
+  const moveDateInput = get<HTMLInputElement>('#request-date');
+  // The request form updates the model when the event bubbles to it.
+  for (const type of ['input', 'change'] as const) {
+    document.addEventListener(type, (event) => { if (event.target === moveDateInput) syncRecheck(); });
+  }
+  recheck.addEventListener('change', () => { syncRecheck(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) syncRecheck(); });
 
   moveButton.addEventListener('click', () => calendar(false));
   visitButton.addEventListener('click', () => calendar(true));

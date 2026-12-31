@@ -71,6 +71,17 @@ export function createCalendarEvent(event: CalendarEvent): string {
   return createCalendar([event]);
 }
 
+export function canAddRecheckReminder(moveDate: string, now: Date): boolean {
+  const parsed = z.iso.date().safeParse(moveDate);
+  if (!parsed.success) return false;
+  const parts = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
+  const part = (type: string) => parts.find((item) => item.type === type)?.value ?? '';
+  const today = part('year') + '-' + part('month') + '-' + part('day');
+  const reminder = new Date(parsed.data + 'T00:00:00.000Z');
+  reminder.setUTCDate(reminder.getUTCDate() - 14);
+  return reminder.toISOString().slice(0, 10) > today;
+}
+
 export function createMoveCalendar(
   event: Omit<CalendarEvent, 'title' | 'description'> & {
     moverName: string;
@@ -91,6 +102,7 @@ export function createMoveCalendar(
 
   const date = new Date(`${z.iso.date().parse(event.date)}T00:00:00.000Z`);
   date.setUTCDate(date.getUTCDate() - 14);
+  if (!canAddRecheckReminder(event.date, event.stamp)) return createCalendarEvent(move);
   return createCalendar([move, {
     date: date.toISOString().slice(0, 10),
     uid: `${event.uid}-recheck`,

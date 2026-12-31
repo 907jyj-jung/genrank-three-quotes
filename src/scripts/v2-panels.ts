@@ -2,7 +2,7 @@ import { computeConditionComposition, computeRawVsSelected, computeRegionalEcho 
 import { questionLink, withBase } from '../lib/links';
 import { weeklyDiffSchema } from '../lib/schema';
 import { selectQuotes } from '../lib/select';
-import { conditionLabel, formatConditionInsight, formatRawComparison, formatRegionInsight, formatReturnBanner, formatWeeklyDiff } from '../lib/v2-ui';
+import { conditionLabel, formatConditionInsight, formatRawComparison, formatRegionInsight, formatReturnBanner, formatWeeklyDiff, weeklyRegionAttributes } from '../lib/v2-ui';
 import type { WeeklyDiff } from '../lib/v2-contract';
 import type { Selection, WorkspaceState } from '../lib/workspace';
 import { note, type WorkspaceDom } from './workspace-dom';
@@ -55,7 +55,14 @@ export function bindV2Panels(model: WorkspaceDom, initialDiff: WeeklyDiff) {
   });
 
   function renderWeekly(selection: Selection) {
-    weeklyPanel.replaceChildren(...formatWeeklyDiff(weeklyDiff, model.snapshot, selection).map((line) => textNode('p', line)));
+    const lines = formatWeeklyDiff(weeklyDiff, model.snapshot, selection);
+    const regions = weeklyRegionAttributes(weeklyDiff, lines, model.snapshot, selection);
+    weeklyPanel.replaceChildren(...lines.map((line, index) => {
+      const element = textNode('p', line);
+      const slug = regions[index];
+      if (slug) element.setAttribute('data-region-insight', slug);
+      return element;
+    }));
   }
 
   function render(selection: Selection) {
@@ -76,6 +83,7 @@ export function bindV2Panels(model: WorkspaceDom, initialDiff: WeeklyDiff) {
       }
       regionLine.textContent = region;
       regionLine.title = region;
+      regionLine.setAttribute('data-region-insight', slug ?? '');
     } else regionLine?.remove();
 
     const ids = state.cards.map((card) => card?.id ?? null);
@@ -85,7 +93,12 @@ export function bindV2Panels(model: WorkspaceDom, initialDiff: WeeklyDiff) {
     get('#raw-compare-cards').textContent = raw.rawCards;
     note(get('#raw-compare-summary'), raw.summary);
     get('#raw-compare-selected').textContent = raw.selectedSummary;
-    const evidence = [condition, region].flatMap((line) => line ? [textNode('p', line)] : []);
+    const evidence = [condition, region].flatMap((line, index) => {
+      if (!line) return [];
+      const element = textNode('p', line);
+      if (index === 1 && slug) element.setAttribute('data-region-insight', slug);
+      return [element];
+    });
     get('#raw-compare-evidence').replaceChildren(...evidence);
     const primary = snapshot.conditions.find(({ slug }) => slug === selection.conditionSlugs[0]);
     rawSource.href = questionLink(primary?.slug ?? null);

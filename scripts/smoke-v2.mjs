@@ -55,7 +55,7 @@ async function startServer() {
 }
 
 async function checkStaticHtmlAndBannedWords() {
-  const { defaultSlug } = JSON.parse(await readFile(join(project, 'data/conditions.json'), 'utf8'));
+  const defaultSlug = 'logistics-moving-transactional-small-moving';
   const pages = [
     { path: 'dist/index.html', expectInsight: true, expectDefault: true },
     { path: 'dist/move/logistics-moving-transactional-small-moving/index.html', expectInsight: true, expectPct: '83.6%' },
@@ -86,6 +86,9 @@ async function checkStaticHtmlAndBannedWords() {
         .filter((tag) => tag.includes('name="condition"') && /\schecked(?:[\s=>])/.test(tag));
       assert.equal(checked.length, 1, 'Homepage must preselect one condition in the HTML');
       assert.ok(checked[0].includes(`value="${defaultSlug}"`), 'Wrong preselected condition in the homepage HTML');
+      assert.deepEqual([...textOnly.matchAll(/<h3\b[^>]*\bid="sheet-name-\d"[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]), ['짐싸', '국가대표로지스', '로젠 이사'], 'Homepage HTML must show the small-moving sheets');
+      assert.ok(textOnly.includes('원룸·소형 이사 AI 언급 61건 중 51건(83.6%)이 중개 앱입니다.'), 'Homepage HTML must show the small-moving insight');
+      assert.ok(!textOnly.includes('id="evidence-region-line"'), 'Homepage HTML must keep no default region');
     }
     if (item.expectPct) {
       assert.ok(textOnly.includes(item.expectPct), `${item.path} missing ${item.expectPct}`);
@@ -150,6 +153,9 @@ async function runViewport(width, height, label, capture) {
   assert.equal(await page.locator('#raw-compare-panel').isHidden(), true, `${label}: raw panel should be hidden by default`);
   assert.equal(await page.locator('#weekly-diff-panel').isHidden(), true, `${label}: weekly panel should be hidden by default`);
   assert.equal(await page.locator('#evidence-region-line').count(), 0, `${label}: region line must not exist when no region selected`);
+  assert.equal(await page.locator('#region').inputValue(), '', `${label}: default region must remain unselected`);
+  assert.deepEqual(await page.locator('.quote-sheet h3').allTextContents(), ['짐싸', '국가대표로지스', '로젠 이사'], `${label}: default sheets`);
+  assert.equal(await page.locator('#evidence-condition-line').textContent(), '원룸·소형 이사 AI 언급 61건 중 51건(83.6%)이 중개 앱입니다.', `${label}: default insight`);
 
   // Check first quote sheet is visible on 390x844 first screen
   if (width === 390) {
@@ -200,6 +206,13 @@ async function runViewport(width, height, label, capture) {
     if (!(await details.evaluate((el) => el.open))) {
       await page.locator('#condition-summary').click();
     }
+    // Switch away from the default small-moving condition, then back
+    await page.locator('input[name="condition"][value="logistics-moving-transactional-small-moving"]').uncheck();
+    await page.locator('input[name="condition"][value="logistics-moving-transactional-packing-moving"]').check();
+    const packingText = await page.locator('#evidence-condition-line').textContent();
+    assert.equal(packingText, '포장이사, 가격 우선 AI 언급 74건 중 47건(63.5%)이 중개 앱입니다.', `${label}: changing condition updates the insight`);
+    await page.locator('input[name="condition"][value="logistics-moving-transactional-packing-moving"]').uncheck();
+
     // Switch to small-moving (83.6%)
     const currentChecked = page.locator('input[name="condition"]:checked');
     const checkedValues = await currentChecked.evaluateAll((els) => els.map((el) => el.value));
@@ -216,6 +229,7 @@ async function runViewport(width, height, label, capture) {
 
     // Select gangneung -> only gangneung shown
     await page.locator('#region').selectOption('gangneung');
+    assert.deepEqual([...new Set(await page.locator('[data-region-insight]').evaluateAll((els) => els.map((el) => el.getAttribute('data-region-insight'))))], ['gangneung'], `${label}: only Gangneung region insights`);
     const regText = await page.locator('#evidence-region-line').textContent();
     assert.ok(regText && regText.includes('강릉시') && regText.includes('93.5%'), `${label}: expected 강릉시 93.5%, got: ${regText}`);
     assert.ok(!regText.includes('부산'), `${label}: other region leaked into region line`);
@@ -228,6 +242,7 @@ async function runViewport(width, height, label, capture) {
     // Clear region -> region line removed from DOM
     await page.locator('#region').selectOption('');
     assert.equal(await page.locator('#evidence-region-line').count(), 0, `${label}: region line not removed after clearing region`);
+    assert.equal(await page.locator('[data-region-insight]').count(), 0, `${label}: region insight attributes remain after clearing region`);
   }
 
   // 5. Return banner via localStorage savedWeekStart = '2026-12-20'
@@ -264,7 +279,7 @@ async function checkRestoredSelectionAndEmptySheets() {
     const savedValue = await savedCondition.getAttribute('value');
 
     await defaultCondition.uncheck();
-    await savedCondition.check();
+    await page.locator('input[name="condition"][value="' + savedValue + '"]').check();
     assert.equal(await page.locator('.quote-sheet').count(), 3);
 
     await ready(page);
@@ -278,6 +293,51 @@ async function checkRestoredSelectionAndEmptySheets() {
   }
 }
 
+async function checkCalendarRecheck() {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce', acceptDownloads: true });
+  try {
+    const page = monitor(await context.newPage());
+    await page.clock.setFixedTime(new Date('2026-12-31T03:00:00Z'));
+    await ready(page);
+    await page.locator('[data-card="0"] [data-action="decide"]').click();
+    const box = page.locator('#calendar-recheck');
+    const reason = page.locator('#calendar-recheck-reason');
+    const setDate = async (value) => {
+      await page.locator('#request-date').evaluate((input, date) => {
+        input.value = date;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      }, value);
+    };
+    const download = async () => {
+      const [file] = await Promise.all([page.waitForEvent('download'), page.locator('#calendar-move').evaluate((button) => button.click())]);
+      return await readFile(await file.path(), 'utf8');
+    };
+    await setDate('2027-01-15');
+    assert.equal(await box.isEnabled(), true, '15 days away allows recheck reminder');
+    assert.equal(await reason.isHidden(), true);
+    await box.check();
+    assert.match(await download(), /DTSTART;VALUE=DATE:20270101/, 'Future recheck reminder is included');
+
+    await setDate('2027-01-14');
+    assert.equal(await box.isDisabled(), true, '14 days away disables recheck reminder');
+    assert.equal(await box.isChecked(), false);
+    assert.equal(await reason.isVisible(), true, 'Reason is visible');
+    assert.equal(await reason.innerText(), '이사일이 2주 안쪽이라 재확인 일정을 넣을 수 없어요');
+    assert.equal(await box.getAttribute('aria-describedby'), 'calendar-recheck-reason');
+    assert.ok(await reason.evaluate((el) => parseFloat(getComputedStyle(el).fontSize)) >= 12);
+    await box.evaluate((input) => { input.checked = true; });
+    assert.ok(!(await download()).includes('-recheck'), 'No past recheck reminder is emitted');
+
+    await setDate('2027-01-15');
+    assert.equal(await box.isEnabled(), true, 'Later date re-enables recheck reminder');
+    assert.equal(await reason.isHidden(), true);
+    console.log('smoke-v2 calendar recheck passed');
+  } finally {
+    await context.close();
+  }
+}
+
 try {
   await checkStaticHtmlAndBannedWords();
   if (shouldCapture) await mkdir(captureDir, { recursive: true });
@@ -287,6 +347,7 @@ try {
   await runViewport(390, 844, '390x844', shouldCapture);
   await runViewport(320, 700, '320x700', false);
   await checkRestoredSelectionAndEmptySheets();
+  await checkCalendarRecheck();
   assert.equal(faults.length, 0, `Browser console/page errors: ${faults.join('; ')}`);
   console.log('ALL smoke-v2 checks passed!');
 } finally {

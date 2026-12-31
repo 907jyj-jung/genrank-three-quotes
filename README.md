@@ -1,6 +1,42 @@
 ![데스크톱 1440px 화면: 이사 조건을 고르고 견적 문의처 세 장을 보는 작업 화면](docs/screenshots/live-1440.png)
 ![모바일 390px 화면: 이사 조건을 고르고 견적 문의처 세 장을 보는 작업 화면](docs/screenshots/live-390.png)
 
+## 데이터에서 찾은 것
+
+측정 주는 **2026-12-27 주**입니다. `data/snapshot.json`의 `weekStart`에 기록된 값이며, 이 스냅샷은 2026-12-06부터 2026-12-27까지의 최근 4주 기록을 담습니다. 출처: [GenRank.com 이삿짐센터](https://www.genrank.com/ko-kr/c/services-logistics-moving). 언급 건수는 수집된 모든 언급의 합이고, 중개 앱과 이사업체의 구분은 `data/brands.json`의 분류를 따릅니다.
+
+**1. 중개 앱 비중 (2026-12-27 주)**
+
+- 전국 질문 7개: 언급 476건 중 218건(**45.8%**)이 중개 앱입니다. 계산: `src/lib/insights.ts`의 `computeGlobalInsights` → `nationalComposition`.
+- 원룸·소형 이사: 언급 61건 중 51건(**83.6%**)이 중개 앱이고, 10건(16.4%)이 실제 이사업체입니다. 계산: `src/lib/insights.ts`의 `buildInsights` → `conditions`.
+- 포장이사 가격 우선 질문은 74건 중 47건(63.5%), 꼼꼼함 우선 질문은 81건 중 35건(43.2%)이 중개 앱입니다. 계산: `src/lib/insights.ts`의 `buildInsights` → `conditions`.
+
+**2. 필터 없는 AI 세 곳과 견적 세 장의 대조 (2026-12-27 주)**
+
+원룸·소형 이사에서 필터 없이 뽑은 세 곳은 짐싸, 숨고, 미소.kr이며 모두 중개 앱입니다. 이 앱의 견적 세 장은 짐싸, 국가대표로지스, 로젠 이사로, 중개 앱이 한 곳입니다. 평균 겹침은 **51.7%에서 4.0%로** 줄어듭니다. 첫 화면은 원룸·소형 이사를 기본으로 보여 주며, [원룸·소형 이사 페이지](https://injaej.github.io/genrank-three-quotes/move/logistics-moving-transactional-small-moving/)에서도 같은 대조를 볼 수 있습니다.
+
+계산: `src/lib/insights.ts`의 `buildInsights`가 조건마다 `computeRawVsSelected`를 호출합니다(`comparisons`). 두 업체의 겹침은 함께 나온 답변 수를 둘 중 더 적게 나온 업체의 답변 수로 나눈 값이며, 세 업체 사이의 평균을 `averageOverlap`이 구합니다.
+
+| 조건 (2026-12-27 주) | 필터 없는 AI 세 곳의 중개 앱 | 견적 세 장의 중개 앱 | 평균 겹침 (AI 세 곳) | 평균 겹침 (견적 세 장) |
+| --- | --- | --- | --- | --- |
+| 원룸·소형 이사 | 3/3 | 1/3 | 51.7% | 4.0% |
+| 포장이사, 가격 우선 | 1/3 | 1/3 | 75.2% | 61.0% |
+| 포장이사, 꼼꼼함 우선 | 0/3 | 1/3 | 92.0% | 75.2% |
+| 짐 보관이 필요한 이사 | 0/3 | 0/3 | 60.0% | 51.3% |
+| 반포장이사 | 1/3 | 1/3 | 75.2% | 61.0% |
+| 믿을 만한 곳 우선 | 0/3 | 0/3 | 92.0% | 92.0% |
+| 멀리 가는 이사 | 0/3 | 0/3 | 86.6% | 86.6% |
+
+겹침이 항상 줄어드는 것은 아닙니다. 믿을 만한 곳 우선과 멀리 가는 이사에서는 두 결과가 같습니다.
+
+**3. 지역 질문 답변에 다시 나온 전국 브랜드 (2026-12-27 주)**
+
+지역 질문 32개의 언급 778건 중 546건(**70.2%**)은 전국 질문에도 나온 브랜드였습니다. 전국 질문에는 나오지 않은 업체의 언급은 232건(29.8%)입니다. 70.2%는 `src/lib/insights.ts`의 `computeGlobalInsights`가 `regionalNationalEchoPct`로 계산하고, 지역별 건수는 `buildInsights`가 만드는 `regions`와 `computeRegionalEcho`에서 나옵니다.
+
+아산시, 부산광역시, 파주시, 평택시, 인천광역시, 진주시, 울산광역시, 양산시의 8곳은 전국 질문에 나오지 않은 업체의 언급이 0건이었습니다. 이 지역 수는 `computeGlobalInsights`의 `zeroLocalRegionCount`입니다. 앱 화면에는 사용자가 고른 지역의 수치만 표시합니다.
+
+위 수치는 2026-12-27 주 스냅샷의 고정된 기록입니다. 매주 화요일 갱신으로 데이터가 바뀌면 화면의 수치는 새 스냅샷으로 다시 계산됩니다. 이 결과는 수집한 AI 답변의 기록이며 업체의 품질이나 가격을 나타내지 않습니다.
+
 # 이사 견적 세 장
 
 [![Refresh and deploy](https://github.com/injaej/genrank-three-quotes/actions/workflows/refresh.yml/badge.svg)](https://github.com/injaej/genrank-three-quotes/actions/workflows/refresh.yml)
