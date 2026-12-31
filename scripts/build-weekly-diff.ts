@@ -15,6 +15,10 @@ async function readWeeklyHistory(path: string) {
     return weeklyHistory;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
+    if (error instanceof SyntaxError || error instanceof z.ZodError) {
+      console.warn('weekly-history.json 형식이 잘못되어 주간 이력 없이 비교 파일을 생성합니다.');
+      return null;
+    }
     throw error;
   }
 }

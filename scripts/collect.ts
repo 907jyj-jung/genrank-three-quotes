@@ -204,10 +204,12 @@ export async function collectSnapshot({
       return { status: 'unchanged', snapshot: current } as const;
     }
     const archive = historyDir ?? join(dirname(snapshotPath), 'history');
-    const archived = (mode === 'live' || historyDir !== undefined) &&
+    const historyEnabled = mode === 'live' || historyDir !== undefined;
+    if (historyEnabled) {
       await preservePreviousSnapshot({ previous: current, nextWeekStart: snapshot.weekStart, historyDir: archive });
+    }
     await atomicWrite(snapshotPath, serialized);
-    if (archived) await pruneHistory(archive);
+    if (historyEnabled) await pruneHistory(archive);
     status = `${snapshot.weekStart} 주 스냅샷 생성 · 국내 ${snapshot.conditions.length} · 지역 ${snapshot.regions.length} · 업체 ${Object.keys(snapshot.entities).length}`;
     if (unknownQuestions.length) await reportSafe(`매핑되지 않은 활성 질문 · ${unknownQuestions.map((slug) => JSON.stringify(slug)).join(', ')}`);
     if (unreviewed.length) await reportSafe(`검토하지 않은 업체(unreviewed) ${unreviewed.length}곳을 후보에서 뺐습니다\n${unreviewed.map(([id, name]) => `    ${id} ${JSON.stringify(name)}`).join('\n')}`);

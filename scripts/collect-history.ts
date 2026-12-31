@@ -27,8 +27,18 @@ const questionHistorySchema = z.object({
 type HistoryClient = Pick<GenRankClient, 'request' | 'used'>;
 type MentionWeeks = Record<string, string[]>;
 
-async function getHistory<T>(client: HistoryClient, schema: z.ZodType<T>, path: string): Promise<T> {
-  const response = await client.request(path, { language: 'ko', weeks: WEEKS_REQUESTED });
+class BackfillDateExpired extends Error {}
+
+function toKstDate(date: Date) {
+  return new Date(date.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
+}
+
+async function getHistory<T>(client: HistoryClient, schema: z.ZodType<T>, path: string, now: () => Date): Promise<T> {
+  const checkDate = () => {
+    if (toKstDate(now()) !== BACKFILL_DATE) throw new BackfillDateExpired();
+  };
+  checkDate();
+  const response = await client.request(path, { language: 'ko', weeks: WEEKS_REQUESTED }, { beforeSend: checkDate });
   if (response.status !== 'ok') throw new Error('주간 이력 응답을 받지 못했습니다.');
   return schema.parse(response.data);
 }
@@ -95,22 +105,25 @@ export async function collectHistory({
   now?: () => Date;
   client?: HistoryClient;
   report?: (message: string) => void;
-  onReserve?: (usagePath: string) => void | Promise<void>;
+  onReserve?: (usagePath: string, attemptPath: string) => void | Promise<void>;
 } = {}): Promise<'written' | 'skipped'> {
   const skip = (reason: string) => {
     report(`주간 이력 보강 건너뜀 (${reason})`);
     return 'skipped' as const;
   };
   const started = now();
-  const kstDate = new Date(started.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
+  const kstDate = toKstDate(started);
   if (kstDate !== BACKFILL_DATE) return skip('실행 날짜 아님');
   const outputPath = join(dataDir, 'weekly-history.json');
+  const attemptPath = join(dataDir, 'history-backfill-attempt.json');
   if (await hasMarker(outputPath)) return skip('이미 완료됨');
+  if (await hasMarker(attemptPath)) return skip('이미 시도함');
 
   const usagePath = join(dataDir, 'usage.json');
   const release = await acquireUsageLock(usagePath);
   try {
     if (await hasMarker(outputPath)) return skip('이미 완료됨');
+    if (await hasMarker(attemptPath)) return skip('이미 시도함');
     const week = isoWeek(started);
     const { usage, raw } = await readUsageFile(usagePath, week);
     if (WEEKLY_CAP - usedIn(usage, week) < HISTORY_BACKFILL_CALLS) return skip('주간 호출 예산 부족');
@@ -123,20 +136,22 @@ export async function collectHistory({
       client = createGenRankClient({ apiKey, cap: HISTORY_BACKFILL_CALLS, maxRetries: 0 });
     }
 
+    if (toKstDate(now()) !== BACKFILL_DATE) return skip('실행 날짜 아님');
     const usedBefore = client.used;
     await atomicWrite(usagePath, withUsage(usage, week, HISTORY_BACKFILL_CALLS, started, true));
     try {
-      await onReserve?.(usagePath);
+      await atomicWrite(attemptPath, JSON.stringify({ schemaVersion: 1, attemptedAt: started.toISOString() }, null, 2) + '\n');
+      await onReserve?.(usagePath, attemptPath);
     } catch (error) {
       await atomicWrite(usagePath, raw);
       throw error;
     }
 
     try {
-      const categoryWeeks = [...new Set(await getHistory(client, categoryHistorySchema, `/categories/${CATEGORY}/history`))].sort();
+      const categoryWeeks = [...new Set(await getHistory(client, categoryHistorySchema, `/categories/${CATEGORY}/history`, now))].sort();
       const byCondition: Record<string, { weeks: MentionWeeks }> = {};
       for (const slug of slugs) {
-        const result = await getHistory(client, questionHistorySchema, `/questions/${slug}/history`);
+        const result = await getHistory(client, questionHistorySchema, `/questions/${slug}/history`, now);
         byCondition[slug] = { weeks: mentionWeeks(result) };
       }
       const weeklyHistory = summarize(byCondition);
@@ -146,6 +161,9 @@ export async function collectHistory({
       }, null, 2) + '\n');
       report('주간 이력 보강 완료');
       return 'written';
+    } catch (error) {
+      if (error instanceof BackfillDateExpired) return skip('실행 날짜 아님');
+      throw error;
     } finally {
       const finished = now();
       const stamp = isoWeek(finished) === week ? finished : started;
@@ -159,9 +177,9 @@ export async function collectHistory({
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   try {
     await collectHistory({
-      onReserve: process.argv.includes('--push-reservation') ? async (usagePath) => {
+      onReserve: process.argv.includes('--push-reservation') ? async (usagePath, attemptPath) => {
         const output = process.env.GITHUB_OUTPUT;
-        reserveUsageCommitAndPush(usagePath);
+        reserveUsageCommitAndPush(usagePath, { attemptPath });
         if (output) {
           try {
             await appendFile(output, 'reserved=true\n');

@@ -1,6 +1,6 @@
 import conditionsConfig from '../../data/conditions.json';
 import { isCandidateKind, type Snapshot } from './schema';
-import { canPlace, selectQuotes, sharedAnswers, type Card, type Cards, type SelectionInput } from './select';
+import { replacementCandidates, selectQuotes, sharedAnswers, type Card, type Cards, type SelectionInput } from './select';
 import type {
   CardChange, CompositionStat, ConditionKey, GlobalInsights, InsightCard, Insights,
   IsoDate, RawVsSelectedDiff, RegionInsight, SelectionDiff, WeeklyDiff,
@@ -98,21 +98,21 @@ function cardsWithEvidence(snapshot: Snapshot, cards: Cards, national: Evidence,
 }
 
 function currentCardsWithEvidence(
-  snapshot: Snapshot, ids: readonly (string | null)[], national: Evidence, input: SelectionInput, region?: Region,
+  snapshot: Snapshot, ids: readonly (string | null)[], defaultCards: Cards,
+  national: Evidence, input: SelectionInput, region?: Region,
 ) {
-  const anchors = ids.slice(0, 2).map((id): Card | null => {
-    const entity = id === null ? undefined : snapshot.entities[id];
-    return entity ? { source: 'manual', name: entity.displayName, family: entity.family, kind: entity.kind } : null;
-  });
+  function anchor(id: string | null | undefined): Card | null {
+    if (id == null) return null;
+    const entity = snapshot.entities[id];
+    return entity ? { source: 'manual', name: entity.displayName, family: entity.family, kind: entity.kind, matchedId: id } : null;
+  }
   return ids.flatMap((id, index) => {
     if (id === null) return [];
-    const entity = snapshot.entities[id];
-    // Regional candidates can fill the third slot when compatible with the two anchors.
-    const local = index === 2 && region && entity && input.conditionSlugs.length > 0 &&
-      (region.mentions[id] ?? 0) >= 2 && canPlace({
-        source: 'manual', name: entity.displayName, family: entity.family, kind: entity.kind,
-      }, anchors, input.excludePlatforms);
-    return insightCard(snapshot, id, local ? region : national);
+    const defaultCard = defaultCards.find((card) => card && card.source !== 'manual' && card.id === id);
+    const regional = defaultCard ? defaultCard.source === 'regional' :
+      index === 2 && region && replacementCandidates(snapshot, input, [anchor(ids[0]), anchor(ids[1]), null], 2)
+        .some((candidate) => candidate.source === 'regional' && candidate.id === id);
+    return insightCard(snapshot, id, regional && region ? region : national);
   });
 }
 
@@ -156,9 +156,10 @@ export function computeRawVsSelected(
   const rawCards = eligible.filter(({ mentions }) => mentions >= threshold)
     .sort((a, b) => b.mentions - a.mentions || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).slice(0, 3);
   const region = snapshot.regions.find(({ slug }) => slug === input.regionSlug);
+  const { cards: defaultCards } = selectQuotes(snapshot, selection);
   const selectedCards = currentCardIds
-    ? currentCardsWithEvidence(snapshot, currentCardIds, national, selection, region)
-    : cardsWithEvidence(snapshot, selectQuotes(snapshot, selection).cards, national, region);
+    ? currentCardsWithEvidence(snapshot, currentCardIds, defaultCards, national, selection, region)
+    : cardsWithEvidence(snapshot, defaultCards, national, region);
   const rawAvgOverlapPct = averageOverlap(snapshot, rawCards);
   const selectedAvgOverlapPct = averageOverlap(snapshot, selectedCards);
   const { intersection, union } = setCounts(new Set(rawCards.map(({ id }) => id)), new Set(selectedCards.map(({ id }) => id)));

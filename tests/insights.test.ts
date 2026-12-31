@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import conditions from '../data/conditions.json';
 import data from '../data/snapshot.json';
 import example from '../fixtures/v2/insights.example.json';
 import {
@@ -6,6 +7,7 @@ import {
   computeRegionalEcho, conditionKey,
 } from '../src/lib/insights';
 import { snapshotSchema } from '../src/lib/schema';
+import * as quoteSelection from '../src/lib/select';
 
 const snapshot = snapshotSchema.parse(data);
 const [small, packing] = snapshot.conditions;
@@ -76,6 +78,49 @@ describe('snapshot insights', () => {
     expect(replaced.selectedCards).toEqual([first]);
     expect(replaced.selectedAvgOverlapPct).toBeNull();
     expect(replaced.overlapDeltaPct).toBeNull();
+  });
+
+  it('keeps national evidence for a default fallback even when the id has regional mentions', () => {
+    const input = { conditionSlugs: [small.slug], regionSlug: 'seoul' };
+    const fallback = quoteSelection.selectQuotes(snapshot, input);
+    const third = fallback.cards[2];
+    if (third?.source !== 'national') throw new Error('Expected a national fallback in Seoul');
+    const regionalEvidence = { trials: small.trials + 1, mentions: { [third.id]: 2 } };
+    const withRegionalMentions = {
+      ...snapshot,
+      regions: snapshot.regions.map((region) => region.slug === input.regionSlug
+        ? { ...region, ...regionalEvidence } : region),
+    };
+    // Keep the fallback explicit because the selector would now prefer the regional candidate.
+    const selectQuotes = vi.spyOn(quoteSelection, 'selectQuotes').mockReturnValue(fallback);
+    try {
+      const ids = fallback.cards.map((card) => card?.source === 'national' ? card.id : null);
+      const result = computeRawVsSelected(withRegionalMentions, input);
+      expect(result.selectedCards[2]).toMatchObject({ id: third.id, mentions: third.mentions, trials: small.trials });
+      expect(computeRawVsSelected(withRegionalMentions, input, ids)).toEqual(result);
+    } finally {
+      selectQuotes.mockRestore();
+    }
+  });
+
+  it('uses the default regional evidence with current ids and no requested conditions', () => {
+    const input = { conditionSlugs: [], regionSlug: 'gangneung' };
+    const { cards } = quoteSelection.selectQuotes(snapshot, { ...input, conditionSlugs: [conditions.defaultSlug] });
+    expect(cards[2]?.source).toBe('regional');
+    const ids = cards.map((card) => card && card.source !== 'manual' ? card.id : null);
+    expect(computeRawVsSelected(snapshot, input, ids)).toEqual(computeRawVsSelected(snapshot, input));
+  });
+
+  it('uses regional evidence for a third-slot replacement allowed by the current anchors', () => {
+    const input = { conditionSlugs: [small.slug], regionSlug: 'busan' };
+    const { cards, rankings } = quoteSelection.selectQuotes(snapshot, input);
+    const replacement = rankings[2].find(({ id, source }) => source === 'regional' &&
+      !cards.some((card) => card && card.source !== 'manual' && card.id === id))!;
+    const ids = cards.map((card) => card?.source === 'national' ? card.id : null);
+    ids[2] = replacement.id;
+    expect(computeRawVsSelected(snapshot, input, ids).selectedCards[2]).toMatchObject({
+      id: replacement.id, mentions: replacement.mentions, trials: replacement.evidence[0].trials,
+    });
   });
 
   it('returns null percentages when the mention denominator is zero', () => {

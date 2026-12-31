@@ -383,19 +383,19 @@ type WeeklyDiff = {
 - `insights.ts` 구현, `data/weekly-diff.json` 생성, 복사 스크립트 변경은 같은 브랜치에 이어서 올린다. 그 전까지 프론트는 타입 파일과 예시 JSON으로 화면을 만들고, 함수 호출 자리는 `buildInsights` 이름으로 비워 두면 된다.
 - main 반영: 이 PR은 품질검수 PASS와 총괄 병합 결정 뒤에 main에 들어간다. 날짜는 아직 정해지지 않았다. 프론트 PR은 이 브랜치 위에 쌓거나, 이 PR이 main에 들어간 뒤 main을 기준으로 맞춘다. 개발 리드는 이 PR을 병합하지 않는다.
 
-## 5. 프론트개발 안정성 작업과 겹치는 파일
+## 5. 프론트개발 안정성 PR #5와 겹치는 파일
 
-확인 시각 2026-12-31 14:27 KST. GitHub에는 열린 PR이 없고 원격 브랜치도 `main`뿐이다. PC의 worktree `C:\Users\907jy\Desktop\새 폴더\genrank-resubmit-polish`(브랜치 `feat/resubmit-polish`, 아직 커밋 안 됨)가 안정성 작업으로 보인다.
+확인 시각 2026-12-31 14:40 KST. 프론트개발 안정성 작업은 PR #5(https://github.com/injaej/genrank-three-quotes/pull/5, 브랜치 `feat/resubmit-polish`, head `9fd040f`)로 열렸고, 이후 main `ab15f4d`에 병합됐다. `gh pr view 5 --json files`로 확인한 파일은 다음과 같다.
 
-그 작업이 건드린 파일:
-`README.md`, `src/components/Workspace.astro`, `src/layouts/Layout.astro`, `src/lib/freshness.ts`, `src/scripts/app.ts`, `src/scripts/decision.ts`, `src/scripts/request-form.ts`, `src/scripts/result-image.ts`, `src/styles/global.css`, `src/lib/reliability.ts`(새 파일), `tests/reliability.test.ts`(새 파일), `scripts/smoke-reliability.mjs`(새 파일)
+PR #5 변경 파일:
+`README.md`, `docs/screenshots/live-1440.png`, `docs/screenshots/live-390.png`, `scripts/smoke-reliability.mjs`(새 파일), `src/components/Workspace.astro`, `src/layouts/Layout.astro`, `src/lib/freshness.ts`, `src/lib/reliability.ts`(새 파일), `src/scripts/app.ts`, `src/scripts/decision.ts`, `src/scripts/request-form.ts`, `src/scripts/result-image.ts`, `src/styles/global.css`, `tests/reliability.test.ts`(새 파일)
 
-개발 리드 변경 예정 파일:
-`src/lib/insights.ts`(새 파일), `src/lib/v2-contract.ts`(새 파일), `tests/insights.test.ts`(새 파일), `tests/weekly-history.test.ts`(새 파일), `fixtures/v2/*`(새 파일), `data/weekly-diff.json`(새 파일), `scripts/history.ts`(새 파일), `scripts/build-weekly-diff.ts`(새 파일), `scripts/collect-history.ts`(새 파일), `scripts/collect.ts`, `scripts/git-usage.ts`, `scripts/copy-snapshot.mjs`, `src/lib/schema.ts`, `src/lib/budget.ts`, `.github/workflows/refresh.yml`, `tests/workflow.test.ts`, `tests/usage.test.ts`, `docs/V2-DATA-CONTRACT.md`(새 파일)
+개발 리드 변경 파일(`feat/v2-insights-history`):
+`src/lib/insights.ts`(새 파일), `src/lib/v2-contract.ts`, `tests/insights.test.ts`(새 파일), `tests/weekly-history.test.ts`(새 파일), `tests/history-backfill.test.ts`(새 파일), `fixtures/v2/*`(새 파일), `data/weekly-diff.json`(새 파일), `scripts/history.ts`(새 파일), `scripts/build-weekly-diff.ts`(새 파일), `scripts/collect-history.ts`(새 파일), `scripts/collect.ts`, `scripts/genrank.ts`, `scripts/git-usage.ts`, `scripts/copy-snapshot.mjs`, `src/lib/schema.ts`, `src/lib/budget.ts`, `.github/workflows/refresh.yml`, `.gitignore`, `tests/workflow.test.ts`, `docs/V2-DATA-CONTRACT.md`(새 파일)
 
 **겹치는 파일: 없음.**
 
 주의할 점:
-- 명세 BE-5는 `README.md`의 API 경로 갱신을 적고 있지만 README는 안정성 작업이 수정 중이다. 개발 리드는 README를 고치지 않고, 필요하면 계약 문서(`docs/V2-DATA-CONTRACT.md`)에 적는다.
-- 브라우저는 `data/weekly-diff.json`을 따로 받는다. `src/scripts/app.ts`를 개발 리드가 고치지 않는다. 받는 코드는 프론트가 자기 변경 안에서 넣는다.
+- 명세 BE-5는 `README.md`의 API 경로 갱신을 적고 있지만 README는 PR #5가 수정한다. 개발 리드는 README를 고치지 않고, 필요한 설명은 이 문서에 둔다.
+- 브라우저는 `data/weekly-diff.json`을 따로 받는다(`withBase('data/weekly-diff.json')`). `src/scripts/app.ts`는 PR #5가 크게 수정하므로 개발 리드는 고치지 않는다. 받는 코드는 프론트가 자기 변경 안에서 넣는다.
 - `src/lib/schema.ts`에는 `weeklyDiffSchema`를 더하기만 하고 기존 `snapshotSchema`는 바꾸지 않는다.
