@@ -4,7 +4,9 @@ dist/
 .env*
 !.env.example
 /public/data/snapshot.json
+/public/data/weekly-diff.json
 /data/.snapshot-*.tmp
+/data/history/.snapshot-*.tmp
 .usage.lock
 coverage/
 *.tsbuildinfo

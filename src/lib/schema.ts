@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { WeeklyDiff, WeeklyHistorySummary } from './v2-contract';
 
 export const kindSchema = z.enum(['mover', 'platform', 'exclude', 'unreviewed']);
 export const reviewedKindSchema = z.enum(['mover', 'platform', 'exclude']);
@@ -72,3 +73,57 @@ export const snapshotSchema = z.strictObject({
 
 export type Snapshot = z.infer<typeof snapshotSchema>;
 export type SnapshotEntity = z.infer<typeof entitySchema>;
+
+const percent = z.number().min(0).max(100).multipleOf(0.1);
+const cardChangeSchema = z.strictObject({
+  id: z.string(),
+  name: z.string(),
+  kind: z.enum(['mover', 'platform']),
+  previousMentions: count.nullable(),
+  currentMentions: count.nullable(),
+  trials: count,
+});
+const selectionDiffFields = {
+  added: z.array(cardChangeSchema),
+  removed: z.array(cardChangeSchema),
+  kept: z.array(cardChangeSchema),
+  previousPlatformPct: percent.nullable(),
+  currentPlatformPct: percent.nullable(),
+  platformPctDelta: z.number().min(-100).max(100).multipleOf(0.1).nullable(),
+};
+const regionDiffSchema = z.strictObject({ ...selectionDiffFields, regionSlug: z.string() });
+const conditionDiffSchema = z.strictObject({
+  ...selectionDiffFields,
+  conditionSlugs: z.array(z.string()).min(1).max(2),
+  mentionSetChurnPct: percent.nullable(),
+  byRegion: z.record(z.string(), regionDiffSchema),
+});
+export const weeklyHistorySummarySchema = z.strictObject({
+  weeks: z.array(z.iso.date()),
+  source: z.enum(['api-history', 'snapshots']),
+  avgChurnByCondition: z.record(z.string(), percent),
+  byCondition: z.record(z.string(), z.strictObject({ appearedCount: count, disappearedCount: count })),
+}) satisfies z.ZodType<WeeklyHistorySummary>;
+
+const weeklyDiffFields = {
+  schemaVersion: z.literal(1),
+  currentWeek: z.iso.date(),
+  nextRefreshDate: z.iso.date(),
+  weeklyHistory: weeklyHistorySummarySchema.nullable(),
+};
+export const weeklyDiffSchema = z.discriminatedUnion('status', [
+  z.strictObject({
+    ...weeklyDiffFields,
+    status: z.literal('empty'),
+    previousWeek: z.null(),
+    emptyReason: z.literal('no-previous-snapshot'),
+    byCondition: z.strictObject({}),
+  }),
+  z.strictObject({
+    ...weeklyDiffFields,
+    status: z.literal('compared'),
+    previousWeek: z.iso.date(),
+    emptyReason: z.null(),
+    byCondition: z.record(z.string(), conditionDiffSchema),
+  }),
+]) satisfies z.ZodType<WeeklyDiff>;

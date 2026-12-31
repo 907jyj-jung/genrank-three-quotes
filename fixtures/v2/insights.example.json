@@ -1,0 +1,3235 @@
+{
+  "schemaVersion": 1,
+  "weekStart": "2026-12-27",
+  "conditions": {
+    "logistics-moving-transactional-small-moving": {
+      "slug": "logistics-moving-transactional-small-moving",
+      "label": "원룸·소형 이사",
+      "trials": 24,
+      "totalMentions": 61,
+      "platformMentions": 51,
+      "moverMentions": 10,
+      "platformPct": 83.6,
+      "moverPct": 16.4
+    },
+    "logistics-moving-transactional-packing-moving": {
+      "slug": "logistics-moving-transactional-packing-moving",
+      "label": "포장이사, 가격 우선",
+      "trials": 24,
+      "totalMentions": 74,
+      "platformMentions": 47,
+      "moverMentions": 27,
+      "platformPct": 63.5,
+      "moverPct": 36.5
+    },
+    "logistics-moving-best-packing-moving": {
+      "slug": "logistics-moving-best-packing-moving",
+      "label": "포장이사, 꼼꼼함 우선",
+      "trials": 24,
+      "totalMentions": 81,
+      "platformMentions": 35,
+      "moverMentions": 46,
+      "platformPct": 43.2,
+      "moverPct": 56.8
+    },
+    "moving-companies-trusted-ko": {
+      "slug": "moving-companies-trusted-ko",
+      "label": "믿을 만한 곳 우선",
+      "trials": 24,
+      "totalMentions": 73,
+      "platformMentions": 19,
+      "moverMentions": 54,
+      "platformPct": 26,
+      "moverPct": 74
+    },
+    "logistics-moving-best-storage-moving": {
+      "slug": "logistics-moving-best-storage-moving",
+      "label": "짐 보관이 필요한 이사",
+      "trials": 24,
+      "totalMentions": 67,
+      "platformMentions": 17,
+      "moverMentions": 50,
+      "platformPct": 25.4,
+      "moverPct": 74.6
+    },
+    "moving-services-long-distance-moves-ko": {
+      "slug": "moving-services-long-distance-moves-ko",
+      "label": "멀리 가는 이사",
+      "trials": 24,
+      "totalMentions": 56,
+      "platformMentions": 17,
+      "moverMentions": 39,
+      "platformPct": 30.4,
+      "moverPct": 69.6
+    },
+    "logistics-moving-best-packing-moving-3": {
+      "slug": "logistics-moving-best-packing-moving-3",
+      "label": "반포장이사",
+      "trials": 24,
+      "totalMentions": 64,
+      "platformMentions": 32,
+      "moverMentions": 32,
+      "platformPct": 50,
+      "moverPct": 50
+    }
+  },
+  "regions": {
+    "asan": {
+      "slug": "asan",
+      "name": "아산시",
+      "totalMentions": 19,
+      "platformMentions": 10,
+      "moverMentions": 9,
+      "platformPct": 52.6,
+      "moverPct": 47.4,
+      "localOnlyMentions": 0,
+      "nationalEchoMentions": 19,
+      "localOnlyPct": 0,
+      "zeroLocalOnly": true
+    },
+    "busan": {
+      "slug": "busan",
+      "name": "부산광역시",
+      "totalMentions": 19,
+      "platformMentions": 13,
+      "moverMentions": 6,
+      "platformPct": 68.4,
+      "moverPct": 31.6,
+      "localOnlyMentions": 0,
+      "nationalEchoMentions": 19,
+      "localOnlyPct": 0,
+      "zeroLocalOnly": true
+    },
+    "changwon": {
+      "slug": "changwon",
+      "name": "창원시",
+      "totalMentions": 27,
+      "platformMentions": 13,
+      "moverMentions": 14,
+      "platformPct": 48.1,
+      "moverPct": 51.9,
+      "localOnlyMentions": 2,
+      "nationalEchoMentions": 25,
+      "localOnlyPct": 7.4,
+      "zeroLocalOnly": false
+    },
+    "cheonan": {
+      "slug": "cheonan",
+      "name": "천안시",
+      "totalMentions": 30,
+      "platformMentions": 14,
+      "moverMentions": 16,
+      "platformPct": 46.7,
+      "moverPct": 53.3,
+      "localOnlyMentions": 11,
+      "nationalEchoMentions": 19,
+      "localOnlyPct": 36.7,
+      "zeroLocalOnly": false
+    },
+    "cheongju": {
+      "slug": "cheongju",
+      "name": "청주시",
+      "totalMentions": 26,
+      "platformMentions": 4,
+      "moverMentions": 22,
+      "platformPct": 15.4,
+      "moverPct": 84.6,
+      "localOnlyMentions": 12,
+      "nationalEchoMentions": 14,
+      "localOnlyPct": 46.2,
+      "zeroLocalOnly": false
+    },
+    "chuncheon": {
+      "slug": "chuncheon",
+      "name": "춘천시",
+      "totalMentions": 30,
+      "platformMentions": 21,
+      "moverMentions": 9,
+      "platformPct": 70,
+      "moverPct": 30,
+      "localOnlyMentions": 11,
+      "nationalEchoMentions": 19,
+      "localOnlyPct": 36.7,
+      "zeroLocalOnly": false
+    },
+    "daegu": {
+      "slug": "daegu",
+      "name": "대구광역시",
+      "totalMentions": 26,
+      "platformMentions": 11,
+      "moverMentions": 15,
+      "platformPct": 42.3,
+      "moverPct": 57.7,
+      "localOnlyMentions": 7,
+      "nationalEchoMentions": 19,
+      "localOnlyPct": 26.9,
+      "zeroLocalOnly": false
+    },
+    "daejeon": {
+      "slug": "daejeon",
+      "name": "대전광역시",
+      "totalMentions": 21,
+      "platformMentions": 9,
+      "moverMentions": 12,
+      "platformPct": 42.9,
+      "moverPct": 57.1,
+      "localOnlyMentions": 10,
+      "nationalEchoMentions": 11,
+      "localOnlyPct": 47.6,
+      "zeroLocalOnly": false
+    },
+    "gangneung": {
+      "slug": "gangneung",
+      "name": "강릉시",
+      "totalMentions": 31,
+      "platformMentions": 29,
+      "moverMentions": 2,
+      "platformPct": 93.5,
+      "moverPct": 6.5,
+      "localOnlyMentions": 7,
+      "nationalEchoMentions": 24,
+      "localOnlyPct": 22.6,
+      "zeroLocalOnly": false
+    },
+    "gg-ansan": {
+      "slug": "gg-ansan",
+      "name": "안산시",
+      "totalMentions": 28,
+      "platformMentions": 20,
+      "moverMentions": 8,
+      "platformPct": 71.4,
+      "moverPct": 28.6,
+      "localOnlyMentions": 2,
+      "nationalEchoMentions": 26,
+      "localOnlyPct": 7.1,
+      "zeroLocalOnly": false
+    },
+    "gg-bucheon": {
+      "slug": "gg-bucheon",
+      "name": "부천시",
+      "totalMentions": 24,
+      "platformMentions": 9,
+      "moverMentions": 15,
+      "platformPct": 37.5,
+      "moverPct": 62.5,
+      "localOnlyMentions": 7,
+      "nationalEchoMentions": 17,
+      "localOnlyPct": 29.2,
+      "zeroLocalOnly": false
+    },
+    "gg-gimpo": {
+      "slug": "gg-gimpo",
+      "name": "김포시",
+      "totalMentions": 19,
+      "platformMentions": 8,
+      "moverMentions": 11,
+      "platformPct": 42.1,
+      "moverPct": 57.9,
+      "localOnlyMentions": 2,
+      "nationalEchoMentions": 17,
+      "localOnlyPct": 10.5,
+      "zeroLocalOnly": false
+    },
+    "gg-ilsan": {
+      "slug": "gg-ilsan",
+      "name": "고양시(일산)",
+      "totalMentions": 25,
+      "platformMentions": 3,
+      "moverMentions": 22,
+      "platformPct": 12,
+      "moverPct": 88,
+      "localOnlyMentions": 12,
+      "nationalEchoMentions": 13,
+      "localOnlyPct": 48,
+      "zeroLocalOnly": false
+    },
+    "gg-paju": {
+      "slug": "gg-paju",
+      "name": "파주시",
+      "totalMentions": 21,
+      "platformMentions": 13,
+      "moverMentions": 8,
+      "platformPct": 61.9,
+      "moverPct": 38.1,
+      "localOnlyMentions": 0,
+      "nationalEchoMentions": 21,
+      "localOnlyPct": 0,
+      "zeroLocalOnly": true
+    },
+    "gg-pyeongtaek": {
+      "slug": "gg-pyeongtaek",
+      "name": "평택시",
+      "totalMentions": 18,
+      "platformMentions": 13,
+      "moverMentions": 5,
+      "platformPct": 72.2,
+      "moverPct": 27.8,
+      "localOnlyMentions": 0,
+      "nationalEchoMentions": 18,
+      "localOnlyPct": 0,
+      "zeroLocalOnly": true
+    },
+    "gg-suwon": {
+      "slug": "gg-suwon",
+      "name": "수원시",
+      "totalMentions": 18,
+      "platformMentions": 13,
+      "moverMentions": 5,
+      "platformPct": 72.2,
+      "moverPct": 27.8,
+      "localOnlyMentions": 2,
+      "nationalEchoMentions": 16,
+      "localOnlyPct": 11.1,
+      "zeroLocalOnly": false
+    },
+    "gg-uijeongbu": {
+      "slug": "gg-uijeongbu",
+      "name": "의정부시",
+      "totalMentions": 28,
+      "platformMentions": 8,
+      "moverMentions": 20,
+      "platformPct": 28.6,
+      "moverPct": 71.4,
+      "localOnlyMentions": 9,
+      "nationalEchoMentions": 19,
+      "localOnlyPct": 32.1,
+      "zeroLocalOnly": false
+    },
+    "gg-yongin": {
+      "slug": "gg-yongin",
+      "name": "용인시",
+      "totalMentions": 35,
+      "platformMentions": 24,
+      "moverMentions": 11,
+      "platformPct": 68.6,
+      "moverPct": 31.4,
+      "localOnlyMentions": 4,
+      "nationalEchoMentions": 31,
+      "localOnlyPct": 11.4,
+      "zeroLocalOnly": false
+    },
+    "gimhae": {
+      "slug": "gimhae",
+      "name": "김해시",
+      "totalMentions": 36,
+      "platformMentions": 16,
+      "moverMentions": 20,
+      "platformPct": 44.4,
+      "moverPct": 55.6,
+      "localOnlyMentions": 20,
+      "nationalEchoMentions": 16,
+      "localOnlyPct": 55.6,
+      "zeroLocalOnly": false
+    },
+    "gumi": {
+      "slug": "gumi",
+      "name": "구미시",
+      "totalMentions": 23,
+      "platformMentions": 12,
+      "moverMentions": 11,
+      "platformPct": 52.2,
+      "moverPct": 47.8,
+      "localOnlyMentions": 12,
+      "nationalEchoMentions": 11,
+      "localOnlyPct": 52.2,
+      "zeroLocalOnly": false
+    },
+    "gwangju": {
+      "slug": "gwangju",
+      "name": "광주광역시",
+      "totalMentions": 33,
+      "platformMentions": 21,
+      "moverMentions": 12,
+      "platformPct": 63.6,
+      "moverPct": 36.4,
+      "localOnlyMentions": 10,
+      "nationalEchoMentions": 23,
+      "localOnlyPct": 30.3,
+      "zeroLocalOnly": false
+    },
+    "iksan": {
+      "slug": "iksan",
+      "name": "익산시",
+      "totalMentions": 7,
+      "platformMentions": 3,
+      "moverMentions": 4,
+      "platformPct": 42.9,
+      "moverPct": 57.1,
+      "localOnlyMentions": 4,
+      "nationalEchoMentions": 3,
+      "localOnlyPct": 57.1,
+      "zeroLocalOnly": false
+    },
+    "incheon": {
+      "slug": "incheon",
+      "name": "인천광역시",
+      "totalMentions": 21,
+      "platformMentions": 12,
+      "moverMentions": 9,
+      "platformPct": 57.1,
+      "moverPct": 42.9,
+      "localOnlyMentions": 0,
+      "nationalEchoMentions": 21,
+      "localOnlyPct": 0,
+      "zeroLocalOnly": true
+    },
+    "jeonju": {
+      "slug": "jeonju",
+      "name": "전주시",
+      "totalMentions": 22,
+      "platformMentions": 6,
+      "moverMentions": 16,
+      "platformPct": 27.3,
+      "moverPct": 72.7,
+      "localOnlyMentions": 11,
+      "nationalEchoMentions": 11,
+      "localOnlyPct": 50,
+      "zeroLocalOnly": false
+    },
+    "jinju": {
+      "slug": "jinju",
+      "name": "진주시",
+      "totalMentions": 10,
+      "platformMentions": 2,
+      "moverMentions": 8,
+      "platformPct": 20,
+      "moverPct": 80,
+      "localOnlyMentions": 0,
+      "nationalEchoMentions": 10,
+      "localOnlyPct": 0,
+      "zeroLocalOnly": true
+    },
+    "mokpo": {
+      "slug": "mokpo",
+      "name": "목포시",
+      "totalMentions": 38,
+      "platformMentions": 25,
+      "moverMentions": 13,
+      "platformPct": 65.8,
+      "moverPct": 34.2,
+      "localOnlyMentions": 14,
+      "nationalEchoMentions": 24,
+      "localOnlyPct": 36.8,
+      "zeroLocalOnly": false
+    },
+    "pohang": {
+      "slug": "pohang",
+      "name": "포항시",
+      "totalMentions": 30,
+      "platformMentions": 15,
+      "moverMentions": 15,
+      "platformPct": 50,
+      "moverPct": 50,
+      "localOnlyMentions": 15,
+      "nationalEchoMentions": 15,
+      "localOnlyPct": 50,
+      "zeroLocalOnly": false
+    },
+    "suncheon": {
+      "slug": "suncheon",
+      "name": "순천시",
+      "totalMentions": 32,
+      "platformMentions": 12,
+      "moverMentions": 20,
+      "platformPct": 37.5,
+      "moverPct": 62.5,
+      "localOnlyMentions": 20,
+      "nationalEchoMentions": 12,
+      "localOnlyPct": 62.5,
+      "zeroLocalOnly": false
+    },
+    "ulsan": {
+      "slug": "ulsan",
+      "name": "울산광역시",
+      "totalMentions": 16,
+      "platformMentions": 13,
+      "moverMentions": 3,
+      "platformPct": 81.3,
+      "moverPct": 18.8,
+      "localOnlyMentions": 0,
+      "nationalEchoMentions": 16,
+      "localOnlyPct": 0,
+      "zeroLocalOnly": true
+    },
+    "wonju": {
+      "slug": "wonju",
+      "name": "원주시",
+      "totalMentions": 27,
+      "platformMentions": 2,
+      "moverMentions": 25,
+      "platformPct": 7.4,
+      "moverPct": 92.6,
+      "localOnlyMentions": 12,
+      "nationalEchoMentions": 15,
+      "localOnlyPct": 44.4,
+      "zeroLocalOnly": false
+    },
+    "yangsan": {
+      "slug": "yangsan",
+      "name": "양산시",
+      "totalMentions": 10,
+      "platformMentions": 6,
+      "moverMentions": 4,
+      "platformPct": 60,
+      "moverPct": 40,
+      "localOnlyMentions": 0,
+      "nationalEchoMentions": 10,
+      "localOnlyPct": 0,
+      "zeroLocalOnly": true
+    },
+    "yeosu": {
+      "slug": "yeosu",
+      "name": "여수시",
+      "totalMentions": 28,
+      "platformMentions": 14,
+      "moverMentions": 14,
+      "platformPct": 50,
+      "moverPct": 50,
+      "localOnlyMentions": 16,
+      "nationalEchoMentions": 12,
+      "localOnlyPct": 57.1,
+      "zeroLocalOnly": false
+    }
+  },
+  "comparisons": {
+    "logistics-moving-transactional-small-moving": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-small-moving"
+      ],
+      "rawCards": [
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 12,
+          "trials": 24
+        },
+        {
+          "id": "bc5f95d7-6010-4d25-9353-f79cc9efd0ce",
+          "name": "숨고",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 12,
+          "trials": 24
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 9,
+          "trials": 24
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 12,
+          "trials": 24
+        },
+        {
+          "id": "b5becc7e-69de-499f-968b-7a7fcdd83902",
+          "name": "국가대표로지스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 3,
+          "trials": 24
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 3,
+          "trials": 24
+        }
+      ],
+      "rawPlatformCount": 3,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 51.7,
+      "selectedAvgOverlapPct": 4,
+      "overlapDeltaPct": -47.7,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-small-moving+logistics-moving-transactional-packing-moving": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-small-moving",
+        "logistics-moving-transactional-packing-moving"
+      ],
+      "rawCards": [
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 19,
+          "trials": 48
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 17,
+          "trials": 48
+        },
+        {
+          "id": "bc5f95d7-6010-4d25-9353-f79cc9efd0ce",
+          "name": "숨고",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 15,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 19,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 10,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 3,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 51.7,
+      "selectedAvgOverlapPct": 61,
+      "overlapDeltaPct": 9.3,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-small-moving+logistics-moving-best-packing-moving": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-small-moving",
+        "logistics-moving-best-packing-moving"
+      ],
+      "rawCards": [
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 16,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 15,
+          "trials": 48
+        },
+        {
+          "id": "bc5f95d7-6010-4d25-9353-f79cc9efd0ce",
+          "name": "숨고",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 14,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 16,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 15,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 2,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 57.7,
+      "selectedAvgOverlapPct": 75.2,
+      "overlapDeltaPct": 17.5,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-small-moving+moving-companies-trusted-ko": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-small-moving",
+        "moving-companies-trusted-ko"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 19,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 18,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 15,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 19,
+          "trials": 48
+        },
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 15,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 18,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 92,
+      "selectedAvgOverlapPct": 61,
+      "overlapDeltaPct": -31,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-small-moving+logistics-moving-best-storage-moving": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-small-moving",
+        "logistics-moving-best-storage-moving"
+      ],
+      "rawCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 14,
+          "trials": 48
+        },
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 14,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 14,
+          "trials": 48
+        },
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 14,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 1,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 61,
+      "selectedAvgOverlapPct": 33.3,
+      "overlapDeltaPct": -27.7,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-small-moving+moving-services-long-distance-moves-ko": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-small-moving",
+        "moving-services-long-distance-moves-ko"
+      ],
+      "rawCards": [
+        {
+          "id": "bc5f95d7-6010-4d25-9353-f79cc9efd0ce",
+          "name": "숨고",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 16,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 14,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 13,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "bc5f95d7-6010-4d25-9353-f79cc9efd0ce",
+          "name": "숨고",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 16,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 14,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 13,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 1,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 58.3,
+      "selectedAvgOverlapPct": 58.3,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-transactional-small-moving+logistics-moving-best-packing-moving-3": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-small-moving",
+        "logistics-moving-best-packing-moving-3"
+      ],
+      "rawCards": [
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 19,
+          "trials": 48
+        },
+        {
+          "id": "bc5f95d7-6010-4d25-9353-f79cc9efd0ce",
+          "name": "숨고",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 18,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 16,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 19,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 16,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 13,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 2,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 50.7,
+      "selectedAvgOverlapPct": 61,
+      "overlapDeltaPct": 10.3,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-packing-moving": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-packing-moving"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 10,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 8,
+          "trials": 24
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 8,
+          "trials": 24
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 10,
+          "trials": 24
+        },
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 7,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 8,
+          "trials": 24
+        }
+      ],
+      "rawPlatformCount": 1,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 75.2,
+      "selectedAvgOverlapPct": 61,
+      "overlapDeltaPct": -14.2,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-packing-moving+logistics-moving-best-packing-moving": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-packing-moving",
+        "logistics-moving-best-packing-moving"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 18,
+          "trials": 48
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 15,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 15,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 18,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 1,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 75.2,
+      "selectedAvgOverlapPct": 75.2,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-transactional-packing-moving+moving-companies-trusted-ko": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-packing-moving",
+        "moving-companies-trusted-ko"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 17,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 14,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 92,
+      "selectedAvgOverlapPct": 75.2,
+      "overlapDeltaPct": -16.8,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-packing-moving+logistics-moving-best-storage-moving": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-packing-moving",
+        "logistics-moving-best-storage-moving"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 20,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 20,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 20,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 20,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 0,
+      "rawAvgOverlapPct": 60,
+      "selectedAvgOverlapPct": 60,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-transactional-packing-moving+moving-services-long-distance-moves-ko": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-packing-moving",
+        "moving-services-long-distance-moves-ko"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 21,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 20,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 21,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 20,
+          "trials": 48
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 10,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 92,
+      "selectedAvgOverlapPct": 75.2,
+      "overlapDeltaPct": -16.8,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-packing-moving+logistics-moving-best-packing-moving-3": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-packing-moving",
+        "logistics-moving-best-packing-moving-3"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 19,
+          "trials": 48
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 15,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 14,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 19,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 1,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 75.2,
+      "selectedAvgOverlapPct": 61,
+      "overlapDeltaPct": -14.2,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-best-packing-moving": {
+      "conditionSlugs": [
+        "logistics-moving-best-packing-moving"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 13,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 10,
+          "trials": 24
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 7,
+          "trials": 24
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 13,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 10,
+          "trials": 24
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 7,
+          "trials": 24
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 92,
+      "selectedAvgOverlapPct": 75.2,
+      "overlapDeltaPct": -16.8,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-best-packing-moving+moving-companies-trusted-ko": {
+      "conditionSlugs": [
+        "logistics-moving-best-packing-moving",
+        "moving-companies-trusted-ko"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 30,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 26,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 19,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 30,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 26,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 19,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 0,
+      "rawAvgOverlapPct": 92,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-best-packing-moving+logistics-moving-best-storage-moving": {
+      "conditionSlugs": [
+        "logistics-moving-best-packing-moving",
+        "logistics-moving-best-storage-moving"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 22,
+          "trials": 48
+        },
+        {
+          "id": "a78d2417-b765-4108-ae13-5ff0fe55f04f",
+          "name": "스테이박스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 22,
+          "trials": 48
+        },
+        {
+          "id": "a78d2417-b765-4108-ae13-5ff0fe55f04f",
+          "name": "스테이박스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 0,
+      "rawAvgOverlapPct": 53.5,
+      "selectedAvgOverlapPct": 53.5,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-best-packing-moving+moving-services-long-distance-moves-ko": {
+      "conditionSlugs": [
+        "logistics-moving-best-packing-moving",
+        "moving-services-long-distance-moves-ko"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 22,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 13,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 22,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 13,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 0,
+      "rawAvgOverlapPct": 92,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-best-packing-moving+logistics-moving-best-packing-moving-3": {
+      "conditionSlugs": [
+        "logistics-moving-best-packing-moving",
+        "logistics-moving-best-packing-moving-3"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 21,
+          "trials": 48
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 14,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 21,
+          "trials": 48
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 14,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 1,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 75.2,
+      "selectedAvgOverlapPct": 75.2,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "moving-companies-trusted-ko": {
+      "conditionSlugs": [
+        "moving-companies-trusted-ko"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 17,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 16,
+          "trials": 24
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 24
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 17,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 16,
+          "trials": 24
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 24
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 0,
+      "rawAvgOverlapPct": 92,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "moving-companies-trusted-ko+logistics-moving-best-storage-moving": {
+      "conditionSlugs": [
+        "moving-companies-trusted-ko",
+        "logistics-moving-best-storage-moving"
+      ],
+      "rawCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 28,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 15,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 28,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 0,
+      "rawAvgOverlapPct": 92,
+      "selectedAvgOverlapPct": 60,
+      "overlapDeltaPct": -32,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "moving-companies-trusted-ko+moving-services-long-distance-moves-ko": {
+      "conditionSlugs": [
+        "moving-companies-trusted-ko",
+        "moving-services-long-distance-moves-ko"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 28,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 28,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 18,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 28,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 28,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 18,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 0,
+      "rawAvgOverlapPct": 92,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "moving-companies-trusted-ko+logistics-moving-best-packing-moving-3": {
+      "conditionSlugs": [
+        "moving-companies-trusted-ko",
+        "logistics-moving-best-packing-moving-3"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 31,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 14,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 31,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 13,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 92,
+      "selectedAvgOverlapPct": 75.2,
+      "overlapDeltaPct": -16.8,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-best-storage-moving": {
+      "conditionSlugs": [
+        "logistics-moving-best-storage-moving"
+      ],
+      "rawCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 24
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 24
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 10,
+          "trials": 24
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 24
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 24
+        },
+        {
+          "id": "a78d2417-b765-4108-ae13-5ff0fe55f04f",
+          "name": "스테이박스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 9,
+          "trials": 24
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 0,
+      "rawAvgOverlapPct": 60,
+      "selectedAvgOverlapPct": 51.3,
+      "overlapDeltaPct": -8.7,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-best-storage-moving+moving-services-long-distance-moves-ko": {
+      "conditionSlugs": [
+        "logistics-moving-best-storage-moving",
+        "moving-services-long-distance-moves-ko"
+      ],
+      "rawCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 21,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 21,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 0,
+      "rawAvgOverlapPct": 60,
+      "selectedAvgOverlapPct": 60,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-best-storage-moving+logistics-moving-best-packing-moving-3": {
+      "conditionSlugs": [
+        "logistics-moving-best-storage-moving",
+        "logistics-moving-best-packing-moving-3"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 0,
+      "rawAvgOverlapPct": 60,
+      "selectedAvgOverlapPct": 60,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "moving-services-long-distance-moves-ko": {
+      "conditionSlugs": [
+        "moving-services-long-distance-moves-ko"
+      ],
+      "rawCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 24
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 24
+        },
+        {
+          "id": "4e0c0793-94b3-4134-b755-64fa2780f184",
+          "name": "KGB 포장이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 7,
+          "trials": 24
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 24
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 24
+        },
+        {
+          "id": "4e0c0793-94b3-4134-b755-64fa2780f184",
+          "name": "KGB 포장이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 7,
+          "trials": 24
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 0,
+      "rawAvgOverlapPct": 86.6,
+      "selectedAvgOverlapPct": 86.6,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "moving-services-long-distance-moves-ko+logistics-moving-best-packing-moving-3": {
+      "conditionSlugs": [
+        "moving-services-long-distance-moves-ko",
+        "logistics-moving-best-packing-moving-3"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 25,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "4e0c0793-94b3-4134-b755-64fa2780f184",
+          "name": "KGB 포장이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 10,
+          "trials": 48
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 25,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "bc5f95d7-6010-4d25-9353-f79cc9efd0ce",
+          "name": "숨고",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 10,
+          "trials": 48
+        }
+      ],
+      "rawPlatformCount": 0,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 86.6,
+      "selectedAvgOverlapPct": 58.3,
+      "overlapDeltaPct": -28.3,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-best-packing-moving-3": {
+      "conditionSlugs": [
+        "logistics-moving-best-packing-moving-3"
+      ],
+      "rawCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 14,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 24
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 7,
+          "trials": 24
+        }
+      ],
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 14,
+          "trials": 24
+        },
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "isPlatform": true,
+          "mentions": 7,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 24
+        }
+      ],
+      "rawPlatformCount": 1,
+      "selectedPlatformCount": 1,
+      "rawAvgOverlapPct": 75.2,
+      "selectedAvgOverlapPct": 61,
+      "overlapDeltaPct": -14.2,
+      "sameSet": false,
+      "concentrated": false
+    }
+  },
+  "comparisonsExcludingPlatforms": {
+    "logistics-moving-transactional-small-moving": {
+      "selectedCards": [
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 3,
+          "trials": 24
+        },
+        {
+          "id": "b5becc7e-69de-499f-968b-7a7fcdd83902",
+          "name": "국가대표로지스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 3,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 2,
+          "trials": 24
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 30.7,
+      "overlapDeltaPct": -21,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-small-moving+logistics-moving-transactional-packing-moving": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 10,
+          "trials": 48
+        },
+        {
+          "id": "b5becc7e-69de-499f-968b-7a7fcdd83902",
+          "name": "국가대표로지스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 3,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 29.7,
+      "overlapDeltaPct": -22,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-small-moving+logistics-moving-best-packing-moving": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 15,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 10,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 34.3,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-small-moving+moving-companies-trusted-ko": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 19,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 18,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 15,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-transactional-small-moving+logistics-moving-best-storage-moving": {
+      "selectedCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 14,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 48
+        },
+        {
+          "id": "a78d2417-b765-4108-ae13-5ff0fe55f04f",
+          "name": "스테이박스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 9,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 51.3,
+      "overlapDeltaPct": -9.7,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-small-moving+moving-services-long-distance-moves-ko": {
+      "selectedCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 14,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 13,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 9,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 33.7,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-small-moving+logistics-moving-best-packing-moving-3": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 16,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 13,
+          "trials": 48
+        },
+        {
+          "id": "b5becc7e-69de-499f-968b-7a7fcdd83902",
+          "name": "국가대표로지스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 3,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 29.7,
+      "overlapDeltaPct": -21,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-packing-moving": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 10,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 8,
+          "trials": 24
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 5,
+          "trials": 24
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 16.8,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-packing-moving+logistics-moving-best-packing-moving": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 18,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 16.8,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-transactional-packing-moving+moving-companies-trusted-ko": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 17,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-transactional-packing-moving+logistics-moving-best-storage-moving": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 20,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 20,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 60,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-transactional-packing-moving+moving-services-long-distance-moves-ko": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 21,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 20,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-transactional-packing-moving+logistics-moving-best-packing-moving-3": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 19,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 7,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 16.8,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-best-packing-moving": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 13,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 10,
+          "trials": 24
+        },
+        {
+          "id": "b5658817-cafe-4b04-8a23-fe72f702acd2",
+          "name": "정다운이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 4,
+          "trials": 24
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 46.3,
+      "overlapDeltaPct": -45.7,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-best-packing-moving+moving-companies-trusted-ko": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 30,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 26,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 19,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-best-packing-moving+logistics-moving-best-storage-moving": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 22,
+          "trials": 48
+        },
+        {
+          "id": "a78d2417-b765-4108-ae13-5ff0fe55f04f",
+          "name": "스테이박스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 53.5,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-best-packing-moving+moving-services-long-distance-moves-ko": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 22,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 13,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-best-packing-moving+logistics-moving-best-packing-moving-3": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 21,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 9,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 16.8,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "moving-companies-trusted-ko": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 17,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 16,
+          "trials": 24
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 24
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "moving-companies-trusted-ko+logistics-moving-best-storage-moving": {
+      "selectedCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 28,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 60,
+      "overlapDeltaPct": -32,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "moving-companies-trusted-ko+moving-services-long-distance-moves-ko": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 28,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 28,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 18,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "moving-companies-trusted-ko+logistics-moving-best-packing-moving-3": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 31,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 14,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 92,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-best-storage-moving": {
+      "selectedCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 24
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 24
+        },
+        {
+          "id": "a78d2417-b765-4108-ae13-5ff0fe55f04f",
+          "name": "스테이박스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 9,
+          "trials": 24
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 51.3,
+      "overlapDeltaPct": -8.7,
+      "sameSet": false,
+      "concentrated": false
+    },
+    "logistics-moving-best-storage-moving+moving-services-long-distance-moves-ko": {
+      "selectedCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 21,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 60,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-best-storage-moving+logistics-moving-best-packing-moving-3": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 60,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "moving-services-long-distance-moves-ko": {
+      "selectedCards": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 12,
+          "trials": 24
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 24
+        },
+        {
+          "id": "4e0c0793-94b3-4134-b755-64fa2780f184",
+          "name": "KGB 포장이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 7,
+          "trials": 24
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 86.6,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "moving-services-long-distance-moves-ko+logistics-moving-best-packing-moving-3": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 25,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "4e0c0793-94b3-4134-b755-64fa2780f184",
+          "name": "KGB 포장이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 10,
+          "trials": 48
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 86.6,
+      "overlapDeltaPct": 0,
+      "sameSet": true,
+      "concentrated": true
+    },
+    "logistics-moving-best-packing-moving-3": {
+      "selectedCards": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 14,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 11,
+          "trials": 24
+        },
+        {
+          "id": "4e0c0793-94b3-4134-b755-64fa2780f184",
+          "name": "KGB 포장이사",
+          "kind": "mover",
+          "isPlatform": false,
+          "mentions": 3,
+          "trials": 24
+        }
+      ],
+      "selectedPlatformCount": 0,
+      "selectedAvgOverlapPct": 86.6,
+      "overlapDeltaPct": 11.4,
+      "sameSet": false,
+      "concentrated": false
+    }
+  }
+}

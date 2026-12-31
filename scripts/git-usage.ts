@@ -51,7 +51,7 @@ function reservationId(): string {
 
 export function reserveUsageCommitAndPush(
   usagePath: string,
-  options: { remote?: string; branch?: string } = {},
+  options: { remote?: string; branch?: string; attemptPath?: string } = {},
 ): void {
   const remote = options.remote ?? 'origin';
   const branch = options.branch ?? 'main';
@@ -62,8 +62,10 @@ export function reserveUsageCommitAndPush(
   }
   const repoRoot = rootCheck.stdout.trim();
   const relUsage = toGitPath(repoRoot, usagePath);
+  const files = [relUsage];
+  if (options.attemptPath) files.push(toGitPath(repoRoot, options.attemptPath));
 
-  const staged = tryGit(['add', '--', relUsage], repoRoot);
+  const staged = tryGit(['add', '--', ...files], repoRoot);
   if (!staged.ok) {
     throw new UsageLedgerError('RESERVE_FAILED', `사용량 장부 스테이징에 실패했습니다: ${staged.stderr.trim()}`);
   }
@@ -72,11 +74,11 @@ export function reserveUsageCommitAndPush(
   }
 
   const committed = tryGit(
-    ['-c', `user.name=${BOT_NAME}`, '-c', `user.email=${BOT_EMAIL}`, 'commit', '--only', '-m', `Reserve GenRank weekly usage (${reservationId()})`, '--', relUsage],
+    ['-c', `user.name=${BOT_NAME}`, '-c', `user.email=${BOT_EMAIL}`, 'commit', '--only', '-m', `Reserve GenRank weekly usage (${reservationId()})`, '--', ...files],
     repoRoot,
   );
   if (!committed.ok) {
-    tryGit(['reset', 'HEAD', '--', relUsage], repoRoot);
+    tryGit(['reset', 'HEAD', '--', ...files], repoRoot);
     throw new UsageLedgerError('RESERVE_FAILED', `예약 사용량 커밋에 실패했습니다: ${committed.stderr.trim()}`);
   }
 
@@ -151,6 +153,12 @@ export async function commitRefreshAndPush(options: {
   const files = ['data/usage.json'];
   if (collected && existsSync(join(repoRoot, 'data', 'snapshot.json'))) {
     files.push('data/snapshot.json');
+  }
+  if (collected && runGit(['ls-files', '--cached', '--others', '--exclude-standard', '--', 'data/history/'], repoRoot).trim()) {
+    files.push('data/history/');
+  }
+  for (const file of ['data/weekly-diff.json', 'data/weekly-history.json', 'data/history-backfill-attempt.json']) {
+    if (existsSync(join(repoRoot, file))) files.push(file);
   }
   runGit(['add', '--', ...files], repoRoot);
   if (tryGit(['diff', '--cached', '--quiet', '--', ...files], repoRoot).ok) {

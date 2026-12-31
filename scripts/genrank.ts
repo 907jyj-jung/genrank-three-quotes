@@ -30,7 +30,14 @@ type ClientOptions = {
   now?: () => number;
   sleep?: (milliseconds: number) => Promise<void>;
   cap?: number;
+  maxRetries?: number;
 };
+
+class RequestBlockedError extends Error {
+  constructor(readonly reason: unknown) {
+    super('request blocked before sending');
+  }
+}
 
 function record(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' ? value as Record<string, unknown> : {};
@@ -50,6 +57,7 @@ export function createGenRankClient({
   now = Date.now,
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   cap = WEEKLY_CAP,
+  maxRetries = MAX_RETRIES,
 }: ClientOptions) {
   const limit = Math.min(cap, WEEKLY_CAP);
   let used = 0;
@@ -58,12 +66,17 @@ export function createGenRankClient({
   let requestQueue = Promise.resolve();
   let stopped: GenRankError | undefined;
 
-  async function fetchAtInterval(url: URL, headers: Headers): Promise<Response> {
+  async function fetchAtInterval(url: URL, headers: Headers, beforeSend?: () => void): Promise<Response> {
     let response: Promise<Response> | undefined;
     const start = requestQueue.then(async () => {
       const delay = lastStart + MIN_INTERVAL - now();
       if (delay > 0) await sleep(delay);
       if (stopped) throw stopped;
+      try {
+        beforeSend?.();
+      } catch (error) {
+        throw new RequestBlockedError(error);
+      }
       lastStart = now();
       response = fetchFn(url, {
         headers,
@@ -79,7 +92,7 @@ export function createGenRankClient({
   async function request(
     path: string,
     params: Record<string, string | number> = {},
-    options: { etag?: string } = {},
+    options: { etag?: string; beforeSend?: () => void } = {},
   ): Promise<GenRankResponse> {
     const url = new URL(API + path);
     for (const [key, value] of Object.entries(params)) url.searchParams.set(key, String(value));
@@ -98,8 +111,12 @@ export function createGenRankClient({
       try {
         let response: Response;
         try {
-          response = await fetchAtInterval(url, headers);
+          response = await fetchAtInterval(url, headers, options.beforeSend);
         } catch (error) {
+          if (error instanceof RequestBlockedError) {
+            cost = 0;
+            throw error.reason;
+          }
           if (stopped && error === stopped) {
             cost = 0;
             throw stopped;
@@ -143,7 +160,7 @@ export function createGenRankClient({
         }
 
         const retryable = response.status === 503 || (response.status === 429 && code === 'RATE_LIMITED');
-        if (!retryable || attempt >= MAX_RETRIES) throw new GenRankError(response.status, 'HTTP');
+        if (!retryable || attempt >= maxRetries) throw new GenRankError(response.status, 'HTTP');
         delay = retryDelay(response.headers.get('Retry-After'), now());
       } finally {
         reserved -= estimate;
