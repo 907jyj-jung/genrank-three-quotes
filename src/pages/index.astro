@@ -1,13 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Workspace from '../components/Workspace.astro';
-import { computeLocalOnlyExpressSummary, formatLocalOnlyExpressSummary } from '../lib/box-side';
-import { defaultSelection, homeHeading, homeMeta, snapshot } from '../lib/site-data';
-
-const boxSideEvidence = formatLocalOnlyExpressSummary(computeLocalOnlyExpressSummary(snapshot));
+import { defaultSelection, homeHeading, homeMeta } from '../lib/site-data';
 ---
 <Layout meta={homeMeta} webApplication>
-  {boxSideEvidence && <p class="visually-hidden" aria-hidden="true" data-box-side-evidence>{boxSideEvidence}</p>}
-  <Workspace selection={defaultSelection} heading={homeHeading} introOverlapDefinition
+  <Workspace selection={defaultSelection} heading={homeHeading} introOverlapDefinition showBoxSideEvidence
     description="어떤 이사인지 고르면 겹침이 적은 문의처 세 곳을 골라 드립니다." />
 </Layout>

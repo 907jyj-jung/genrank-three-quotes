@@ -9,8 +9,8 @@ const snapshot = snapshotSchema.parse(data);
 describe('box side', () => {
   it('counts local-only mover families whose names include 익스프레스', () => {
     const summary = computeLocalOnlyExpressSummary(snapshot);
-    expect(summary).toEqual({ localCount: 22, expressCount: 16, percentage: 72.7 });
-    expect(formatLocalOnlyExpressSummary(summary)).toBe("지역에서만 불린 업체 22곳 중 16곳(72.7%)이 '익스프레스'");
+    expect(summary).toEqual({ regionCount: 32, localCount: 22, expressCount: 16, percentage: 72.7 });
+    expect(formatLocalOnlyExpressSummary(summary)).toBe("32개 지역 전체로 보면, 지역에서만 나온 이사업체 22곳 중 16곳(72.7%)이 '익스프레스'");
   });
 
   it('uses Suncheon names and counts from its regional question', () => {
@@ -64,7 +64,7 @@ describe('box side', () => {
     expect(computeBoxSide(example, example.regions[0].slug)).toMatchObject({
       centerNames: ['가나이사'], edgeNames: ['공통 지점', '동네 중개 앱'], localMentions: 8, totalMentions: 18,
     });
-    expect(computeLocalOnlyExpressSummary(example)).toEqual({ localCount: 1, expressCount: 1, percentage: 100 });
+    expect(computeLocalOnlyExpressSummary(example)).toEqual({ regionCount: 2, localCount: 1, expressCount: 1, percentage: 100 });
   });
 
   it('returns no box content without a measured region', () => {

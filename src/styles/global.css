@@ -224,6 +224,7 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
   font-family: var(--display); font-weight: 400;
 }
 .box-side-edge { color: color-mix(in srgb, var(--ink) 80%, var(--kraft)); font-size: 16px; }
+.box-side-evidence { margin-top: var(--sheet-step); color: var(--ink); font-family: var(--body); font-size: 16px; }
 .box-side-center { min-height: 116px; font-size: clamp(30px, 6vw, 40px); line-height: 1.15; }
 .box-side-center span { max-width: 100%; transform: rotate(-2deg); }
 .box-side-center span:nth-child(even) { transform: rotate(1.5deg); }

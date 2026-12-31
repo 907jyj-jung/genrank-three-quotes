@@ -1,7 +1,7 @@
 ---
 import BoxSide from './BoxSide.astro';
 import Comparison from './Comparison.astro';
-import { computeBoxSide } from '../lib/box-side';
+import { computeBoxSide, computeLocalOnlyExpressSummary, formatLocalOnlyExpressSummary } from '../lib/box-side';
 import { buildInsights, computeConditionComposition, computeRawVsSelected } from '../lib/insights';
 import { questionLink, withBase } from '../lib/links';
 import { renderSheets } from '../lib/render-sheets';
@@ -10,9 +10,17 @@ import { snapshot, weeklyDiff } from '../lib/site-data';
 import { OVERLAP_DESCRIPTION, conditionLabel, formatConditionInsight, formatRawComparison, formatRegionInsight, formatWeeklyDiff, weeklyRegionAttributes } from '../lib/v2-ui';
 import { initialState, LARGE_ITEMS, regionGroups, type Selection } from '../lib/workspace';
 
-interface Props { heading: string; description: string; selection: Selection; preset?: boolean; introOverlapDefinition?: boolean }
-const { heading, description, selection, preset = false, introOverlapDefinition = false } = Astro.props;
+interface Props {
+  heading: string;
+  description: string;
+  selection: Selection;
+  preset?: boolean;
+  introOverlapDefinition?: boolean;
+  showBoxSideEvidence?: boolean;
+}
+const { heading, description, selection, preset = false, introOverlapDefinition = false, showBoxSideEvidence = false } = Astro.props;
 const boxSide = computeBoxSide(snapshot, selection.regionSlug);
+const boxSideEvidence = showBoxSideEvidence ? formatLocalOnlyExpressSummary(computeLocalOnlyExpressSummary(snapshot)) : null;
 const state = initialState(selection, selectQuotes(snapshot, selection).cards);
 const insights = buildInsights(snapshot);
 const composition = selection.conditionSlugs.length === 1 ? insights.conditions[selection.conditionSlugs[0]] : undefined;
@@ -141,7 +149,7 @@ const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 
           <a class="button primary" href="#request">이 세 곳으로 요청서 쓰기</a>
         </div>
       </section>
-      <BoxSide side={boxSide} />
+      <BoxSide side={boxSide} evidence={boxSideEvidence} />
     </div>
   </div>
   <section id="request" class="sheet workflow" aria-labelledby="request-heading" tabindex="-1">

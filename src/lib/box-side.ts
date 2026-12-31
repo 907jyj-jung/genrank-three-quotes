@@ -68,10 +68,15 @@ export function computeLocalOnlyExpressSummary(snapshot: Snapshot) {
   }
   const localCount = local.size;
   const expressCount = express.size;
-  return { localCount, expressCount, percentage: localCount ? Math.round(expressCount * 1000 / localCount) / 10 : null };
+  return {
+    regionCount: snapshot.regions.length,
+    localCount,
+    expressCount,
+    percentage: localCount ? Math.round(expressCount * 1000 / localCount) / 10 : null,
+  };
 }
 
-export function formatLocalOnlyExpressSummary({ localCount, expressCount, percentage }: ReturnType<typeof computeLocalOnlyExpressSummary>) {
+export function formatLocalOnlyExpressSummary({ regionCount, localCount, expressCount, percentage }: ReturnType<typeof computeLocalOnlyExpressSummary>) {
   return percentage === null ? null
-    : `지역에서만 불린 업체 ${localCount}곳 중 ${expressCount}곳(${percentage.toFixed(1)}%)이 '익스프레스'`;
+    : `${regionCount}개 지역 전체로 보면, 지역에서만 나온 이사업체 ${localCount}곳 중 ${expressCount}곳(${percentage.toFixed(1)}%)이 '익스프레스'`;
 }
