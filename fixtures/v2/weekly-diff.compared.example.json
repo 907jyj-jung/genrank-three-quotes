@@ -1,0 +1,3039 @@
+{
+  "schemaVersion": 1,
+  "status": "compared",
+  "currentWeek": "2026-12-27",
+  "previousWeek": "2026-12-20",
+  "nextRefreshDate": "2027-01-05",
+  "emptyReason": null,
+  "byCondition": {
+    "logistics-moving-transactional-small-moving": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-small-moving"
+      ],
+      "added": [
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "previousMentions": null,
+          "currentMentions": 3,
+          "trials": 24
+        }
+      ],
+      "removed": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 2,
+          "currentMentions": null,
+          "trials": 24
+        }
+      ],
+      "kept": [
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "previousMentions": 12,
+          "currentMentions": 12,
+          "trials": 24
+        },
+        {
+          "id": "b5becc7e-69de-499f-968b-7a7fcdd83902",
+          "name": "국가대표로지스",
+          "kind": "mover",
+          "previousMentions": 3,
+          "currentMentions": 3,
+          "trials": 24
+        }
+      ],
+      "previousPlatformPct": 86.9,
+      "currentPlatformPct": 83.6,
+      "platformPctDelta": -3.3,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 12,
+              "currentMentions": 12,
+              "trials": 24
+            },
+            {
+              "id": "b5becc7e-69de-499f-968b-7a7fcdd83902",
+              "name": "국가대표로지스",
+              "kind": "mover",
+              "previousMentions": 3,
+              "currentMentions": 3,
+              "trials": 24
+            },
+            {
+              "id": "21841db2-cb59-409d-81f6-c2343d4287b1",
+              "name": "로젠이사 507팀",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 12,
+              "currentMentions": 12,
+              "trials": 24
+            },
+            {
+              "id": "b5becc7e-69de-499f-968b-7a7fcdd83902",
+              "name": "국가대표로지스",
+              "kind": "mover",
+              "previousMentions": 3,
+              "currentMentions": 3,
+              "trials": 24
+            },
+            {
+              "id": "bb2bad69-2c48-4e2c-b870-6c8689d8d1b5",
+              "name": "영구이사",
+              "kind": "mover",
+              "previousMentions": 4,
+              "currentMentions": 4,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-transactional-small-moving+logistics-moving-transactional-packing-moving": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-small-moving",
+        "logistics-moving-transactional-packing-moving"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "previousMentions": 18,
+          "currentMentions": 19,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 11,
+          "currentMentions": 12,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 9,
+          "currentMentions": 10,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 73,
+      "currentPlatformPct": 72.6,
+      "platformPctDelta": -0.4,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 18,
+              "currentMentions": 19,
+              "trials": 48
+            },
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 11,
+              "currentMentions": 12,
+              "trials": 48
+            },
+            {
+              "id": "21841db2-cb59-409d-81f6-c2343d4287b1",
+              "name": "로젠이사 507팀",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 18,
+              "currentMentions": 19,
+              "trials": 48
+            },
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 11,
+              "currentMentions": 12,
+              "trials": 48
+            },
+            {
+              "id": "dc56ed4a-edc6-4551-a8fb-fcbc41a0b2a0",
+              "name": "KGB 부산북구남부점",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-transactional-small-moving+logistics-moving-best-packing-moving": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-small-moving",
+        "logistics-moving-best-packing-moving"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "previousMentions": 15,
+          "currentMentions": 16,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 14,
+          "currentMentions": 15,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 11,
+          "currentMentions": 12,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 59.7,
+      "currentPlatformPct": 60.6,
+      "platformPctDelta": 0.9,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+              "name": "미소.kr",
+              "kind": "platform",
+              "previousMentions": 15,
+              "currentMentions": 16,
+              "trials": 48
+            },
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 14,
+              "currentMentions": 15,
+              "trials": 48
+            },
+            {
+              "id": "21841db2-cb59-409d-81f6-c2343d4287b1",
+              "name": "로젠이사 507팀",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+              "name": "미소.kr",
+              "kind": "platform",
+              "previousMentions": 15,
+              "currentMentions": 16,
+              "trials": 48
+            },
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 14,
+              "currentMentions": 15,
+              "trials": 48
+            },
+            {
+              "id": "dc56ed4a-edc6-4551-a8fb-fcbc41a0b2a0",
+              "name": "KGB 부산북구남부점",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-transactional-small-moving+moving-companies-trusted-ko": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-small-moving",
+        "moving-companies-trusted-ko"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 18,
+          "currentMentions": 19,
+          "trials": 48
+        },
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "previousMentions": 14,
+          "currentMentions": 15,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 17,
+          "currentMentions": 18,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 50.4,
+      "currentPlatformPct": 52.2,
+      "platformPctDelta": 1.8,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 18,
+              "currentMentions": 19,
+              "trials": 48
+            },
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 14,
+              "currentMentions": 15,
+              "trials": 48
+            },
+            {
+              "id": "21841db2-cb59-409d-81f6-c2343d4287b1",
+              "name": "로젠이사 507팀",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 18,
+              "currentMentions": 19,
+              "trials": 48
+            },
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 14,
+              "currentMentions": 15,
+              "trials": 48
+            },
+            {
+              "id": "dc56ed4a-edc6-4551-a8fb-fcbc41a0b2a0",
+              "name": "KGB 부산북구남부점",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-transactional-small-moving+logistics-moving-best-storage-moving": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-small-moving",
+        "logistics-moving-best-storage-moving"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 13,
+          "currentMentions": 14,
+          "trials": 48
+        },
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "previousMentions": 13,
+          "currentMentions": 14,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "previousMentions": 11,
+          "currentMentions": 11,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 51.3,
+      "currentPlatformPct": 53.1,
+      "platformPctDelta": 1.8,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 13,
+              "currentMentions": 14,
+              "trials": 48
+            },
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 13,
+              "currentMentions": 14,
+              "trials": 48
+            },
+            {
+              "id": "21841db2-cb59-409d-81f6-c2343d4287b1",
+              "name": "로젠이사 507팀",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 13,
+              "currentMentions": 14,
+              "trials": 48
+            },
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 13,
+              "currentMentions": 14,
+              "trials": 48
+            },
+            {
+              "id": "bb2bad69-2c48-4e2c-b870-6c8689d8d1b5",
+              "name": "영구이사",
+              "kind": "mover",
+              "previousMentions": 4,
+              "currentMentions": 4,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-transactional-small-moving+moving-services-long-distance-moves-ko": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-small-moving",
+        "moving-services-long-distance-moves-ko"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "bc5f95d7-6010-4d25-9353-f79cc9efd0ce",
+          "name": "숨고",
+          "kind": "platform",
+          "previousMentions": 15,
+          "currentMentions": 16,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 13,
+          "currentMentions": 14,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 12,
+          "currentMentions": 13,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 56.7,
+      "currentPlatformPct": 58.1,
+      "platformPctDelta": 1.4,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "bc5f95d7-6010-4d25-9353-f79cc9efd0ce",
+              "name": "숨고",
+              "kind": "platform",
+              "previousMentions": 15,
+              "currentMentions": 16,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 13,
+              "currentMentions": 14,
+              "trials": 48
+            },
+            {
+              "id": "21841db2-cb59-409d-81f6-c2343d4287b1",
+              "name": "로젠이사 507팀",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "bc5f95d7-6010-4d25-9353-f79cc9efd0ce",
+              "name": "숨고",
+              "kind": "platform",
+              "previousMentions": 15,
+              "currentMentions": 16,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 13,
+              "currentMentions": 14,
+              "trials": 48
+            },
+            {
+              "id": "bb2bad69-2c48-4e2c-b870-6c8689d8d1b5",
+              "name": "영구이사",
+              "kind": "mover",
+              "previousMentions": 4,
+              "currentMentions": 4,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-transactional-small-moving+logistics-moving-best-packing-moving-3": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-small-moving",
+        "logistics-moving-best-packing-moving-3"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "previousMentions": 18,
+          "currentMentions": 19,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 15,
+          "currentMentions": 16,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 12,
+          "currentMentions": 13,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 66.1,
+      "currentPlatformPct": 66.4,
+      "platformPctDelta": 0.3,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 18,
+              "currentMentions": 19,
+              "trials": 48
+            },
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 15,
+              "currentMentions": 16,
+              "trials": 48
+            },
+            {
+              "id": "21841db2-cb59-409d-81f6-c2343d4287b1",
+              "name": "로젠이사 507팀",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 18,
+              "currentMentions": 19,
+              "trials": 48
+            },
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 15,
+              "currentMentions": 16,
+              "trials": 48
+            },
+            {
+              "id": "dc56ed4a-edc6-4551-a8fb-fcbc41a0b2a0",
+              "name": "KGB 부산북구남부점",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-transactional-packing-moving": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-packing-moving"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 10,
+          "currentMentions": 10,
+          "trials": 24
+        },
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "previousMentions": 7,
+          "currentMentions": 7,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 8,
+          "currentMentions": 8,
+          "trials": 24
+        }
+      ],
+      "previousPlatformPct": 63.5,
+      "currentPlatformPct": 63.5,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 10,
+              "currentMentions": 10,
+              "trials": 24
+            },
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            },
+            {
+              "id": "21841db2-cb59-409d-81f6-c2343d4287b1",
+              "name": "로젠이사 507팀",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 10,
+              "currentMentions": 10,
+              "trials": 24
+            },
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            },
+            {
+              "id": "dc56ed4a-edc6-4551-a8fb-fcbc41a0b2a0",
+              "name": "KGB 부산북구남부점",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-transactional-packing-moving+logistics-moving-best-packing-moving": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-packing-moving",
+        "logistics-moving-best-packing-moving"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 23,
+          "currentMentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "previousMentions": 15,
+          "currentMentions": 15,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 18,
+          "currentMentions": 18,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 52.9,
+      "currentPlatformPct": 52.9,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 23,
+              "currentMentions": 23,
+              "trials": 48
+            },
+            {
+              "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+              "name": "미소.kr",
+              "kind": "platform",
+              "previousMentions": 15,
+              "currentMentions": 15,
+              "trials": 48
+            },
+            {
+              "id": "21841db2-cb59-409d-81f6-c2343d4287b1",
+              "name": "로젠이사 507팀",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 23,
+              "currentMentions": 23,
+              "trials": 48
+            },
+            {
+              "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+              "name": "미소.kr",
+              "kind": "platform",
+              "previousMentions": 15,
+              "currentMentions": 15,
+              "trials": 48
+            },
+            {
+              "id": "dc56ed4a-edc6-4551-a8fb-fcbc41a0b2a0",
+              "name": "KGB 부산북구남부점",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-transactional-packing-moving+moving-companies-trusted-ko": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-packing-moving",
+        "moving-companies-trusted-ko"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 27,
+          "currentMentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 24,
+          "currentMentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "previousMentions": 14,
+          "currentMentions": 14,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 44.9,
+      "currentPlatformPct": 44.9,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 27,
+              "currentMentions": 27,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 24,
+              "currentMentions": 24,
+              "trials": 48
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 27,
+              "currentMentions": 27,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 24,
+              "currentMentions": 24,
+              "trials": 48
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-transactional-packing-moving+logistics-moving-best-storage-moving": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-packing-moving",
+        "logistics-moving-best-storage-moving"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 20,
+          "currentMentions": 20,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 20,
+          "currentMentions": 20,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "previousMentions": 11,
+          "currentMentions": 11,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 45.4,
+      "currentPlatformPct": 45.4,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 20,
+              "currentMentions": 20,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 20,
+              "currentMentions": 20,
+              "trials": 48
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 20,
+              "currentMentions": 20,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 20,
+              "currentMentions": 20,
+              "trials": 48
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-transactional-packing-moving+moving-services-long-distance-moves-ko": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-packing-moving",
+        "moving-services-long-distance-moves-ko"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 21,
+          "currentMentions": 21,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 20,
+          "currentMentions": 20,
+          "trials": 48
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "previousMentions": 10,
+          "currentMentions": 10,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 49.2,
+      "currentPlatformPct": 49.2,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 21,
+              "currentMentions": 21,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 20,
+              "currentMentions": 20,
+              "trials": 48
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 21,
+              "currentMentions": 21,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 20,
+              "currentMentions": 20,
+              "trials": 48
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-transactional-packing-moving+logistics-moving-best-packing-moving-3": {
+      "conditionSlugs": [
+        "logistics-moving-transactional-packing-moving",
+        "logistics-moving-best-packing-moving-3"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 24,
+          "currentMentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "previousMentions": 14,
+          "currentMentions": 14,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 19,
+          "currentMentions": 19,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 57.2,
+      "currentPlatformPct": 57.2,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 24,
+              "currentMentions": 24,
+              "trials": 48
+            },
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 14,
+              "currentMentions": 14,
+              "trials": 48
+            },
+            {
+              "id": "21841db2-cb59-409d-81f6-c2343d4287b1",
+              "name": "로젠이사 507팀",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 24,
+              "currentMentions": 24,
+              "trials": 48
+            },
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 14,
+              "currentMentions": 14,
+              "trials": 48
+            },
+            {
+              "id": "dc56ed4a-edc6-4551-a8fb-fcbc41a0b2a0",
+              "name": "KGB 부산북구남부점",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-best-packing-moving": {
+      "conditionSlugs": [
+        "logistics-moving-best-packing-moving"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 13,
+          "currentMentions": 13,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 10,
+          "currentMentions": 10,
+          "trials": 24
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "previousMentions": 7,
+          "currentMentions": 7,
+          "trials": 24
+        }
+      ],
+      "previousPlatformPct": 43.2,
+      "currentPlatformPct": 43.2,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 13,
+              "currentMentions": 13,
+              "trials": 24
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 10,
+              "currentMentions": 10,
+              "trials": 24
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 13,
+              "currentMentions": 13,
+              "trials": 24
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 10,
+              "currentMentions": 10,
+              "trials": 24
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-best-packing-moving+moving-companies-trusted-ko": {
+      "conditionSlugs": [
+        "logistics-moving-best-packing-moving",
+        "moving-companies-trusted-ko"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 30,
+          "currentMentions": 30,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 26,
+          "currentMentions": 26,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "previousMentions": 19,
+          "currentMentions": 19,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 35.1,
+      "currentPlatformPct": 35.1,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 30,
+              "currentMentions": 30,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 26,
+              "currentMentions": 26,
+              "trials": 48
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 30,
+              "currentMentions": 30,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 26,
+              "currentMentions": 26,
+              "trials": 48
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-best-packing-moving+logistics-moving-best-storage-moving": {
+      "conditionSlugs": [
+        "logistics-moving-best-packing-moving",
+        "logistics-moving-best-storage-moving"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 23,
+          "currentMentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 22,
+          "currentMentions": 22,
+          "trials": 48
+        },
+        {
+          "id": "a78d2417-b765-4108-ae13-5ff0fe55f04f",
+          "name": "스테이박스",
+          "kind": "mover",
+          "previousMentions": 12,
+          "currentMentions": 12,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 35.1,
+      "currentPlatformPct": 35.1,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 23,
+              "currentMentions": 23,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 22,
+              "currentMentions": 22,
+              "trials": 48
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 23,
+              "currentMentions": 23,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 22,
+              "currentMentions": 22,
+              "trials": 48
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-best-packing-moving+moving-services-long-distance-moves-ko": {
+      "conditionSlugs": [
+        "logistics-moving-best-packing-moving",
+        "moving-services-long-distance-moves-ko"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 24,
+          "currentMentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 22,
+          "currentMentions": 22,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "previousMentions": 13,
+          "currentMentions": 13,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 38,
+      "currentPlatformPct": 38,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 24,
+              "currentMentions": 24,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 22,
+              "currentMentions": 22,
+              "trials": 48
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 24,
+              "currentMentions": 24,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 22,
+              "currentMentions": 22,
+              "trials": 48
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-best-packing-moving+logistics-moving-best-packing-moving-3": {
+      "conditionSlugs": [
+        "logistics-moving-best-packing-moving",
+        "logistics-moving-best-packing-moving-3"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 27,
+          "currentMentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 21,
+          "currentMentions": 21,
+          "trials": 48
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "previousMentions": 14,
+          "currentMentions": 14,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 46.2,
+      "currentPlatformPct": 46.2,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 27,
+              "currentMentions": 27,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 21,
+              "currentMentions": 21,
+              "trials": 48
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 27,
+              "currentMentions": 27,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 21,
+              "currentMentions": 21,
+              "trials": 48
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "moving-companies-trusted-ko": {
+      "conditionSlugs": [
+        "moving-companies-trusted-ko"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 17,
+          "currentMentions": 17,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 16,
+          "currentMentions": 16,
+          "trials": 24
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "previousMentions": 12,
+          "currentMentions": 12,
+          "trials": 24
+        }
+      ],
+      "previousPlatformPct": 26,
+      "currentPlatformPct": 26,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 17,
+              "currentMentions": 17,
+              "trials": 24
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 16,
+              "currentMentions": 16,
+              "trials": 24
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 17,
+              "currentMentions": 17,
+              "trials": 24
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 16,
+              "currentMentions": 16,
+              "trials": 24
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "moving-companies-trusted-ko+logistics-moving-best-storage-moving": {
+      "conditionSlugs": [
+        "moving-companies-trusted-ko",
+        "logistics-moving-best-storage-moving"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 28,
+          "currentMentions": 28,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 27,
+          "currentMentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "previousMentions": 11,
+          "currentMentions": 11,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 25.7,
+      "currentPlatformPct": 25.7,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 28,
+              "currentMentions": 28,
+              "trials": 48
+            },
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 27,
+              "currentMentions": 27,
+              "trials": 48
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 28,
+              "currentMentions": 28,
+              "trials": 48
+            },
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 27,
+              "currentMentions": 27,
+              "trials": 48
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "moving-companies-trusted-ko+moving-services-long-distance-moves-ko": {
+      "conditionSlugs": [
+        "moving-companies-trusted-ko",
+        "moving-services-long-distance-moves-ko"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 28,
+          "currentMentions": 28,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 28,
+          "currentMentions": 28,
+          "trials": 48
+        },
+        {
+          "id": "0f2f99cf-24a2-4cb7-b28e-ff55d9f8b465",
+          "name": "로젠 이사",
+          "kind": "mover",
+          "previousMentions": 18,
+          "currentMentions": 18,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 27.9,
+      "currentPlatformPct": 27.9,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 28,
+              "currentMentions": 28,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 28,
+              "currentMentions": 28,
+              "trials": 48
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 28,
+              "currentMentions": 28,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 28,
+              "currentMentions": 28,
+              "trials": 48
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "moving-companies-trusted-ko+logistics-moving-best-packing-moving-3": {
+      "conditionSlugs": [
+        "moving-companies-trusted-ko",
+        "logistics-moving-best-packing-moving-3"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 31,
+          "currentMentions": 31,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 27,
+          "currentMentions": 27,
+          "trials": 48
+        },
+        {
+          "id": "a0f50370-db85-433b-ba63-3fb5b5326953",
+          "name": "미소.kr",
+          "kind": "platform",
+          "previousMentions": 13,
+          "currentMentions": 13,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 37.2,
+      "currentPlatformPct": 37.2,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 31,
+              "currentMentions": 31,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 27,
+              "currentMentions": 27,
+              "trials": 48
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 31,
+              "currentMentions": 31,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 27,
+              "currentMentions": 27,
+              "trials": 48
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-best-storage-moving": {
+      "conditionSlugs": [
+        "logistics-moving-best-storage-moving"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 12,
+          "currentMentions": 12,
+          "trials": 24
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "previousMentions": 11,
+          "currentMentions": 11,
+          "trials": 24
+        },
+        {
+          "id": "a78d2417-b765-4108-ae13-5ff0fe55f04f",
+          "name": "스테이박스",
+          "kind": "mover",
+          "previousMentions": 9,
+          "currentMentions": 9,
+          "trials": 24
+        }
+      ],
+      "previousPlatformPct": 25.4,
+      "currentPlatformPct": 25.4,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 12,
+              "currentMentions": 12,
+              "trials": 24
+            },
+            {
+              "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+              "name": "오이사 (OH24)",
+              "kind": "mover",
+              "previousMentions": 11,
+              "currentMentions": 11,
+              "trials": 24
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 12,
+              "currentMentions": 12,
+              "trials": 24
+            },
+            {
+              "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+              "name": "오이사 (OH24)",
+              "kind": "mover",
+              "previousMentions": 11,
+              "currentMentions": 11,
+              "trials": 24
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-best-storage-moving+moving-services-long-distance-moves-ko": {
+      "conditionSlugs": [
+        "logistics-moving-best-storage-moving",
+        "moving-services-long-distance-moves-ko"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 24,
+          "currentMentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 21,
+          "currentMentions": 21,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "previousMentions": 11,
+          "currentMentions": 11,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 27.6,
+      "currentPlatformPct": 27.6,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 24,
+              "currentMentions": 24,
+              "trials": 48
+            },
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 21,
+              "currentMentions": 21,
+              "trials": 48
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 24,
+              "currentMentions": 24,
+              "trials": 48
+            },
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 21,
+              "currentMentions": 21,
+              "trials": 48
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-best-storage-moving+logistics-moving-best-packing-moving-3": {
+      "conditionSlugs": [
+        "logistics-moving-best-storage-moving",
+        "logistics-moving-best-packing-moving-3"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 24,
+          "currentMentions": 24,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 23,
+          "currentMentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "281ddb01-3e68-401a-a47a-9522cbe1756d",
+          "name": "오이사 (OH24)",
+          "kind": "mover",
+          "previousMentions": 11,
+          "currentMentions": 11,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 37.4,
+      "currentPlatformPct": 37.4,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 24,
+              "currentMentions": 24,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 23,
+              "currentMentions": 23,
+              "trials": 48
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 24,
+              "currentMentions": 24,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 23,
+              "currentMentions": 23,
+              "trials": 48
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "moving-services-long-distance-moves-ko": {
+      "conditionSlugs": [
+        "moving-services-long-distance-moves-ko"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 12,
+          "currentMentions": 12,
+          "trials": 24
+        },
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 11,
+          "currentMentions": 11,
+          "trials": 24
+        },
+        {
+          "id": "4e0c0793-94b3-4134-b755-64fa2780f184",
+          "name": "KGB 포장이사",
+          "kind": "mover",
+          "previousMentions": 7,
+          "currentMentions": 7,
+          "trials": 24
+        }
+      ],
+      "previousPlatformPct": 30.4,
+      "currentPlatformPct": 30.4,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 12,
+              "currentMentions": 12,
+              "trials": 24
+            },
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 11,
+              "currentMentions": 11,
+              "trials": 24
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 12,
+              "currentMentions": 12,
+              "trials": 24
+            },
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 11,
+              "currentMentions": 11,
+              "trials": 24
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "moving-services-long-distance-moves-ko+logistics-moving-best-packing-moving-3": {
+      "conditionSlugs": [
+        "moving-services-long-distance-moves-ko",
+        "logistics-moving-best-packing-moving-3"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 25,
+          "currentMentions": 25,
+          "trials": 48
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 23,
+          "currentMentions": 23,
+          "trials": 48
+        },
+        {
+          "id": "bc5f95d7-6010-4d25-9353-f79cc9efd0ce",
+          "name": "숨고",
+          "kind": "platform",
+          "previousMentions": 10,
+          "currentMentions": 10,
+          "trials": 48
+        }
+      ],
+      "previousPlatformPct": 40.8,
+      "currentPlatformPct": 40.8,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 25,
+              "currentMentions": 25,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 23,
+              "currentMentions": 23,
+              "trials": 48
+            },
+            {
+              "id": "d05c0776-c002-407f-9915-bda72df1303d",
+              "name": "다이사",
+              "kind": "platform",
+              "previousMentions": 6,
+              "currentMentions": 6,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 25,
+              "currentMentions": 25,
+              "trials": 48
+            },
+            {
+              "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+              "name": "통인 익스프레스",
+              "kind": "mover",
+              "previousMentions": 23,
+              "currentMentions": 23,
+              "trials": 48
+            },
+            {
+              "id": "b3f669f0-e1e6-444f-bb41-3a19fc398bed",
+              "name": "아정당 이사",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    },
+    "logistics-moving-best-packing-moving-3": {
+      "conditionSlugs": [
+        "logistics-moving-best-packing-moving-3"
+      ],
+      "added": [],
+      "removed": [],
+      "kept": [
+        {
+          "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+          "name": "영구크린",
+          "kind": "mover",
+          "previousMentions": 14,
+          "currentMentions": 14,
+          "trials": 24
+        },
+        {
+          "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+          "name": "짐싸",
+          "kind": "platform",
+          "previousMentions": 7,
+          "currentMentions": 7,
+          "trials": 24
+        },
+        {
+          "id": "9c89c317-fc1b-4e58-9c8a-9604a1e079c2",
+          "name": "통인 익스프레스",
+          "kind": "mover",
+          "previousMentions": 11,
+          "currentMentions": 11,
+          "trials": 24
+        }
+      ],
+      "previousPlatformPct": 50,
+      "currentPlatformPct": 50,
+      "platformPctDelta": 0,
+      "mentionSetChurnPct": 0,
+      "byRegion": {
+        "gangneung": {
+          "regionSlug": "gangneung",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 14,
+              "currentMentions": 14,
+              "trials": 24
+            },
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            },
+            {
+              "id": "21841db2-cb59-409d-81f6-c2343d4287b1",
+              "name": "로젠이사 507팀",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 93.5,
+          "currentPlatformPct": 93.5,
+          "platformPctDelta": 0
+        },
+        "busan": {
+          "regionSlug": "busan",
+          "added": [],
+          "removed": [],
+          "kept": [
+            {
+              "id": "506bfa4e-f0f7-4fd1-ab72-0cce3b40c3a2",
+              "name": "영구크린",
+              "kind": "mover",
+              "previousMentions": 14,
+              "currentMentions": 14,
+              "trials": 24
+            },
+            {
+              "id": "b2454b4c-dfdc-4c06-9c5b-a3b27af1b7e4",
+              "name": "짐싸",
+              "kind": "platform",
+              "previousMentions": 7,
+              "currentMentions": 7,
+              "trials": 24
+            },
+            {
+              "id": "dc56ed4a-edc6-4551-a8fb-fcbc41a0b2a0",
+              "name": "KGB 부산북구남부점",
+              "kind": "mover",
+              "previousMentions": 2,
+              "currentMentions": 2,
+              "trials": 24
+            }
+          ],
+          "previousPlatformPct": 68.4,
+          "currentPlatformPct": 68.4,
+          "platformPctDelta": 0
+        }
+      }
+    }
+  },
+  "weeklyHistory": null,
+  "_exampleNote": "예시 파일이다. 지난주 스냅샷은 합성했다(원룸·소형 이사의 지난주 언급을 다이사 5, 로젠 이사 1로 바꿈). byRegion은 강릉시·부산광역시만 남겼다. 실제 data/weekly-diff.json에는 _exampleNote가 없고, 셋째 장이 지역 기록을 쓰는 지역이 모두 들어간다."
+}
