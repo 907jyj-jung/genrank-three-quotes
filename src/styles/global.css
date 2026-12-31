@@ -86,6 +86,7 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
 .wordmark { text-decoration: none; font-size: 30px; line-height: 1; }
 .source-line { display: flex; align-items: center; flex-wrap: wrap; column-gap: 16px; min-width: 0; }
 .source-line a { min-width: 44px; }
+.header-meta { display: flex; flex-wrap: wrap; column-gap: 16px; row-gap: 2px; padding-bottom: 8px; }
 .page-main { padding-top: 24px; }
 .page-intro { margin-bottom: 24px; }
 .page-intro p { margin-top: 8px; }
@@ -94,6 +95,8 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
 .site-footer p { max-width: none; }
 .notice { padding: 8px 12px; border-left: 3px solid var(--ink); margin-bottom: 16px; }
 .notice .button { margin-top: 8px; }
+.notice .inline-actions { margin-top: 8px; }
+.notice .inline-actions .button { margin-top: 0; }
 .button {
   display: inline-flex; justify-content: center; align-items: center; max-width: 100%;
   min-height: 44px; min-width: 44px; padding: 8px 12px;
@@ -154,6 +157,7 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
 .phone-editor[open] { flex-basis: 100%; padding-bottom: 8px; }
 .phone-editor form { margin-top: 0; }
 .card-status { margin-top: 8px; }
+.weekly-refresh-note { margin-top: 10px; }
 .pile-actions { margin-top: 16px; justify-content: space-between; }
 .decision-tape {
   max-width: none; margin: -16px -16px 12px; padding: 4px 16px; background: var(--tape);
@@ -185,6 +189,10 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
 }
 .request-copy .inline-actions { margin-top: 12px; }
 .request-copy p { margin-top: 8px; }
+.request-status { margin-top: 8px; }
+.request-status.notice { margin-bottom: 0; }
+.request-status p { margin-top: 0; }
+.decision-status { margin-top: 12px; margin-bottom: 0; }
 
 .comparison-desktop { display: none; }
 .mobile-totals { margin-block: 16px; border-block: 1px solid var(--ink); }
