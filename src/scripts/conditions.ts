@@ -1,14 +1,15 @@
 import { applySelection, hasCall, regionGroups, sameSelection, type Selection, type WorkspaceState } from '../lib/workspace';
 import { note, type WorkspaceDom } from './workspace-dom';
 
-export function bindConditions(model: WorkspaceDom, refresh: () => void) {
+export function bindConditions(model: WorkspaceDom, refresh: () => void, preview: () => void) {
   const { get, all } = model;
   const region = get<HTMLSelectElement>('#region');
   const prompt = get('#keep-records');
   let pending: { previous: WorkspaceState; selection: Selection; message: string; preset: boolean } | null = null;
+  const activeSelection = () => pending?.selection ?? model.state.selection;
 
   function render(rebuild = false) {
-    const selection = pending?.selection ?? model.state.selection;
+    const selection = activeSelection();
     const { snapshot } = model;
     if (rebuild) {
       const choices = snapshot.conditions.map(({ slug, label }) => {
@@ -52,6 +53,7 @@ export function bindConditions(model: WorkspaceDom, refresh: () => void) {
       card?.kind === 'platform' && (hasCall(previous.calls[slot]) || previous.decided === slot));
     prompt.hidden = false;
     render();
+    preview();
     if (!preset) get('#keep-yes').focus();
   }
 
@@ -89,6 +91,7 @@ export function bindConditions(model: WorkspaceDom, refresh: () => void) {
       pending = null;
       prompt.hidden = true;
       render();
+      preview();
       return;
     }
     if (previous.calls.some(hasCall) || previous.decided !== null || pending?.preset) {
@@ -108,5 +111,5 @@ export function bindConditions(model: WorkspaceDom, refresh: () => void) {
       else get('#condition-summary').focus();
     });
   }
-  return { render, ask, finish, pending: () => pending !== null };
+  return { render, ask, finish, activeSelection, pending: () => pending !== null, pendingState: () => pending?.previous };
 }

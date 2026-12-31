@@ -45,6 +45,8 @@ const stateSchema = z.object({
   decided: slotSchema.nullable(),
   visitDate: z.string(),
   stage: z.enum(STAGES),
+  savedWeekStart: z.iso.date().optional(),
+  savedCardIds: z.array(z.string()).optional(),
 });
 
 export type Selection = z.infer<typeof selectionSchema>;

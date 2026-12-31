@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdir, readFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -175,6 +175,113 @@ try {
     assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630]);
   }
   assert.match(await staticPage.locator('article[data-card="2"]').innerText(), /부산/);
+  // Separate context: region figures must belong only to the selected region.
+  {
+    const regionContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+    try {
+      const regionPage = monitor(await regionContext.newPage());
+      const regionsOf = () => regionPage.locator('[data-region-insight]').evaluateAll((els) => els.map((el) => el.getAttribute('data-region-insight')));
+      const assertRegion = async (selected, label) => {
+        const found = await regionsOf();
+        if (selected && selected !== 'other') {
+          assert.ok(found.length > 0, label + ': selected region insight missing');
+          assert.ok(found.every((slug) => slug === selected), label + ': other region insight found: ' + JSON.stringify(found));
+          const line = regionPage.locator('#evidence-strip [data-region-insight="' + selected + '"]');
+          assert.equal(await line.count(), 1, label + ': one selected-region line in evidence strip');
+          assert.equal(await line.isVisible(), true, label + ': selected-region line visible');
+        } else {
+          assert.deepEqual(found, [], label + ': no region insight without a selected region');
+        }
+        const visibleReport = await regionPage.evaluate(() => {
+          const clone = document.body.cloneNode(true);
+          clone.querySelectorAll('#region, script, style').forEach((el) => el.remove());
+          return clone.textContent ?? '';
+        });
+        for (const region of snapshot.regions) {
+          if (region.slug === selected) continue;
+          assert.ok(!visibleReport.includes(region.name + ' 질문 언급'), label + ': leaked insight for ' + region.name);
+          assert.ok(!visibleReport.includes(region.name + ' 질문의 중개 앱 비중 변화'), label + ': leaked weekly change for ' + region.name);
+        }
+        for (const phrase of ['천안시–김해시', '부산광역시–양산시', '지역 고유 업체 0건인 도시']) {
+          assert.ok(!visibleReport.includes(phrase), label + ': regional comparison list: ' + phrase);
+        }
+      };
+      await ready(regionPage);
+      await assertRegion('', 'region isolation: initial');
+      await regionPage.locator('#raw-compare-toggle').click();
+      await regionPage.locator('#weekly-diff-toggle').click();
+      await assertRegion('', 'region isolation: initial, panels open');
+      for (const selected of ['gangneung', 'wonju', 'other', '']) {
+        if (!(await regionPage.locator('#condition-details').evaluate((el) => el.open))) await regionPage.locator('#condition-summary').click();
+        await regionPage.locator('#region').selectOption(selected);
+        await assertRegion(selected, 'region isolation: ' + (selected || 'none'));
+      }
+      await regionPage.goto(new URL('area/busan/', url).href);
+      await assertRegion('busan', 'region isolation: busan page');
+
+      // Exercise the selected region's weekly changes with the compared fixture.
+      const fixture = JSON.parse(await readFile(join(project, 'fixtures/v2/weekly-diff.compared.example.json'), 'utf8'));
+      delete fixture._exampleNote;
+      const weeklyContext = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+      try {
+        const weeklyPage = monitor(await weeklyContext.newPage());
+        await weeklyPage.route('**/data/weekly-diff.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) }));
+        await Promise.all([
+          weeklyPage.waitForResponse((response) => response.url().includes('/data/weekly-diff.json')),
+          ready(weeklyPage),
+        ]);
+        await weeklyPage.locator('#weekly-diff-toggle').click();
+        const small = 'logistics-moving-transactional-small-moving';
+        for (const selected of ['gangneung', 'busan', 'wonju', 'other', '']) {
+          if (!(await weeklyPage.locator('#condition-details').evaluate((el) => el.open))) await weeklyPage.locator('#condition-summary').click();
+          await weeklyPage.locator('#region').selectOption(selected);
+          const found = await weeklyPage.locator('#weekly-diff-panel [data-region-insight]').evaluateAll((els) => els.map((el) => el.getAttribute('data-region-insight')));
+          const checkedCondition = await weeklyPage.locator('input[name="condition"]:checked').first().getAttribute('value');
+          const hasRegion = !!fixture.byCondition[checkedCondition ?? small]?.byRegion[selected];
+          if (hasRegion) {
+            assert.ok(found.length > 0 && found.every((slug) => slug === selected), 'weekly region isolation: ' + selected + ' ' + JSON.stringify(found));
+          } else {
+            assert.deepEqual(found, [], 'weekly region isolation: ' + (selected || 'none'));
+          }
+        }
+      } finally {
+        await weeklyContext.close();
+      }
+
+      const htmlFiles = [];
+      const walk = async (dir) => {
+        for (const entry of await readdir(dir, { withFileTypes: true })) {
+          const full = join(dir, entry.name);
+          if (entry.isDirectory()) await walk(full);
+          else if (entry.name.endsWith('.html')) htmlFiles.push(full);
+        }
+      };
+      const dist = join(project, 'dist');
+      await walk(dist);
+      assert.ok(htmlFiles.length > 0, 'built HTML exists for region isolation check');
+      for (const file of htmlFiles) {
+        const relative = file.slice(dist.length + 1).split(/[\\/]/).join('/');
+        const html = (await readFile(file, 'utf8')).replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '');
+        const area = relative.match(/^area\/([^/]+)\/index\.html$/)?.[1];
+        const tagged = [...html.matchAll(/\bdata-region-insight="([^"]*)"/g)].map((m) => m[1]);
+        assert.ok(tagged.every((slug) => slug === area), relative + ': region insight for an unselected region: ' + JSON.stringify(tagged));
+        if (relative === 'index.html' || relative === 'method/index.html' || relative.startsWith('move/') || relative.startsWith('area/')) {
+          for (const region of snapshot.regions) {
+            if (region.slug !== area) assert.ok(!html.includes(region.name + ' 질문 언급'), relative + ': leaked insight for ' + region.name);
+          }
+        }
+        if (relative === 'index.html' || relative === 'method/index.html') {
+          assert.equal(tagged.length, 0, relative + ': no region insights');
+          for (const phrase of ['천안시–김해시', '부산광역시–양산시', '지역 고유 업체 0건인 도시']) {
+            assert.ok(!html.includes(phrase), relative + ': regional comparison list: ' + phrase);
+          }
+        }
+      }
+      console.log('지역 수치 검사 통과: 선택 지역만 표시, 정적 HTML ' + htmlFiles.length + '개');
+    } finally {
+      await regionContext.close();
+    }
+  }
   const staticDate = staticPage.locator('#request-date');
   const staticHint = staticPage.locator('#request-date-hint');
   await assertEmptyDate(staticDate, staticHint, '이사 날짜 선택');
@@ -248,6 +355,9 @@ try {
   await detail.close();
 
   const conditions = page.locator('[name="condition"]');
+  // Prepare the previous starting condition for the two-condition limit check.
+  await conditions.nth(0).uncheck();
+  await conditions.nth(1).check();
   await conditions.nth(0).check();
   await conditions.nth(2).check();
   assert.equal(await conditions.nth(1).isChecked(), false);

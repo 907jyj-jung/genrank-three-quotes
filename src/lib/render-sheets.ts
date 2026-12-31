@@ -21,13 +21,13 @@ export function telephoneHref(value: string) {
 const external = (href: string, text: string) =>
   `<a href="${escapeHtml(href)}" target="_blank" rel="noopener">${escapeHtml(text)}</a>`;
 
-export function renderSheets(snapshot: Snapshot, state: WorkspaceState, base?: string) {
+export function renderSheets(snapshot: Snapshot, state: WorkspaceState, base?: string, regionSlug = state.selection.regionSlug) {
   if (!state.selection.conditionSlugs.length) {
     return '<p class="sheet empty-sheet">이사 종류를 하나 고르면 문의처 세 곳이 나옵니다.</p>';
   }
   const cards = resolveCards(snapshot, state);
+  const region = regionSlug && regionSlug !== 'other' ? snapshot.regions.find(({ slug }) => slug === regionSlug) : undefined;
   const keys = moverKeys(snapshot.entities);
-  const region = snapshot.regions.find(({ slug }) => slug === state.selection.regionSlug)?.name;
   return SLOTS.map((slot) => {
     const card = cards[slot];
     const saved = state.cards[slot];
@@ -41,15 +41,24 @@ export function renderSheets(snapshot: Snapshot, state: WorkspaceState, base?: s
     const exhausted = !!card && replaceCard(snapshot, state.selection, cards, slot, state.seenIds) === cards;
     const number = state.calls[slot].phone;
     const phone = telephoneHref(number);
+    const evidenceCard = card?.source === 'regional' && !card.evidence.every(({ slug }) => slug === region?.questionSlug)
+      ? null : card;
     const links = known
-      ? [...(card && card.source !== 'manual' ? card.evidence.map(({ slug }, index, all) =>
+      ? [...(evidenceCard && evidenceCard.source !== 'manual' ? evidenceCard.evidence.map(({ slug }, index, all) =>
           external(questionLink(slug), all.length > 1 ? `GenRank 질문 ${index + 1}` : 'GenRank 질문')) : []),
         external(entityLink(known.slug), known.slug ? 'GenRank 업체 원본' : 'GenRank 카테고리'),
         ...(mappedKey ? [`<a href="${e(withBase(`mover/${mappedKey}/`, base))}">업체 기록</a>`] : [])].join('')
       : '';
     const website = httpUrl(known?.website);
-    const evidence = card && saved && (!missing || saved.source === 'manual')
-      ? evidenceSentences(card, slot, snapshot.graph, cards[0]).map((sentence) => `<p>${e(sentence)}</p>`).join('')
+    const displayCard = evidenceCard && evidenceCard.source !== 'manual' ? {
+      ...evidenceCard,
+      evidence: evidenceCard.evidence.map((row) => ({
+        ...row, question: region?.questionSlug === row.slug ? `${region.name} 이사`
+          : snapshot.conditions.find(({ slug }) => slug === row.slug)?.label ?? '이사',
+      })),
+    } : evidenceCard;
+    const evidence = displayCard && saved && (!missing || saved.source === 'manual')
+      ? evidenceSentences(displayCard, slot, snapshot.graph, cards[0]).map((sentence) => `<p>${e(sentence)}</p>`).join('')
       : '';
     const fallback = card && card.source !== 'manual' && card.fallbackReason
       ? `<p class="fallback-note">${e(fallbackMessage(card.fallbackReason))}</p>` : '';
@@ -73,7 +82,7 @@ export function renderSheets(snapshot: Snapshot, state: WorkspaceState, base?: s
       <div class="sheet-tools">
         ${card ? `<div class="inline-actions sheet-contact">
           ${website ? external(website, '웹사이트') : ''}
-          ${external(mapLink(name, region), '지도에서 찾기')}
+          ${external(mapLink(name, region?.name), '지도에서 찾기')}
           ${phone ? `<a href="${phone}">전화 걸기</a>` : ''}
           <details class="phone-editor">
             <summary>${phone ? '번호 수정' : '전화번호 적기'}</summary>

@@ -1,6 +1,42 @@
 ![데스크톱 1440px 화면: 이사 조건을 고르고 견적 문의처 세 장을 보는 작업 화면](docs/screenshots/live-1440.png)
 ![모바일 390px 화면: 이사 조건을 고르고 견적 문의처 세 장을 보는 작업 화면](docs/screenshots/live-390.png)
 
+## 데이터에서 찾은 것
+
+측정 주는 **2026-12-27 주**입니다. `data/snapshot.json`의 `weekStart`에 기록된 값이며, 이 스냅샷은 2026-12-06부터 2026-12-27까지의 최근 4주 기록을 담습니다. 출처: [GenRank.com 이삿짐센터](https://www.genrank.com/ko-kr/c/services-logistics-moving). 언급 건수는 수집된 모든 언급의 합이고, 중개 앱과 이사업체의 구분은 `data/brands.json`의 분류를 따릅니다.
+
+**1. 중개 앱 비중 (2026-12-27 주)**
+
+- 전국 질문 7개: 언급 476건 중 218건(**45.8%**)이 중개 앱입니다. 계산: `src/lib/insights.ts`의 `computeGlobalInsights` → `nationalComposition`.
+- 원룸·소형 이사: 언급 61건 중 51건(**83.6%**)이 중개 앱이고, 10건(16.4%)이 실제 이사업체입니다. 계산: `src/lib/insights.ts`의 `buildInsights` → `conditions`.
+- 포장이사 가격 우선 질문은 74건 중 47건(63.5%), 꼼꼼함 우선 질문은 81건 중 35건(43.2%)이 중개 앱입니다. 계산: `src/lib/insights.ts`의 `buildInsights` → `conditions`.
+
+**2. 필터 없는 AI 세 곳과 견적 세 장의 대조 (2026-12-27 주)**
+
+원룸·소형 이사에서 필터 없이 뽑은 세 곳은 짐싸, 숨고, 미소.kr이며 모두 중개 앱입니다. 이 앱의 견적 세 장은 짐싸, 국가대표로지스, 로젠 이사로, 중개 앱이 한 곳입니다. 평균 겹침은 **51.7%에서 4.0%로** 줄어듭니다. 첫 화면은 원룸·소형 이사를 기본으로 보여 주며, [원룸·소형 이사 페이지](https://injaej.github.io/genrank-three-quotes/move/logistics-moving-transactional-small-moving/)에서도 같은 대조를 볼 수 있습니다.
+
+계산: `src/lib/insights.ts`의 `buildInsights`가 조건마다 `computeRawVsSelected`를 호출합니다(`comparisons`). 두 업체의 겹침은 함께 나온 답변 수를 둘 중 더 적게 나온 업체의 답변 수로 나눈 값이며, 세 업체 사이의 평균을 `averageOverlap`이 구합니다.
+
+| 조건 (2026-12-27 주) | 필터 없는 AI 세 곳의 중개 앱 | 견적 세 장의 중개 앱 | 평균 겹침 (AI 세 곳) | 평균 겹침 (견적 세 장) |
+| --- | --- | --- | --- | --- |
+| 원룸·소형 이사 | 3/3 | 1/3 | 51.7% | 4.0% |
+| 포장이사, 가격 우선 | 1/3 | 1/3 | 75.2% | 61.0% |
+| 포장이사, 꼼꼼함 우선 | 0/3 | 1/3 | 92.0% | 75.2% |
+| 짐 보관이 필요한 이사 | 0/3 | 0/3 | 60.0% | 51.3% |
+| 반포장이사 | 1/3 | 1/3 | 75.2% | 61.0% |
+| 믿을 만한 곳 우선 | 0/3 | 0/3 | 92.0% | 92.0% |
+| 멀리 가는 이사 | 0/3 | 0/3 | 86.6% | 86.6% |
+
+겹침이 항상 줄어드는 것은 아닙니다. 믿을 만한 곳 우선과 멀리 가는 이사에서는 두 결과가 같습니다.
+
+**3. 지역 질문 답변에 다시 나온 전국 브랜드 (2026-12-27 주)**
+
+지역 질문 32개의 언급 778건 중 546건(**70.2%**)은 전국 질문에도 나온 브랜드였습니다. 전국 질문에는 나오지 않은 업체의 언급은 232건(29.8%)입니다. 70.2%는 `src/lib/insights.ts`의 `computeGlobalInsights`가 `regionalNationalEchoPct`로 계산하고, 지역별 건수는 `buildInsights`가 만드는 `regions`와 `computeRegionalEcho`에서 나옵니다.
+
+아산시, 부산광역시, 파주시, 평택시, 인천광역시, 진주시, 울산광역시, 양산시의 8곳은 전국 질문에 나오지 않은 업체의 언급이 0건이었습니다. 이 지역 수는 `computeGlobalInsights`의 `zeroLocalRegionCount`입니다. 앱 화면에는 사용자가 고른 지역의 수치만 표시합니다.
+
+위 수치는 2026-12-27 주 스냅샷의 고정된 기록입니다. 매주 화요일 갱신으로 데이터가 바뀌면 화면의 수치는 새 스냅샷으로 다시 계산됩니다. 이 결과는 수집한 AI 답변의 기록이며 업체의 품질이나 가격을 나타내지 않습니다.
+
 # 이사 견적 세 장
 
 [![Refresh and deploy](https://github.com/injaej/genrank-three-quotes/actions/workflows/refresh.yml/badge.svg)](https://github.com/injaej/genrank-three-quotes/actions/workflows/refresh.yml)
@@ -17,6 +53,13 @@ GenRank.com은 AI 서비스의 답변을 센 기록이며 업체의 품질을 �
 - 지역 페이지 (부산광역시): https://injaej.github.io/genrank-three-quotes/area/busan/
 - 업체 기록 페이지 (Allvan): https://injaej.github.io/genrank-three-quotes/mover/allvan/
 
+## V2 화면 미리보기 (근거 띠, AI 원본 뜯어보기, 주간 변화)
+
+![데스크톱 1440px V2 화면: 근거 띠와 AI 원본 뜯어보기 사본 용지 및 검수 도장](docs/design/v2-raw-compare-1440.png)
+![모바일 390px V2 화면: 근거 띠와 AI 원본 뜯어보기 사본 용지 및 검수 도장](docs/design/v2-raw-compare-390.png)
+
+전체 6장 실측 화면(기본, AI 원본 뜯어보기, 지난주와 달라진 세 장 × 1440px/390px)은 docs/design/에 있습니다.
+
 ## 사용 흐름
 
 1. 이사 조건을 최대 두 개 고릅니다. 출발 지역을 고르면 셋째 장에 지역 기록을 우선 사용합니다. 중개 앱을 뺄 수도 있습니다.
@@ -26,6 +69,18 @@ GenRank.com은 AI 서비스의 답변을 센 기록이며 업체의 품질을 �
 5. 한 업체로 정한 뒤 이사 날짜와 방문 견적 날짜를 캘린더 파일로 받거나 비교 결과를 이미지로 저장합니다.
 
 입력은 브라우저의 로컬 저장소에 남습니다. 저장을 사용할 수 없는 브라우저에서도 진행 중인 작업은 계속할 수 있습니다.
+
+## 디자인
+
+`src/layouts/Layout.astro`에서 글꼴과 공통 스타일을 불러옵니다. `src/styles/tokens.css`와 `src/styles/global.css`는 제목, 업체명, 검수 도장에 `Do Hyeon` 400을, 본문과 표에는 `Gothic A1` 400과 600을 적용합니다. 표와 본문의 수치는 `font-variant-numeric: tabular-nums`로 자릿수 폭을 맞춥니다.
+
+`src/styles/tokens.css`의 여섯 색은 바탕 `--kraft: #D7B48A`, 용지 `--paper: #F3E3C3`, 글자와 테두리 `--ink: #1F2A36`, 링크와 주요 버튼 `--carbon: #1F4E9A`, 선택 표시 `--tape: #F2C230`, 검수 도장과 오류 글자 `--stamp: #9B2C22`입니다. 원본 대조 패널의 사본 용지는 `src/styles/global.css`에서 `rgba(31, 42, 54, 0.05)` 틴트와 `1.5px dashed var(--ink)` 테두리만 사용합니다.
+
+좌우 여백은 `--gutter: 16px`, 본문 최대 폭은 `--content-width: 1120px`입니다. 견적 용지를 한 장씩 옆으로 밀어 겹쳐 보이게 하는 단차는 `--sheet-step: 8px`입니다. 800px 이상에서는 좌우 여백이 32px, 단차가 16px로 늘어납니다. 주요 안쪽 여백은 8px / 12px / 16px / 24px이며 요소 사이 간격은 8px / 16px / 24px / 32px을 기준으로 잡습니다.
+
+`src/styles/global.css`의 `@media (min-width: 800px)`에서는 조건과 견적 용지를 좌우로 배치하고, `@media (max-width: 430px)`에서는 더 좁은 화면에 맞춰 간격을 줄입니다. 390px 화면에서는 `src/components/Workspace.astro`의 조건 `<details id="condition-details">`가 기본으로 접혀 있습니다. 기본 근거 띠는 두 줄 이내에 머물고 원본 대조와 주간 변화 패널은 닫혀 있어 첫 견적 용지가 첫 화면에 보입니다. 하단에는 `.mobile-request` 요청서 버튼이 고정됩니다. 모든 버튼의 최소 높이는 44px이며 가로 넘침은 0px입니다.
+
+견적 용지의 단차, 사본 테두리, 검수 도장을 코드로 구현했습니다. `tests/design-discipline.test.ts`는 여섯 색 토큰과 함께 그라데이션(`linear-gradient`, `radial-gradient`, `conic-gradient`), 글래스모피즘(`backdrop-filter`), 이모지 아이콘, 균일 카드 격자(`repeat(auto-fit`, `repeat(auto-fill`), 차트·KPI 숫자 상자용 라이브러리의 미사용을 자동으로 검증합니다.
 
 ## 선정 규칙
 
@@ -121,6 +176,7 @@ npm test
 npm run build
 npm run check:secrets
 node scripts/smoke.mjs
+node scripts/smoke-v2.mjs
 ```
 
 ## 키와 GitHub Pages 배포
