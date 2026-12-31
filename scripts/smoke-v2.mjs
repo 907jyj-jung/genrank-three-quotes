@@ -89,6 +89,12 @@ async function checkStaticHtmlAndBannedWords() {
       assert.deepEqual([...textOnly.matchAll(/<h3\b[^>]*\bid="sheet-name-\d"[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]), ['짐싸', '국가대표로지스', '로젠 이사'], 'Homepage HTML must show the small-moving sheets');
       assert.ok(textOnly.includes('원룸·소형 이사 AI 언급 61건 중 51건(83.6%)이 중개 앱입니다.'), 'Homepage HTML must show the small-moving insight');
       assert.ok(!textOnly.includes('id="evidence-region-line"'), 'Homepage HTML must keep no default region');
+      const staticDefinition = '겹침: 두 곳이 같은 AI 답변에 함께 나온 비율(덜 나온 곳 기준, 세 짝 평균)';
+      assert.equal(textOnly.split(staticDefinition).length - 1, 1, 'Homepage HTML must contain the overlap definition once');
+      const introEnd = textOnly.indexOf('어떤 이사인지 고르면 겹침이 적은 문의처 세 곳을 골라 드립니다.</p>');
+      assert.ok(introEnd >= 0, 'Homepage HTML intro missing');
+      const afterIntro = textOnly.slice(introEnd).split('</p>')[1].replace(/<[^>]+>/g, '').trim();
+      assert.equal(afterIntro, staticDefinition, 'Homepage definition must directly follow the intro');
     }
     if (item.expectPct) {
       assert.ok(textOnly.includes(item.expectPct), `${item.path} missing ${item.expectPct}`);
@@ -157,6 +163,27 @@ async function runViewport(width, height, label, capture) {
   assert.deepEqual(await page.locator('.quote-sheet h3').allTextContents(), ['짐싸', '국가대표로지스', '로젠 이사'], `${label}: default sheets`);
   assert.equal(await page.locator('#evidence-condition-line').textContent(), '원룸·소형 이사 AI 언급 61건 중 51건(83.6%)이 중개 앱입니다.', `${label}: default insight`);
 
+  const placement = await page.evaluate(() => {
+    const definition = '겹침: 두 곳이 같은 AI 답변에 함께 나온 비율(덜 나온 곳 기준, 세 짝 평균)';
+    const intro = document.querySelector('.page-intro > h1 + p');
+    const def = intro?.nextElementSibling;
+    const first = document.querySelector('.quote-sheet').getBoundingClientRect();
+    const dock = document.querySelector('#mobile-request');
+    return {
+      count: (document.body.textContent ?? '').split(definition).length - 1,
+      text: def?.textContent,
+      fontSize: def ? parseFloat(getComputedStyle(def).fontSize) : 0,
+      visible: !!def && def.getBoundingClientRect().height > 0,
+      firstTop: first.top,
+      dockTop: dock && getComputedStyle(dock).display !== 'none' && !dock.hidden ? dock.getBoundingClientRect().top : innerHeight,
+    };
+  });
+  assert.equal(placement.count, 1, label + ': overlap definition must appear once');
+  assert.equal(placement.text, '겹침: 두 곳이 같은 AI 답변에 함께 나온 비율(덜 나온 곳 기준, 세 짝 평균)');
+  assert.ok(placement.visible && placement.fontSize >= 12, label + ': overlap definition visibility and size');
+  console.log(label + ': definition placement ' + JSON.stringify(placement));
+  if (width === 390) assert.ok(placement.firstTop < placement.dockTop, '390x844: first quote sheet is covered by the bottom dock');
+
   // Check first quote sheet is visible on 390x844 first screen
   if (width === 390) {
     const firstSheetTop = await page.locator('.quote-sheet').first().evaluate((el) => el.getBoundingClientRect().top);
@@ -181,7 +208,7 @@ async function runViewport(width, height, label, capture) {
   assert.equal(await stampVisual.textContent(), '중개 앱 3/3 · 겹침 51.7% → 4.0%', `${label}: stamp text`);
   assert.equal(await stamp.locator('.visually-hidden').textContent(), '중개 앱 3곳 중 3곳, 겹침 51.7%에서 4.0%로');
   assert.ok((await stamp.ariaSnapshot()).includes('중개 앱 3곳 중 3곳, 겹침 51.7%에서 4.0%로'));
-  assert.equal(await page.locator('#raw-compare-panel .overlap-description').innerText(), '겹침: 두 곳이 같은 AI 답변에 함께 나온 비율(덜 나온 곳 기준, 세 짝 평균)');
+  assert.equal(await page.locator('.page-intro .overlap-description').innerText(), '겹침: 두 곳이 같은 AI 답변에 함께 나온 비율(덜 나온 곳 기준, 세 짝 평균)');
   await stamp.evaluate(async (el) => { await Promise.all(el.getAnimations().map((a) => a.finished)); });
   const stampBox = await stamp.evaluate((el) => {
     const s = getComputedStyle(el), r = el.getBoundingClientRect();
@@ -193,7 +220,7 @@ async function runViewport(width, height, label, capture) {
   const angle = await stamp.evaluate((el) => { const m = new DOMMatrix(getComputedStyle(el).transform); return Math.atan2(m.b, m.a) * 180 / Math.PI; });
   assert.ok(Math.abs(angle + 2) < 0.01, `${label}: stamp rotation ${angle}`);
   assert.ok(stampBox.left >= stampBox.panelLeft && stampBox.right <= stampBox.panelRight, `${label}: stamp outside panel ${JSON.stringify(stampBox)}`);
-  assert.ok(await page.locator('#raw-compare-panel .overlap-description').evaluate((el) => parseFloat(getComputedStyle(el).fontSize)) >= 12);
+  assert.ok(await page.locator('.page-intro .overlap-description').evaluate((el) => parseFloat(getComputedStyle(el).fontSize)) >= 12);
   await checkLayoutMetrics(page, `${label} raw-open`);
 
   if (capture) {
