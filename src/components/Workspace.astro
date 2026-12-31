@@ -5,9 +5,10 @@ import { computeBoxSide, computeLocalOnlyExpressSummary, formatLocalOnlyExpressS
 import { buildInsights, computeConditionComposition, computeRawVsSelected } from '../lib/insights';
 import { questionLink, withBase } from '../lib/links';
 import { renderSheets } from '../lib/render-sheets';
+import { renderSourceLink } from '../lib/render-source-link';
 import { selectQuotes } from '../lib/select';
 import { snapshot, weeklyDiff } from '../lib/site-data';
-import { OVERLAP_DESCRIPTION, conditionLabel, formatConditionInsight, formatRawComparison, formatRegionInsight, formatWeeklyDiff, weeklyRegionAttributes } from '../lib/v2-ui';
+import { OVERLAP_DESCRIPTION, conditionLabel, formatConditionInsight, formatRawComparison, formatRegionInsight, formatWeeklyDiff, weeklyRegionAttributes, weeklySourceLink } from '../lib/v2-ui';
 import { initialState, LARGE_ITEMS, regionGroups, type Selection } from '../lib/workspace';
 
 interface Props {
@@ -31,6 +32,7 @@ const raw = formatRawComparison(computeRawVsSelected(snapshot, selection, state.
   state.cards.flatMap((card) => card ? [card.name] : []));
 const weeklyLines = formatWeeklyDiff(weeklyDiff, snapshot, selection);
 const weeklyRegions = weeklyRegionAttributes(weeklyDiff, weeklyLines, snapshot, selection);
+const weeklySource = weeklySourceLink(snapshot, selection.conditionSlugs, Boolean(weeklyRegions[0]));
 const groups = regionGroups(snapshot.regions);
 const quoteFields = [
   { name: 'origin', label: '출발 동네' },
@@ -116,6 +118,7 @@ const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 
         <div class="inline-actions evidence-actions">
           <button type="button" class="button plain toggle-button" id="raw-compare-toggle" aria-expanded="false" aria-controls="raw-compare-panel">AI 원본 뜯어보기</button>
           <button type="button" class="button plain toggle-button" id="weekly-diff-toggle" aria-expanded="false" aria-controls="weekly-diff-panel">지난주와 달라진 세 장</button>
+          <time id="evidence-week" datetime={snapshot.weekStart}>{snapshot.weekStart} 주</time>
         </div>
       </section>
       <section id="raw-compare-panel" class="copy-sheet" aria-label="AI 원본 대조" hidden>
@@ -137,7 +140,8 @@ const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 
         </div>
       </section>
       <section id="weekly-diff-panel" class="weekly-panel" aria-label="지난주와 달라진 세 장" tabindex="-1" hidden>
-        {weeklyLines.map((line, index) => <p data-region-insight={weeklyRegions[index]}>{line}</p>)}
+        {weeklyLines.map((line, index) => <p data-region-insight={weeklyRegions[index]}>{line}{index === weeklyLines.length - 1 &&
+          <Fragment set:html={renderSourceLink(weeklySource, '주간 변화')} />}</p>)}
       </section>
       <section class="sheet-pile" id="sheets" aria-label="견적 문의처 세 곳" tabindex="-1">
         <p id="sheet-feedback" class="notice" hidden></p>
@@ -149,7 +153,7 @@ const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 
           <a class="button primary" href="#request">이 세 곳으로 요청서 쓰기</a>
         </div>
       </section>
-      <BoxSide side={boxSide} evidence={boxSideEvidence} />
+      <BoxSide side={boxSide} snapshot={snapshot} evidence={boxSideEvidence} />
     </div>
   </div>
   <section id="request" class="sheet workflow" aria-labelledby="request-heading" tabindex="-1">

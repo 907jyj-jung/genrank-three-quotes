@@ -1,9 +1,12 @@
 ---
 import type { BoxSide } from '../lib/box-side';
+import { categoryLink } from '../lib/links';
 import { renderBoxSide } from '../lib/render-box-side';
+import { renderSourceLink } from '../lib/render-source-link';
+import type { Snapshot } from '../lib/schema';
 
-interface Props { side: BoxSide | null; evidence?: string | null }
-const { side, evidence } = Astro.props;
+interface Props { side: BoxSide | null; snapshot: Snapshot; evidence?: string | null }
+const { side, snapshot, evidence } = Astro.props;
 ---
-<div id="box-side" hidden={!side} set:html={renderBoxSide(side)} />
-{evidence && <p class="box-side-evidence" data-box-side-evidence>{evidence}</p>}
+<div id="box-side" hidden={!side} set:html={renderBoxSide(side, snapshot)} />
+{evidence && <p class="box-side-evidence" data-box-side-evidence>{evidence} <Fragment set:html={renderSourceLink(categoryLink(), '전체 지역 통계')} /></p>}

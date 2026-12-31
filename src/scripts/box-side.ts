@@ -37,7 +37,7 @@ export function bindBoxSide(model: WorkspaceDom) {
     previousSnapshot = model.snapshot;
     previousRegion = regionSlug;
     side = computeBoxSide(model.snapshot, regionSlug);
-    container.innerHTML = renderBoxSide(side);
+    container.innerHTML = renderBoxSide(side, model.snapshot);
     container.hidden = !side;
     view.hidden = !side;
     const save = container.querySelector<HTMLButtonElement>('[data-box-side-save]');

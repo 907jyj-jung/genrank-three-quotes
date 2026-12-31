@@ -2,7 +2,7 @@ import { computeConditionComposition, computeRawVsSelected, computeRegionalEcho 
 import { questionLink, withBase } from '../lib/links';
 import { weeklyDiffSchema } from '../lib/schema';
 import { selectQuotes } from '../lib/select';
-import { conditionLabel, formatConditionInsight, formatRawComparison, formatRegionInsight, formatReturnBanner, formatWeeklyDiff, weeklyRegionAttributes } from '../lib/v2-ui';
+import { conditionLabel, formatConditionInsight, formatRawComparison, formatRegionInsight, formatReturnBanner, formatWeeklyDiff, weeklyRegionAttributes, weeklySourceLink } from '../lib/v2-ui';
 import type { WeeklyDiff } from '../lib/v2-contract';
 import type { Selection, WorkspaceState } from '../lib/workspace';
 import { note, type WorkspaceDom } from './workspace-dom';
@@ -27,6 +27,7 @@ export function bindV2Panels(model: WorkspaceDom, initialDiff: WeeklyDiff) {
   const { get } = model;
   const strip = get('#evidence-strip');
   const actions = get('.evidence-actions');
+  const evidenceWeek = get<HTMLTimeElement>('#evidence-week');
   const conditionLine = get('#evidence-condition-line');
   const rawToggle = get('#raw-compare-toggle');
   const rawPanel = get('#raw-compare-panel');
@@ -34,6 +35,7 @@ export function bindV2Panels(model: WorkspaceDom, initialDiff: WeeklyDiff) {
   const rawSource = get<HTMLAnchorElement>('#raw-compare-source');
   const weeklyToggle = get('#weekly-diff-toggle');
   const weeklyPanel = get('#weekly-diff-panel');
+  const weeklySource = get<HTMLAnchorElement>('#weekly-diff-panel .source-link');
   const banner = get('#weekly-return-banner');
   let weeklyDiff = initialDiff;
 
@@ -57,16 +59,20 @@ export function bindV2Panels(model: WorkspaceDom, initialDiff: WeeklyDiff) {
   function renderWeekly(selection: Selection) {
     const lines = formatWeeklyDiff(weeklyDiff, model.snapshot, selection);
     const regions = weeklyRegionAttributes(weeklyDiff, lines, model.snapshot, selection);
+    weeklySource.href = weeklySourceLink(model.snapshot, selection.conditionSlugs, Boolean(regions[0]));
     weeklyPanel.replaceChildren(...lines.map((line, index) => {
       const element = textNode('p', line);
       const slug = regions[index];
       if (slug) element.setAttribute('data-region-insight', slug);
+      if (index === lines.length - 1) element.append(weeklySource);
       return element;
     }));
   }
 
   function render(selection: Selection) {
     const { snapshot, state } = model;
+    evidenceWeek.dateTime = snapshot.weekStart;
+    evidenceWeek.textContent = `${snapshot.weekStart} 주`;
     const label = conditionLabel(snapshot, selection.conditionSlugs);
     const condition = formatConditionInsight(computeConditionComposition(snapshot, selection.conditionSlugs), label);
     const slug = selection.regionSlug;
