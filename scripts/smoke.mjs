@@ -355,6 +355,9 @@ try {
   await detail.close();
 
   const conditions = page.locator('[name="condition"]');
+  // Prepare the previous starting condition for the two-condition limit check.
+  await conditions.nth(0).uncheck();
+  await conditions.nth(1).check();
   await conditions.nth(0).check();
   await conditions.nth(2).check();
   assert.equal(await conditions.nth(1).isChecked(), false);
