@@ -1,13 +1,34 @@
 import { formatQuoteRequest, validateQuoteRequest } from '../lib/quote';
 import { LARGE_ITEMS, type WorkspaceState } from '../lib/workspace';
-import { note, type WorkspaceDom } from './workspace-dom';
+import { bindDateInput, note, type WorkspaceDom } from './workspace-dom';
 
 export function bindRequest(model: WorkspaceDom) {
   const { get, all } = model;
   const form = get<HTMLFormElement>('#request-form');
+  const date = get<HTMLInputElement>('#request-date');
+  const setDate = bindDateInput(date);
   const text = get<HTMLTextAreaElement>('#request-text');
   const feedback = get('#request-feedback');
+  const nativeTextSizing = CSS.supports('field-sizing', 'content');
   let tried = false;
+
+  function fitText() {
+    text.style.height = '';
+    const height = text.scrollHeight + text.offsetHeight - text.clientHeight;
+    if (height > text.offsetHeight) text.style.height = `${height}px`;
+  }
+
+  if (!nativeTextSizing) {
+    let textWidth = 0;
+    new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width === textWidth) return;
+      textWidth = entry.contentRect.width;
+      fitText();
+    }).observe(text);
+    void document.fonts.ready.then(fitText);
+    document.fonts.addEventListener('loadingdone', fitText);
+  }
+
   function errors() {
     const result = validateQuoteRequest(model.state.request);
     for (const key of ['date', 'origin', 'destination', 'sizePyeong'] as const) {
@@ -20,6 +41,7 @@ export function bindRequest(model: WorkspaceDom) {
   function updateText() {
     const state = model.state;
     if (!state.editedText) text.value = state.text = formatQuoteRequest(state.request) ?? '';
+    if (!nativeTextSizing) fitText();
     get('#regenerate').hidden = get('#edited-note').hidden = !state.editedText;
     errors();
   }
@@ -27,7 +49,9 @@ export function bindRequest(model: WorkspaceDom) {
   function sync() {
     const state = model.state;
     for (const input of all<HTMLInputElement | HTMLTextAreaElement>('#request-form [name]')) {
-      if (input.name === 'largeItems' && input instanceof HTMLInputElement) {
+      if (input === date) {
+        setDate(state.request.date);
+      } else if (input.name === 'largeItems' && input instanceof HTMLInputElement) {
         input.checked = state.request.largeItems.some((item) => item === input.value);
       } else if (input instanceof HTMLInputElement && input.type === 'checkbox') {
         input.checked = Boolean(state.request[input.name as keyof WorkspaceState['request']]);

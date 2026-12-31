@@ -11,10 +11,9 @@ const { heading, description, selection, preset = false } = Astro.props;
 const state = initialState(selection, selectQuotes(snapshot, selection).cards);
 const groups = regionGroups(snapshot.regions);
 const quoteFields = [
-  { name: 'date', label: '이사 날짜', type: 'date' },
-  { name: 'origin', label: '출발 동네', type: 'text' },
-  { name: 'destination', label: '도착 동네', type: 'text' },
-  { name: 'sizePyeong', label: '집 크기 (평)', type: 'text' },
+  { name: 'origin', label: '출발 동네' },
+  { name: 'destination', label: '도착 동네' },
+  { name: 'sizePyeong', label: '집 크기 (평)' },
 ] as const;
 const presetLabels = selection.conditionSlugs.map((slug) => snapshot.conditions.find((condition) => condition.slug === slug)?.label ?? '');
 const pickedRegion = snapshot.regions.find(({ slug }) => slug === selection.regionSlug)?.name;
@@ -87,10 +86,18 @@ const summary = [...presetLabels, pickedRegion].filter(Boolean).join(', ');
     <p class="small">필수 항목 네 가지를 채우면 같은 문장으로 세 곳에 물어볼 수 있습니다.</p>
     <form id="request-form" novalidate>
       <div class="form-grid">
-        {quoteFields.map(({ name, label, type }) => <div class="field">
+        <div class="field">
+          <label for="request-date">이사 날짜</label>
+          <div class="date-input">
+            <input type="date" id="request-date" name="date" required aria-describedby="error-date" />
+            <span class="date-hint" id="request-date-hint" aria-hidden="true">이사 날짜 선택</span>
+          </div>
+          <p id="error-date" class="field-error" hidden></p>
+        </div>
+        {quoteFields.map(({ name, label }) => <div class="field">
           <label for={`request-${name}`}>{label}</label>
-          <input type={type} id={`request-${name}`} name={name} required aria-describedby={`error-${name}`}
-            inputmode={name === 'sizePyeong' ? 'decimal' : undefined} maxlength={type === 'text' ? 100 : undefined} />
+          <input type="text" id={`request-${name}`} name={name} required aria-describedby={`error-${name}`}
+            inputmode={name === 'sizePyeong' ? 'decimal' : undefined} maxlength="100" />
           <p id={`error-${name}`} class="field-error" hidden></p>
         </div>)}
         {(['origin', 'destination'] as const).map((end) => <div class="field">
@@ -141,7 +148,10 @@ const summary = [...presetLabels, pickedRegion].filter(Boolean).join(', ');
       <div class="inline-form visit-date">
         <label for="visit-date">방문 견적 날짜</label>
         <div class="inline-actions">
-          <input id="visit-date" type="date" />
+          <div class="date-input">
+            <input id="visit-date" type="date" />
+            <span class="date-hint" id="visit-date-hint" aria-hidden="true">방문 날짜 선택</span>
+          </div>
           <button class="button" id="calendar-visit" type="button" disabled>방문 견적 날짜도 저장</button>
         </div>
       </div>

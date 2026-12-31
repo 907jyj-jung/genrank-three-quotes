@@ -93,6 +93,30 @@ async function screenshotRequest(page, width) {
   });
 }
 
+async function assertEmptyDate(date, hint, label) {
+  assert.equal(await date.inputValue(), '');
+  assert.equal(await hint.textContent(), label);
+  assert.equal(await hint.isVisible(), true, `${hint} visible while empty`);
+  assert.equal(await date.evaluate((input) => getComputedStyle(input).getPropertyValue('--date-edit-opacity').trim()), '0');
+  const empty = await date.screenshot();
+  await date.evaluate((input) => input.style.setProperty('--date-edit-opacity', '1'));
+  try {
+    assert.ok(!empty.equals(await date.screenshot()), `${date} hides the native empty segments`);
+  } finally {
+    await date.evaluate((input) => input.style.removeProperty('--date-edit-opacity'));
+  }
+}
+
+async function assertFits(control) {
+  assert.equal(await control.isVisible(), true);
+  const { scrollHeight, clientHeight, scrollWidth, clientWidth } = await control.evaluate((element) => ({
+    scrollHeight: element.scrollHeight, clientHeight: element.clientHeight,
+    scrollWidth: element.scrollWidth, clientWidth: element.clientWidth,
+  }));
+  assert.ok(scrollHeight <= clientHeight, `${control} height ${scrollHeight}/${clientHeight}`);
+  assert.ok(scrollWidth <= clientWidth, `${control} width ${scrollWidth}/${clientWidth}`);
+}
+
 async function tabTo(page, control) {
   for (let i = 0; i < 60; i++) {
     await page.keyboard.press('Tab');
@@ -151,6 +175,15 @@ try {
     assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630]);
   }
   assert.match(await staticPage.locator('article[data-card="2"]').innerText(), /부산/);
+  const staticDate = staticPage.locator('#request-date');
+  const staticHint = staticPage.locator('#request-date-hint');
+  await assertEmptyDate(staticDate, staticHint, '이사 날짜 선택');
+  await staticDate.fill('2027-02-06');
+  await staticDate.blur();
+  assert.equal(await staticHint.isVisible(), false, 'filled date hides its hint without JavaScript');
+  await staticDate.fill('');
+  await staticDate.blur();
+  assert.equal(await staticHint.isVisible(), true, 'cleared date shows its hint without JavaScript');
   await noJs.close();
 
   const desktop = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', locale: 'ko-KR' });
@@ -188,6 +221,7 @@ try {
   await keyboardContext.close();
 
   const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, locale: 'ko-KR' });
+  await mobileContext.grantPermissions(['clipboard-read', 'clipboard-write']);
   const mobile = monitor(await mobileContext.newPage());
   mobile.setDefaultTimeout(7000);
   await ready(mobile);
@@ -305,6 +339,7 @@ try {
   const ics = await receive(page, '#calendar-move');
   assert.match(ics.toString(), /DTSTART;VALUE=DATE:20270206/);
   assert.match(ics.toString(), /02-123-4567/);
+  await assertEmptyDate(page.locator('#visit-date'), page.locator('#visit-date-hint'), '방문 날짜 선택');
   await page.fill('#visit-date', '2027-01-15');
   assert.match((await receive(page, '#calendar-visit')).toString(), /DTSTART;VALUE=DATE:20270115/);
   const png = await receive(page, '#save-image');
@@ -325,6 +360,55 @@ try {
   await screenshot(mobile, 'decision-390', '#decision');
   await screenshot(mobile, 'tape-390', '[data-card="1"]');
   await axe(mobile, '결정 390');
+
+  const requestText = mobile.locator('#request-text');
+  const copyRequest = mobile.locator('#request-form button[value="copy"]');
+  const copyFeedback = mobile.locator('#request-feedback');
+  const editedRequest = '직접 고친 견적 요청서입니다. '.repeat(60);
+  for (const [width, height] of [[390, 844], [320, 700]]) {
+    await mobile.setViewportSize({ width, height });
+    assert.equal(await mobile.evaluate(() => document.documentElement.clientWidth), width);
+    await assertFits(requestText);
+    await copyRequest.click();
+    await mobile.waitForFunction(() => document.querySelector('#request-feedback')?.textContent.includes('복사했습니다'));
+    await assertFits(copyFeedback);
+    await assertFits(mobile.locator('.request-copy'));
+
+    await requestText.fill(editedRequest);
+    await assertFits(requestText);
+    await mobile.reload();
+    await mobile.evaluate(() => document.fonts.ready);
+    assert.equal(await requestText.inputValue(), editedRequest);
+    await assertFits(requestText);
+    await mobile.locator('#regenerate').click();
+    assert.match(await requestText.inputValue(), /20평/);
+    await assertFits(requestText);
+
+    for (const [id, value, label] of [
+      ['request-date', '2027-02-06', '이사 날짜 선택'],
+      ['visit-date', '2027-01-15', '방문 날짜 선택'],
+    ]) {
+      const date = mobile.locator(`#${id}`);
+      const hint = mobile.locator(`#${id}-hint`);
+      assert.equal(await date.inputValue(), value, `${id} restored at ${width}px`);
+      assert.equal(await hint.isVisible(), false, `${id} restored value hides hint`);
+      await date.fill('');
+      await date.blur();
+      await assertEmptyDate(date, hint, label);
+      if (width === 320) await overflow(mobile, `${id} empty at ${width}px`);
+      await date.focus();
+      assert.equal(await hint.isVisible(), false, `${id} focused date hides hint`);
+      assert.equal(await date.evaluate((input) => getComputedStyle(input).getPropertyValue('--date-edit-opacity').trim()), '');
+      await date.press('ArrowUp');
+      await date.blur();
+      assert.equal(await date.evaluate((input) => input.validity.badInput), true, `${id} partially entered`);
+      assert.equal(await hint.isVisible(), false, `${id} partial date hides hint`);
+      await date.fill(value);
+      await date.blur();
+      assert.equal(await date.inputValue(), value);
+      assert.equal(await hint.isVisible(), false, `${id} filled date hides hint`);
+    }
+  }
   await mobile.getByRole('button', { name: '결정 취소' }).click();
   assert.equal(await mobile.locator('.decision-tape').count(), 0);
 

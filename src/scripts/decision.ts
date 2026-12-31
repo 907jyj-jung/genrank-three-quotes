@@ -2,11 +2,12 @@ import { createMoveCalendar } from '../lib/calendar';
 import { compareQuotes } from '../lib/quote';
 import { callAmounts, finalParticle, SHEET_NAMES, SLOTS } from '../lib/workspace';
 import { downloadBlob, saveResultImage } from './result-image';
-import { note, type WorkspaceDom } from './workspace-dom';
+import { bindDateInput, note, type WorkspaceDom } from './workspace-dom';
 
 export function bindDecision(model: WorkspaceDom, cancel: () => void) {
   const { get } = model;
   const visitDate = get<HTMLInputElement>('#visit-date');
+  const setVisitDate = bindDateInput(visitDate);
   const visitButton = get<HTMLButtonElement>('#calendar-visit');
   const feedback = get('#decision-feedback');
   function render() {
@@ -15,7 +16,7 @@ export function bindDecision(model: WorkspaceDom, cancel: () => void) {
     get('#decision-empty').hidden = !!card;
     get('#decision-tools').hidden = !card;
     if (card) get('#decision-result').textContent = `${card.name}${finalParticle(card.name)} 정했습니다.`;
-    visitDate.value = state.visitDate;
+    setVisitDate(state.visitDate);
     visitButton.disabled = !visitDate.value;
     get('#date-warning').hidden = true;
     note(feedback, '');

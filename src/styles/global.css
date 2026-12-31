@@ -21,6 +21,21 @@ input:not([type="checkbox"]), select, textarea {
   border: 1px solid var(--ink); border-radius: 2px;
 }
 input[type="date"] { display: block; max-width: 100%; }
+.date-input { position: relative; }
+.date-hint {
+  display: none; position: absolute; inset-inline-start: 9px; inset-block-start: 50%;
+  transform: translateY(-50%); color: var(--ink); pointer-events: none;
+}
+@supports selector(input::-webkit-datetime-edit) {
+  /* Keep the native segments visible during editing, including incomplete dates. */
+  :is(#request-date:invalid, #visit-date):not(:focus, [data-date-entered]) {
+    --date-edit-opacity: 0;
+  }
+  :is(#request-date:invalid, #visit-date):not(:focus, [data-date-entered]) + .date-hint {
+    display: block;
+  }
+  .date-input input::-webkit-datetime-edit { opacity: var(--date-edit-opacity, 1); }
+}
 input[type="checkbox"] { accent-color: var(--carbon); inline-size: 18px; block-size: 18px; margin: 0; flex-shrink: 0; }
 input[aria-invalid="true"] { border-color: var(--stamp); }
 textarea { display: block; resize: vertical; }
@@ -131,6 +146,14 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
 .large-items { margin-block: 12px; }
 .large-items .inline-actions { column-gap: 20px; }
 .request-copy { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--ink); }
+#request-text { resize: none; }
+@supports (field-sizing: content) {
+  #request-text {
+    field-sizing: content;
+    /* Match the nine rows plus vertical padding and borders. */
+    min-block-size: calc(9lh + 18px);
+  }
+}
 .request-copy .inline-actions { margin-top: 12px; }
 .request-copy p { margin-top: 8px; }
 
@@ -153,7 +176,7 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
 #decision-tools > .inline-actions { margin-block: 12px; }
 .visit-date { margin-block: 12px; }
 .visit-date .inline-actions { flex-wrap: wrap; }
-.visit-date input { flex: 0 1 208px; }
+.visit-date .date-input { flex: 0 1 208px; }
 .mobile-request { position: fixed; z-index: 2; inset: auto 0 0; padding: 8px var(--gutter) calc(8px + env(safe-area-inset-bottom)); background: var(--kraft); border-top: var(--stroke); }
 .mobile-request .button { width: 100%; }
 body:has(.workspace) { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
