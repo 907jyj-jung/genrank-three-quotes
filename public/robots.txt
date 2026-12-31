@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://907jyj-jung.github.io/genrank-three-quotes/sitemap-index.xml
+Sitemap: https://injaej.github.io/genrank-three-quotes/sitemap-index.xml

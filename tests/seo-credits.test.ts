@@ -9,7 +9,7 @@ import {
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = (path: string) => readFileSync(join(root, path), 'utf8').replaceAll('\r\n', '\n');
-const site = 'https://907jyj-jung.github.io/genrank-three-quotes/';
+const site = 'https://injaej.github.io/genrank-three-quotes/';
 
 describe('SEO and creator credits', () => {
   it('uses the submitted titles and descriptions on every page', () => {
@@ -82,7 +82,7 @@ describe('SEO and creator credits', () => {
 
     const config = source('astro.config.mjs');
     expect(config).toContain("base = '/genrank-three-quotes/'");
-    expect(config).toContain("site: 'https://907jyj-jung.github.io'");
+    expect(config).toContain("site: 'https://injaej.github.io'");
     expect(config).toContain('@astrojs/sitemap');
   });
 
@@ -101,8 +101,8 @@ describe('SEO and creator credits', () => {
     expect(calendar.split('\r\n')).toContain('PRODID:-//injaej//GenRank Three Quotes//KO');
 
     const withoutRepositoryUrls = (text: string) => text
-      .replaceAll('https://907jyj-jung.github.io', '')
-      .replaceAll('https://github.com/907jyj-jung/', '');
+      .replaceAll('https://injaej.github.io', '')
+      .replaceAll('https://github.com/injaej/', '');
     for (const text of [layout, readme, license, calendar]) {
       expect(withoutRepositoryUrls(text)).not.toContain('907jyj-jung');
     }
