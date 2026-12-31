@@ -4,6 +4,7 @@ import { withBase } from '../lib/links';
 import { readStoredState, resumeTarget } from '../lib/reliability';
 import { snapshotSchema } from '../lib/schema';
 import { selectQuotes, type Slot } from '../lib/select';
+import { snapshotFailureMessage, snapshotReadFailure } from '../lib/stability-states';
 import { saveWorkspace } from '../lib/storage';
 import { builtWeeklyDiff } from '../lib/weekly-data';
 import { initialState, reconcileState, STAGES, STORAGE_KEY, type Selection, type Stage, type WorkspaceState } from '../lib/workspace';
@@ -303,12 +304,17 @@ function start(root: HTMLElement) {
     }
   });
 
-  async function loadSnapshot(manual = false) {
+  async function loadSnapshot(manual = false, keyboard = false) {
     if (loadingSnapshot) return;
     loadingSnapshot = true;
     const status = get('#snapshot-status');
     const message = get('#snapshot-message');
     const retry = get<HTMLButtonElement>('#snapshot-retry');
+    let moveFocus = keyboard && document.activeElement === retry;
+    const trackFocus = (event: FocusEvent) => {
+      if (event.target !== retry && event.target !== document.body) moveFocus = false;
+    };
+    if (moveFocus) document.addEventListener('focusin', trackFocus, true);
     const controller = new AbortController();
     refreshController?.abort();
     refreshController = controller;
@@ -326,10 +332,16 @@ function start(root: HTMLElement) {
     const timeout = window.setTimeout(() => controller.abort(), 8000);
     const weeklyRequest = fetchWeeklyDiff(fallbackWeeklyDiff, controller.signal);
     retry.hidden = true;
+    let stage: 'fetch' | 'json' | 'schema' | 'render' = 'fetch';
+    let response: Response | undefined;
     try {
-      const response = await fetch(withBase('data/snapshot.json'), { signal: controller.signal, cache: 'no-cache' });
+      response = await fetch(withBase('data/snapshot.json'), { signal: controller.signal, cache: 'no-cache' });
       if (!response.ok) throw new Error('snapshot');
-      const next = snapshotSchema.parse(await response.json());
+      stage = 'json';
+      const data = await response.json();
+      stage = 'schema';
+      const next = snapshotSchema.parse(data);
+      stage = 'render';
       if (JSON.stringify(next) !== JSON.stringify(model.snapshot)) {
         const changedWeek = next.weekStart !== model.snapshot.weekStart;
         model.snapshot = next;
@@ -350,13 +362,24 @@ function start(root: HTMLElement) {
         }
       }
       status.hidden = true;
-    } catch {
+      if (moveFocus && (document.activeElement === document.body || document.activeElement === retry)) {
+        const heading = get('h1');
+        heading.tabIndex = -1;
+        heading.focus();
+      }
+    } catch (error) {
+      const failure = response && !response.ok
+        ? { kind: 'http' as const, status: response.status }
+        : stage === 'fetch' || stage === 'json'
+          ? snapshotReadFailure(error, controller.signal, stage)
+          : { kind: stage };
       status.hidden = false;
-      message.textContent = '문의처 기록을 불러오지 못했습니다. 연결을 확인하고 다시 불러 주세요.';
+      message.textContent = snapshotFailureMessage(failure);
       retry.hidden = false;
     } finally {
       loadingSnapshot = false;
       clearTimeout(loading);
+      document.removeEventListener('focusin', trackFocus, true);
       const stale = document.querySelector<HTMLElement>('[data-stale]')!;
       note(stale, staleMessage(model.snapshot.weekStart));
       updateDock();
@@ -365,6 +388,6 @@ function start(root: HTMLElement) {
     clearTimeout(timeout);
     if (refreshController === controller) panels.setWeeklyDiff(nextDiff, conditions.activeSelection());
   }
-  get('#snapshot-retry').addEventListener('click', () => { void loadSnapshot(true); });
+  get('#snapshot-retry').addEventListener('click', (event) => { void loadSnapshot(true, event.detail === 0); });
   void loadSnapshot();
 }

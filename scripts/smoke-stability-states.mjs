@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { mkdir, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
@@ -154,16 +155,15 @@ async function holdSnapshotBody(page) {
         },
       });
       const response = new Response(stream, { headers: { 'Content-Type': 'application/json' } });
-      // The observer can finish reading valid JSON while the app's stream stays open.
-      response.clone = () => {
-        const clone = new Response(body, { headers: response.headers });
-        const text = clone.text.bind(clone);
-        clone.text = async () => {
-          const result = await text();
-          performance.mark('snapshot-clone-read');
-          return result;
-        };
-        return clone;
+      const json = response.json.bind(response);
+      response.json = async () => {
+        performance.mark('snapshot-body-read');
+        try {
+          return await json();
+        } catch (error) {
+          if (signal.aborted) performance.mark('snapshot-body-read-aborted');
+          throw error;
+        }
       };
       return Promise.resolve(response);
     };
@@ -185,7 +185,7 @@ try {
   }
 
   await mkdir(screenshotDir, { recursive: true });
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.GENRANK_TEST_CHROMIUM });
 
   for (const viewport of viewports) {
     await scenario(viewport, 'normal snapshot', async (page) => {
@@ -283,10 +283,10 @@ try {
       await page.goto(url);
       await checkSlowNotice(page);
       await checkError(page, timeoutMessage);
-      const [partial, clone, abort] = await page.evaluate(() =>
-        ['snapshot-partial-body', 'snapshot-clone-read', 'snapshot-body-abort'].map((name) =>
+      const [partial, read, abort, readAborted] = await page.evaluate(() =>
+        ['snapshot-partial-body', 'snapshot-body-read', 'snapshot-body-abort', 'snapshot-body-read-aborted'].map((name) =>
           performance.getEntriesByName(name)[0]?.startTime));
-      assert.ok(partial <= clone && clone < abort, 'valid clone read before the partial body aborted');
+      assert.ok(partial <= read && read < abort && abort <= readAborted, 'app body read started before the timeout and rejected on abort');
       assert.ok(abort - partial >= 7700, 'snapshot body aborted after the app timeout');
     });
 
@@ -308,3 +308,9 @@ try {
   await browser?.close();
   await server?.stop();
 }
+
+const regression = spawnSync(process.execPath, ['--test', join(project, 'scripts/test-stability-p3.mjs')], {
+  stdio: 'inherit',
+});
+if (regression.error) throw regression.error;
+assert.equal(regression.status, 0, 'P3 stability regression tests failed');
