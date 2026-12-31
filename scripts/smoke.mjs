@@ -391,22 +391,22 @@ try {
       const date = mobile.locator(`#${id}`);
       const hint = mobile.locator(`#${id}-hint`);
       assert.equal(await date.inputValue(), value, `${id} restored at ${width}px`);
-      assert.equal(await hint.isVisible(), false, `${id} restored value hides hint`);
+      assert.deepEqual([await hint.isVisible(), await hint.textContent(), await date.inputValue()], [true, ({ '2027-02-06': '2027년 2월 6일', '2027-01-15': '2027년 1월 15일' })[value], value], `${id} restored value shows Korean date`);
       await date.fill('');
       await date.blur();
       await assertEmptyDate(date, hint, label);
       if (width === 320) await overflow(mobile, `${id} empty at ${width}px`);
       await date.focus();
-      assert.equal(await hint.isVisible(), false, `${id} focused date hides hint`);
-      assert.equal(await date.evaluate((input) => getComputedStyle(input).getPropertyValue('--date-edit-opacity').trim()), '');
+      assert.deepEqual([await hint.isVisible(), await hint.textContent()], [true, label], `${id} focused date shows Korean placeholder`);
+      assert.equal(await date.evaluate((input) => getComputedStyle(input).getPropertyValue('--date-edit-opacity').trim()), '0');
       await date.press('ArrowUp');
       await date.blur();
       assert.equal(await date.evaluate((input) => input.validity.badInput), true, `${id} partially entered`);
-      assert.equal(await hint.isVisible(), false, `${id} partial date hides hint`);
+      assert.deepEqual([await hint.isVisible(), await hint.textContent()], [true, '날짜 입력 중'], `${id} partial date shows Korean incomplete text`);
       await date.fill(value);
       await date.blur();
       assert.equal(await date.inputValue(), value);
-      assert.equal(await hint.isVisible(), false, `${id} filled date hides hint`);
+      assert.deepEqual([await hint.isVisible(), await hint.textContent(), await date.inputValue()], [true, ({ '2027-02-06': '2027년 2월 6일', '2027-01-15': '2027년 1월 15일' })[value], value], `${id} filled value shows Korean date`);
     }
   }
   await mobile.getByRole('button', { name: '결정 취소' }).click();
