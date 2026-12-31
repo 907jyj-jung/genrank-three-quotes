@@ -1,23 +1,33 @@
 ---
 import Comparison from './Comparison.astro';
-import { withBase } from '../lib/links';
+import { buildInsights, computeConditionComposition, computeRawVsSelected } from '../lib/insights';
+import { questionLink, withBase } from '../lib/links';
 import { renderSheets } from '../lib/render-sheets';
 import { selectQuotes } from '../lib/select';
-import { snapshot } from '../lib/site-data';
+import { snapshot, weeklyDiff } from '../lib/site-data';
+import { conditionLabel, formatConditionInsight, formatRawComparison, formatRegionInsight, formatWeeklyDiff, weeklyRegionAttributes } from '../lib/v2-ui';
 import { initialState, LARGE_ITEMS, regionGroups, type Selection } from '../lib/workspace';
 
 interface Props { heading: string; description: string; selection: Selection; preset?: boolean }
 const { heading, description, selection, preset = false } = Astro.props;
 const state = initialState(selection, selectQuotes(snapshot, selection).cards);
+const insights = buildInsights(snapshot);
+const composition = selection.conditionSlugs.length === 1 ? insights.conditions[selection.conditionSlugs[0]] : undefined;
+const labels = conditionLabel(snapshot, selection.conditionSlugs);
+const conditionSentence = formatConditionInsight(composition ?? computeConditionComposition(snapshot, selection.conditionSlugs), labels);
+const regionSentence = formatRegionInsight(insights.regions[selection.regionSlug ?? ''] ?? null);
+const raw = formatRawComparison(computeRawVsSelected(snapshot, selection, state.cards.map((card) => card?.id ?? null)),
+  state.cards.flatMap((card) => card ? [card.name] : []));
+const weeklyLines = formatWeeklyDiff(weeklyDiff, snapshot, selection);
+const weeklyRegions = weeklyRegionAttributes(weeklyDiff, weeklyLines, snapshot, selection);
 const groups = regionGroups(snapshot.regions);
 const quoteFields = [
   { name: 'origin', label: '출발 동네' },
   { name: 'destination', label: '도착 동네' },
   { name: 'sizePyeong', label: '집 크기 (평)' },
 ] as const;
-const presetLabels = selection.conditionSlugs.map((slug) => snapshot.conditions.find((condition) => condition.slug === slug)?.label ?? '');
 const pickedRegion = snapshot.regions.find(({ slug }) => slug === selection.regionSlug)?.name;
-const summary = [...presetLabels, pickedRegion].filter(Boolean).join(', ');
+const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 빼기' : ''].filter(Boolean).join(', ');
 ---
 <div class="workspace" data-workspace data-selection={JSON.stringify(selection)} data-preset={String(preset)}>
   <div class="page-intro">
@@ -41,9 +51,13 @@ const summary = [...presetLabels, pickedRegion].filter(Boolean).join(', ');
   </div>
   <p class="visually-hidden" id="live-message" role="status" aria-live="polite"></p>
   <noscript><p class="notice">조건을 바꾸거나 견적을 기록하려면 자바스크립트를 켜 주세요.</p></noscript>
+  <div id="weekly-return-banner" class="notice return-banner" role="status" aria-live="polite" hidden>
+    <p id="weekly-return-message"></p>
+    <button type="button" class="button" id="weekly-return-open">달라진 내용 보기</button>
+  </div>
   <div class="workbench">
     <aside id="conditions" class="sheet conditions" tabindex="-1" aria-label="이사 조건">
-      <details id="condition-details" open>
+      <details id="condition-details">
         <summary id="condition-summary">
           <span>어떤 이사인가요?</span>
           <span id="condition-current">{summary || '선택한 조건 없음'}</span>
@@ -82,15 +96,45 @@ const summary = [...presetLabels, pickedRegion].filter(Boolean).join(', ');
         </div>
       </div>
     </aside>
-    <section class="sheet-pile" id="sheets" aria-label="견적 문의처 세 곳" tabindex="-1">
-      <p id="sheet-feedback" class="notice" hidden></p>
-      <div class="sheet-stack" id="sheet-stack" set:html={renderSheets(snapshot, state)} />
-      <p class="small weekly-refresh-note">다음 주 새 기록이 나오면 세 장이 바뀔 수 있어요</p>
-      <div class="pile-actions inline-actions">
-        <a href={withBase('method/')}>이 선택이 나온 규칙 보기</a>
-        <a class="button primary" href="#request">이 세 곳으로 요청서 쓰기</a>
-      </div>
-    </section>
+    <div class="workbench-sheets">
+      <section id="evidence-strip" class="evidence-strip" aria-label="근거 수치">
+        <p id="evidence-condition-line" class="evidence-line" title={conditionSentence ?? undefined} hidden={!conditionSentence}>{conditionSentence}</p>
+        {regionSentence && <p id="evidence-region-line" class="evidence-line" data-region-insight={selection.regionSlug} title={regionSentence}>{regionSentence}</p>}
+        <div class="inline-actions evidence-actions">
+          <button type="button" class="button plain toggle-button" id="raw-compare-toggle" aria-expanded="false" aria-controls="raw-compare-panel">AI 원본 뜯어보기</button>
+          <button type="button" class="button plain toggle-button" id="weekly-diff-toggle" aria-expanded="false" aria-controls="weekly-diff-panel">지난주와 달라진 세 장</button>
+        </div>
+      </section>
+      <section id="raw-compare-panel" class="copy-sheet" aria-label="AI 원본 대조" hidden>
+        <div class="copy-sheet-header">
+          <h2>사본: 필터 없이 AI 답변 그대로 뽑은 세 곳</h2>
+          <div class="review-stamp" id="raw-compare-stamp">{raw.stamp.map((label) => <span>{label}</span>)}</div>
+        </div>
+        <p id="raw-compare-cards">{raw.rawCards}</p>
+        <p id="raw-compare-summary" hidden={!raw.summary}>{raw.summary}</p>
+        <p id="raw-compare-selected">{raw.selectedSummary}</p>
+        <div id="raw-compare-evidence">
+          {conditionSentence && <p>{conditionSentence}</p>}
+          {regionSentence && <p data-region-insight={selection.regionSlug}>{regionSentence}</p>}
+        </div>
+        <div class="inline-actions small">
+          <a id="raw-compare-source" href={questionLink(selection.conditionSlugs[0] ?? null)} target="_blank" rel="noopener">근거: {snapshot.weekStart} 주 GenRank 원본 질문 보기</a>
+          <span>출처: GenRank.com</span>
+        </div>
+      </section>
+      <section id="weekly-diff-panel" class="weekly-panel" aria-label="지난주와 달라진 세 장" tabindex="-1" hidden>
+        {weeklyLines.map((line, index) => <p data-region-insight={weeklyRegions[index]}>{line}</p>)}
+      </section>
+      <section class="sheet-pile" id="sheets" aria-label="견적 문의처 세 곳" tabindex="-1">
+        <p id="sheet-feedback" class="notice" hidden></p>
+        <div class="sheet-stack" id="sheet-stack" set:html={renderSheets(snapshot, state)} />
+        <p class="small weekly-refresh-note">다음 주 새 기록이 나오면 세 장이 바뀔 수 있어요</p>
+        <div class="pile-actions inline-actions">
+          <a href={withBase('method/')}>이 선택이 나온 규칙 보기</a>
+          <a class="button primary" href="#request">이 세 곳으로 요청서 쓰기</a>
+        </div>
+      </section>
+    </div>
   </div>
   <section id="request" class="sheet workflow" aria-labelledby="request-heading" tabindex="-1">
     <h2 id="request-heading">견적 요청서</h2>
@@ -158,6 +202,8 @@ const summary = [...presetLabels, pickedRegion].filter(Boolean).join(', ');
         <button class="button primary" type="button" id="calendar-move">이사 날짜를 캘린더에 저장</button>
         <button class="button" type="button" id="save-image">비교 결과를 이미지로 저장</button>
       </div>
+      <label class="check-row calendar-recheck-row"><input type="checkbox" id="calendar-recheck" aria-describedby="calendar-recheck-reason" /> 이사 2주 전 주간 변화 다시 확인 일정 함께 넣기</label>
+      <p class="small calendar-recheck-reason" id="calendar-recheck-reason" hidden>이사일이 2주 안쪽이라 재확인 일정을 넣을 수 없어요</p>
       <p class="field-error" id="date-warning" hidden>이사 날짜를 저장하려면 <a href="#request-date">요청서의 이사 날짜</a>를 채우세요.</p>
       <div class="inline-form visit-date">
         <label for="visit-date">방문 견적 날짜</label>

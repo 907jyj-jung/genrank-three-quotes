@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createCalendarEvent, createMoveCalendar, foldCalendarLine } from '../src/lib/calendar';
+import { canAddRecheckReminder, createCalendarEvent, createMoveCalendar, foldCalendarLine } from '../src/lib/calendar';
 import { categoryLink, entityLink, mapLink, questionLink, withBase } from '../src/lib/links';
 import { compareQuotes, formatQuoteRequest, parseWon, QUOTE_CONFIRMATIONS, validateQuoteRequest } from '../src/lib/quote';
 
@@ -62,6 +62,55 @@ describe('calendar and links', () => {
     const text = createCalendarEvent({ date: '2028-02-29', title: '줄\r\nEND:VEVENT\\', stamp, uid: 'leap@example.org' });
     expect(text).toContain('DTEND;VALUE=DATE:20280301');
     expect(text).toContain('SUMMARY:줄\\nEND:VEVENT\\\\');
+  });
+
+  it('preserves the original calendar bytes when the recheck option is false or omitted', () => {
+    const event = { date: '2027-01-08', moverName: '우리 이사', stamp, uid: 'move-1@example.org' };
+    const original = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//injaej//GenRank Three Quotes//KO', 'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT', 'UID:move-1@example.org', 'DTSTAMP:20261229T010203Z',
+      'DTSTART;VALUE=DATE:20270108', 'DTEND;VALUE=DATE:20270109', 'SUMMARY:이사 (우리 이사)',
+      'END:VEVENT', 'END:VCALENDAR', '',
+    ].join('\r\n');
+    expect(createMoveCalendar(event)).toBe(original);
+    expect(createMoveCalendar({ ...event, includeRecheckReminder: false })).toBe(original);
+  });
+
+  it('adds a separate all-day recheck event fourteen days before the move across a year boundary', () => {
+    const text = createMoveCalendar({
+      date: '2027-01-08', moverName: '우리 이사', stamp: new Date('2026-12-20T01:02:03.123Z'), uid: 'move-1@example.org', includeRecheckReminder: true,
+    });
+    expect(text.startsWith('BEGIN:VCALENDAR\r\nVERSION:2.0\r\n')).toBe(true);
+    expect(text.endsWith('END:VCALENDAR\r\n')).toBe(true);
+    expect(text.match(/BEGIN:VCALENDAR/g)).toHaveLength(1);
+    expect(text.match(/END:VCALENDAR/g)).toHaveLength(1);
+    expect(text.split('\r\n').every((line) => Buffer.byteLength(line) <= 75)).toBe(true);
+    const events = [...text.replaceAll('\r\n ', '').matchAll(/BEGIN:VEVENT\r\n([\s\S]*?)END:VEVENT\r\n/g)];
+    expect(events).toHaveLength(2);
+    expect(events[0][1]).toContain('DTSTART;VALUE=DATE:20270108\r\nDTEND;VALUE=DATE:20270109\r\n');
+    expect(events[1][1].split('\r\n')).toEqual([
+      'UID:move-1@example.org-recheck', 'DTSTAMP:20261220T010203Z',
+      'DTSTART;VALUE=DATE:20261225', 'DTEND;VALUE=DATE:20261226',
+      'SUMMARY:이사 2주 전 주간 변화 다시 확인 (우리 이사)',
+      'DESCRIPTION:매주 화요일 갱신되는 이사 견적 세 장에서 지난주와 달라진 업체를 다시 확인하세요.', '',
+    ]);
+  });
+
+  it.each(['2026-12-20', '2026-12-29', '2026-12-30', '2027-01-11', '2027-01-12'])(
+    'never emits a past or same-day recheck reminder for a move on %s', (date) => {
+      const event = { date, moverName: '우리 이사', stamp, uid: 'move-1@example.org' };
+      expect(canAddRecheckReminder(date, stamp)).toBe(false);
+      const text = createMoveCalendar({ ...event, includeRecheckReminder: true });
+      expect(text).toBe(createMoveCalendar(event));
+      expect(text).not.toContain('-recheck');
+    },
+  );
+
+  it('allows the recheck reminder when the move is fifteen days away in Korea', () => {
+    expect(canAddRecheckReminder('2027-01-13', stamp)).toBe(true);
+    const text = createMoveCalendar({ date: '2027-01-13', moverName: '우리 이사', stamp, uid: 'move-1@example.org', includeRecheckReminder: true });
+    expect(text).toContain('DTSTART;VALUE=DATE:20261230');
+    expect(canAddRecheckReminder('2027-01-13', new Date('2026-12-29T15:00:00.000Z'))).toBe(false);
   });
 
   it('encodes source and map links and uses the site base', () => {
