@@ -1,0 +1,9 @@
+---
+import type { BoxSide } from '../lib/box-side';
+import { renderBoxSide } from '../lib/render-box-side';
+
+interface Props { side: BoxSide | null; evidence?: string | null }
+const { side, evidence } = Astro.props;
+---
+<div id="box-side" hidden={!side} set:html={renderBoxSide(side)} />
+{evidence && <p class="box-side-evidence" data-box-side-evidence>{evidence}</p>}

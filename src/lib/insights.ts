@@ -63,6 +63,10 @@ function families(snapshot: Snapshot, mentions: Evidence['mentions']): Set<strin
   }));
 }
 
+export function nationalMentionFamilies(snapshot: Snapshot): ReadonlySet<string> {
+  return families(snapshot, sumEvidence(snapshot.conditions).mentions);
+}
+
 function regionalEcho(snapshot: Snapshot, region: Region, nationalFamilies: ReadonlySet<string>): RegionInsight {
   const stat = composition(snapshot, region.mentions);
   let localOnlyMentions = 0;
@@ -79,7 +83,7 @@ function regionalEcho(snapshot: Snapshot, region: Region, nationalFamilies: Read
 
 export function computeRegionalEcho(snapshot: Snapshot, regionSlug: string): RegionInsight | null {
   const region = snapshot.regions.find(({ slug }) => slug === regionSlug);
-  return region ? regionalEcho(snapshot, region, families(snapshot, sumEvidence(snapshot.conditions).mentions)) : null;
+  return region ? regionalEcho(snapshot, region, nationalMentionFamilies(snapshot)) : null;
 }
 
 function insightCard(snapshot: Snapshot, id: string, evidence: Evidence): InsightCard[] {
@@ -176,7 +180,7 @@ export function computeRawVsSelected(
 export function buildInsights(snapshot: Snapshot): Insights {
   const conditions = Object.fromEntries(snapshot.conditions.map(({ slug, label, trials, mentions }) =>
     [slug, { slug, label, trials, ...composition(snapshot, mentions) }]));
-  const nationalFamilies = families(snapshot, sumEvidence(snapshot.conditions).mentions);
+  const nationalFamilies = nationalMentionFamilies(snapshot);
   const regions = Object.fromEntries(snapshot.regions.map((region) =>
     [region.slug, regionalEcho(snapshot, region, nationalFamilies)]));
   const comparisons: Insights['comparisons'] = {};

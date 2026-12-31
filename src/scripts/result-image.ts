@@ -2,7 +2,7 @@ import { formatWon } from '../lib/workspace';
 
 type ImageRow = { name: string; total: number | null; crew: string; extras: string; chosen: boolean };
 
-function canvasLines(context: CanvasRenderingContext2D, text: string, width: number, limit: number) {
+export function canvasLines(context: CanvasRenderingContext2D, text: string, width: number, limit: number) {
   const lines: string[] = [];
   let line = '';
   for (const character of text.replace(/\s+/g, ' ').trim()) {

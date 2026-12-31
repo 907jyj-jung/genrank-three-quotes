@@ -9,5 +9,5 @@ export function getStaticPaths() {
 const { page } = Astro.props;
 ---
 <Layout meta={page.meta}>
-  <Workspace preset selection={page.selection} heading={page.heading} description={page.description} />
+  <Workspace preset showBoxSideEvidence selection={page.selection} heading={page.heading} description={page.description} />
 </Layout>

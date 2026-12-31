@@ -8,6 +8,7 @@ import { snapshotFailureMessage, snapshotReadFailure } from '../lib/stability-st
 import { saveWorkspace } from '../lib/storage';
 import { builtWeeklyDiff } from '../lib/weekly-data';
 import { initialState, reconcileState, STAGES, STORAGE_KEY, type Selection, type Stage, type WorkspaceState } from '../lib/workspace';
+import { bindBoxSide } from './box-side';
 import { bindCards } from './card-actions';
 import { bindComparison } from './comparison';
 import { bindConditions } from './conditions';
@@ -70,6 +71,7 @@ function start(root: HTMLElement) {
 
   const request = bindRequest(model);
   const panels = bindV2Panels(model, fallbackWeeklyDiff);
+  const renderBoxSide = bindBoxSide(model);
   const conditions = bindConditions(model, refresh, renderSelection);
   const cards = bindCards(model, {
     refresh() { comparison.render(true); decision(); panels.render(conditions.activeSelection()); },
@@ -92,7 +94,9 @@ function start(root: HTMLElement) {
 
   function renderSelection() {
     cards.render();
-    panels.render(conditions.activeSelection());
+    const active = conditions.activeSelection();
+    panels.render(active);
+    renderBoxSide(active.regionSlug);
   }
 
   function refresh() {
