@@ -22,19 +22,48 @@ input:not([type="checkbox"]), select, textarea {
 }
 input[type="date"] { display: block; max-width: 100%; }
 .date-input { position: relative; }
-.date-hint {
-  display: none; position: absolute; inset-inline-start: 9px; inset-block-start: 50%;
-  transform: translateY(-50%); color: var(--ink); pointer-events: none;
+@media (hover: hover) and (pointer: fine) {
+  .date-input input { cursor: pointer; }
 }
+.date-hint {
+  display: none; position: absolute; inset-inline-start: 9px; inset-inline-end: 36px;
+  inset-block-start: 50%; transform: translateY(-50%);
+  color: var(--ink); pointer-events: none; line-height: 1.4;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.date-hint[data-date-state="filled"] { color: var(--carbon); }
 @supports selector(input::-webkit-datetime-edit) {
-  /* Keep the native segments visible during editing, including incomplete dates. */
-  :is(#request-date:invalid, #visit-date):not(:focus, [data-date-entered]) {
-    --date-edit-opacity: 0;
-  }
-  :is(#request-date:invalid, #visit-date):not(:focus, [data-date-entered]) + .date-hint {
-    display: block;
-  }
   .date-input input::-webkit-datetime-edit { opacity: var(--date-edit-opacity, 1); }
+}
+@media (scripting: enabled) {
+  .date-input input { --date-edit-opacity: 0; caret-color: transparent; }
+  .date-input .date-hint { display: block; }
+}
+.date-input[data-date-enhanced] input { --date-edit-opacity: 0; caret-color: transparent; }
+.date-input[data-date-enhanced] .date-hint { display: block; }
+@supports not selector(input::-webkit-datetime-edit) {
+  @media (scripting: enabled) {
+    .date-input input { color: transparent; }
+  }
+  .date-input[data-date-enhanced] input { color: transparent; }
+}
+@media (scripting: none) {
+  @supports selector(input::-webkit-datetime-edit) {
+    :is(#request-date:invalid, #visit-date):not(:focus) {
+      --date-edit-opacity: 0;
+    }
+    :is(#request-date:invalid, #visit-date):not(:focus) + .date-hint {
+      display: block;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .date-hint { color: FieldText; }
+  .date-input input:disabled + .date-hint { color: GrayText; }
+  @supports not selector(input::-webkit-datetime-edit) {
+    .date-hint { background: Field; }
+  }
 }
 input[type="checkbox"] { accent-color: var(--carbon); inline-size: 18px; block-size: 18px; margin: 0; flex-shrink: 0; }
 input[aria-invalid="true"] { border-color: var(--stamp); }
