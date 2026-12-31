@@ -89,7 +89,11 @@ export function bindV2Panels(model: WorkspaceDom, initialDiff: WeeklyDiff) {
     const ids = state.cards.map((card) => card?.id ?? null);
     const names = state.cards.flatMap((card) => card ? [card.name] : []);
     const raw = formatRawComparison(computeRawVsSelected(snapshot, selection, ids), names);
-    rawStamp.replaceChildren(...raw.stamp.map((line) => textNode('span', line)));
+    const visibleStamp = textNode('span', raw.stamp.join(''));
+    visibleStamp.setAttribute('aria-hidden', 'true');
+    const accessibleStamp = textNode('span', raw.stampLabel);
+    accessibleStamp.className = 'visually-hidden';
+    rawStamp.replaceChildren(visibleStamp, accessibleStamp);
     get('#raw-compare-cards').textContent = raw.rawCards;
     note(get('#raw-compare-summary'), raw.summary);
     get('#raw-compare-selected').textContent = raw.selectedSummary;

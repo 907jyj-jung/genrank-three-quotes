@@ -1,4 +1,4 @@
-import { evidenceSentences, fallbackMessage } from './evidence';
+import { evidenceSentences, fallbackMessage, SHEET_OVERLAP_SENTENCE } from './evidence';
 import { entityLink, mapLink, questionLink, withBase } from './links';
 import { moverKeys } from './routes';
 import { httpUrl, type Snapshot } from './schema';
@@ -58,7 +58,7 @@ export function renderSheets(snapshot: Snapshot, state: WorkspaceState, base?: s
       })),
     } : evidenceCard;
     const evidence = displayCard && saved && (!missing || saved.source === 'manual')
-      ? evidenceSentences(displayCard, slot, snapshot.graph, cards[0]).map((sentence) => `<p>${e(sentence)}</p>`).join('')
+      ? evidenceSentences(displayCard, slot, snapshot.graph, cards[0]).map((sentence) => `<p${sentence === SHEET_OVERLAP_SENTENCE ? ' class="sheet-overlap-term"' : ''}>${e(sentence)}</p>`).join('')
       : '';
     const fallback = card && card.source !== 'manual' && card.fallbackReason
       ? `<p class="fallback-note">${e(fallbackMessage(card.fallbackReason))}</p>` : '';

@@ -12,6 +12,8 @@ export function fallbackMessage(reason: FallbackReason) {
   return fallbackCopy[reason];
 }
 
+export const SHEET_OVERLAP_SENTENCE = '앞의 두 곳과 겹침이 상대적으로 낮은 곳입니다.';
+
 export function evidenceSentences(card: Card, slot: Slot, graph: Snapshot['graph'], first?: Card | null): string[] {
   if (card.source === 'manual') return ['직접 넣은 업체'];
   const questions = card.evidence.map(({ question }) => `‘${question}’`).join(' 및 ');
@@ -20,7 +22,7 @@ export function evidenceSentences(card: Card, slot: Slot, graph: Snapshot['graph
     ? `${questions} 두 질문의 최근 4주 답변을 합친 ${trials}개 중 ${card.mentions}개에서 이름이 나왔습니다.`
     : `${questions}에 대한 최근 4주 답변 ${trials}개 중 ${card.mentions}개에서 이름이 나왔습니다.`;
   if (slot === 2 && card.source === 'national') {
-    return ['앞의 두 곳과 함께 언급된 비율이 상대적으로 낮은 곳입니다.', base];
+    return [SHEET_OVERLAP_SENTENCE, base];
   }
   if (slot !== 1 || !first) return [base];
   const firstId = first.source === 'manual' ? first.matchedId : first.id;
