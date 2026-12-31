@@ -33,6 +33,16 @@ export type CompositionStat = {
   moverPct: Pct | null;
 };
 
+export type GlobalInsights = {
+  nationalComposition: CompositionStat;
+  regionalComposition: CompositionStat;
+  coMentionOver50Count: number;
+  coMentionTotalEdges: number;
+  regionalNationalEchoPct: Pct | null;
+  zeroLocalRegionCount: number;
+  avgRegionPairJaccardPct: Pct | null;
+};
+
 /** 조건 하나의 중개 앱 비중. 지역 선택과 무관하다. */
 export type ConditionInsight = CompositionStat & {
   slug: string;

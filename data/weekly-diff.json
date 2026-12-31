@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "status": "empty",
+  "currentWeek": "2026-12-27",
+  "previousWeek": null,
+  "nextRefreshDate": "2027-01-05",
+  "emptyReason": "no-previous-snapshot",
+  "byCondition": {},
+  "weeklyHistory": null
+}

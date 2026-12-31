@@ -1,4 +1,5 @@
 export const WEEKLY_CAP = 60;
+export const HISTORY_BACKFILL_CALLS = 8;
 export const BUDGET_EXIT_CODE = 42;
 export const LEDGER_EXIT_CODE = 43;
 export const MONTHLY_CAP = 400;

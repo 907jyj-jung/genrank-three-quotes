@@ -100,6 +100,7 @@ function createSeedRepo(sourceRepo: string, destDir: string, root: string): stri
     '.github/workflows/refresh.yml',
     '.gitignore',
     'scripts/collect.ts',
+    'scripts/history.ts',
     'scripts/usage.ts',
     'scripts/git-usage.ts',
     'src/lib/budget.ts',
@@ -119,20 +120,23 @@ function createSeedRepo(sourceRepo: string, destDir: string, root: string): stri
   return destDir;
 }
 
-beforeAll(() => {
-  sharedRoot = mkdtempSync(join(tmpdir(), 'genrank-wf-seed-'));
-  sharedEmptyGitConfig = join(sharedRoot, 'empty.gitconfig');
-  writeFileSync(sharedEmptyGitConfig, '', 'utf8');
-  sharedPreloadUrl = createPreload(sharedRoot);
-  sharedSeed = createSeedRepo(repoRoot, join(sharedRoot, 'seed'), sharedRoot);
-});
-
-afterEach(() => {
-  for (const root of tempRoots.splice(0)) rmSync(root, { recursive: true, force: true });
-});
-
-afterAll(() => {
-  if (sharedRoot) rmSync(sharedRoot, { recursive: true, force: true });
+it('builds the weekly diff after the guarded backfill and before committing on non-push refreshes', () => {
+  const backfill = workflowText.indexOf('- name: Backfill weekly history');
+  const diff = workflowText.indexOf('- name: Build weekly diff');
+  const commit = workflowText.indexOf('- name: Commit snapshot and usage');
+  expect(workflowText.indexOf('id: collect')).toBeLessThan(backfill);
+  expect(backfill).toBeLessThan(diff);
+  expect(diff).toBeLessThan(commit);
+  expect(commit).toBeLessThan(workflowText.indexOf('- run: npm run build'));
+  for (const step of [workflowText.slice(backfill, diff), workflowText.slice(diff, commit)]) {
+    expect(step).toContain("if: github.event_name != 'push' && github.ref == 'refs/heads/main'");
+    expect(step).toContain('::warning::');
+  }
+  expect(workflowText.slice(backfill, diff)).toContain('node --import tsx scripts/collect-history.ts --push-reservation');
+  expect(workflowText.slice(diff, commit)).toContain('node --import tsx scripts/build-weekly-diff.ts');
+  const script = readFileSync(join(repoRoot, 'scripts', 'collect-history.ts'), 'utf8');
+  expect(script).toContain("const BACKFILL_DATE = '2027-01-05'");
+  expect(script).toContain('if (kstDate !== BACKFILL_DATE) return skip');
 });
 
 function createPreload(root: string): string {
@@ -343,6 +347,21 @@ function createScenario(seedRepo = sharedSeed) {
 }
 
 describe('refresh workflow integration', () => {
+  beforeAll(() => {
+    sharedRoot = mkdtempSync(join(tmpdir(), 'genrank-wf-seed-'));
+    sharedEmptyGitConfig = join(sharedRoot, 'empty.gitconfig');
+    writeFileSync(sharedEmptyGitConfig, '', 'utf8');
+    sharedPreloadUrl = createPreload(sharedRoot);
+    sharedSeed = createSeedRepo(repoRoot, join(sharedRoot, 'seed'), sharedRoot);
+  });
+
+  afterEach(() => {
+    for (const root of tempRoots.splice(0)) rmSync(root, { recursive: true, force: true });
+  });
+
+  afterAll(() => {
+    if (sharedRoot) rmSync(sharedRoot, { recursive: true, force: true });
+  });
   it('configures a fixed concurrency group with cancel-in-progress false', () => {
     expect(workflowText).toMatch(/concurrency:\s*\r?\n\s+group:\s+\S+/);
     expect(workflowText).toMatch(/cancel-in-progress:\s*false/);

@@ -1,11 +1,11 @@
-import { randomUUID } from 'node:crypto';
-import { appendFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { appendFile, readFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import { BUDGET_EXIT_CODE, CALL_PLAN, LEDGER_EXIT_CODE, MAX_PLANNED_CALLS, WEEKLY_CAP, isoWeek, monthlyBudget } from '../src/lib/budget';
 import { acquireUsageLock, readUsageFile, UsageLedgerError, usedIn, withUsage } from './usage';
 import { reserveUsageCommitAndPush } from './git-usage';
+import { atomicWrite, preservePreviousSnapshot, pruneHistory } from './history';
 import { snapshotSchema, type Snapshot } from '../src/lib/schema';
 import {
   detailSchema, graphSchema, questionsSchema, regionsSchema, resultsSchema, runsSchema,
@@ -27,6 +27,7 @@ type Options = {
   snapshotPath?: string;
   fixturePath?: string;
   usagePath?: string;
+  historyDir?: string;
   client?: GenRankClient;
   now?: () => Date;
   report?: (message: string) => void | Promise<void>;
@@ -43,18 +44,6 @@ async function readPrevious(path: string) {
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined;
     throw error;
-  }
-}
-
-async function atomicWrite(path: string, content: string) {
-  const directory = dirname(path);
-  await mkdir(directory, { recursive: true });
-  const temporary = join(directory, `.snapshot-${randomUUID()}.tmp`);
-  try {
-    await writeFile(temporary, content, { encoding: 'utf8', flag: 'wx' });
-    await rename(temporary, path);
-  } finally {
-    await rm(temporary, { force: true });
   }
 }
 
@@ -92,6 +81,7 @@ export async function collectSnapshot({
   snapshotPath = dataPath,
   fixturePath = fixturesPath,
   usagePath = join(dirname(snapshotPath), 'usage.json'),
+  historyDir,
   client: suppliedClient,
   now = () => new Date(),
   report = () => {},
@@ -213,7 +203,11 @@ export async function collectSnapshot({
       status = '기존 스냅샷 유지';
       return { status: 'unchanged', snapshot: current } as const;
     }
+    const archive = historyDir ?? join(dirname(snapshotPath), 'history');
+    const archived = (mode === 'live' || historyDir !== undefined) &&
+      await preservePreviousSnapshot({ previous: current, nextWeekStart: snapshot.weekStart, historyDir: archive });
     await atomicWrite(snapshotPath, serialized);
+    if (archived) await pruneHistory(archive);
     status = `${snapshot.weekStart} 주 스냅샷 생성 · 국내 ${snapshot.conditions.length} · 지역 ${snapshot.regions.length} · 업체 ${Object.keys(snapshot.entities).length}`;
     if (unknownQuestions.length) await reportSafe(`매핑되지 않은 활성 질문 · ${unknownQuestions.map((slug) => JSON.stringify(slug)).join(', ')}`);
     if (unreviewed.length) await reportSafe(`검토하지 않은 업체(unreviewed) ${unreviewed.length}곳을 후보에서 뺐습니다\n${unreviewed.map(([id, name]) => `    ${id} ${JSON.stringify(name)}`).join('\n')}`);

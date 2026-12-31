@@ -30,6 +30,7 @@ type ClientOptions = {
   now?: () => number;
   sleep?: (milliseconds: number) => Promise<void>;
   cap?: number;
+  maxRetries?: number;
 };
 
 function record(value: unknown): Record<string, unknown> {
@@ -50,6 +51,7 @@ export function createGenRankClient({
   now = Date.now,
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   cap = WEEKLY_CAP,
+  maxRetries = MAX_RETRIES,
 }: ClientOptions) {
   const limit = Math.min(cap, WEEKLY_CAP);
   let used = 0;
@@ -143,7 +145,7 @@ export function createGenRankClient({
         }
 
         const retryable = response.status === 503 || (response.status === 429 && code === 'RATE_LIMITED');
-        if (!retryable || attempt >= MAX_RETRIES) throw new GenRankError(response.status, 'HTTP');
+        if (!retryable || attempt >= maxRetries) throw new GenRankError(response.status, 'HTTP');
         delay = retryDelay(response.headers.get('Retry-After'), now());
       } finally {
         reserved -= estimate;

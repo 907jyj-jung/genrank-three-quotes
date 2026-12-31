@@ -152,6 +152,12 @@ export async function commitRefreshAndPush(options: {
   if (collected && existsSync(join(repoRoot, 'data', 'snapshot.json'))) {
     files.push('data/snapshot.json');
   }
+  if (collected && runGit(['ls-files', '--cached', '--others', '--exclude-standard', '--', 'data/history/'], repoRoot).trim()) {
+    files.push('data/history/');
+  }
+  for (const file of ['data/weekly-diff.json', 'data/weekly-history.json']) {
+    if (existsSync(join(repoRoot, file))) files.push(file);
+  }
   runGit(['add', '--', ...files], repoRoot);
   if (tryGit(['diff', '--cached', '--quiet', '--', ...files], repoRoot).ok) {
     return false;

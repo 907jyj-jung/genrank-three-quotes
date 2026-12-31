@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { CALL_PLAN, MONTHLY_CAP, WEEKLY_CAP, monthlyBudget } from '../src/lib/budget';
+import { CALL_PLAN, HISTORY_BACKFILL_CALLS, MAX_PLANNED_CALLS, MONTHLY_CAP, WEEKLY_CAP, monthlyBudget } from '../src/lib/budget';
 import { BudgetExceededError, createGenRankClient } from '../scripts/genrank';
 
 function harness(responses: Response[], cap = WEEKLY_CAP) {
@@ -112,6 +112,8 @@ describe('GenRank request client', () => {
     expect(subtotal + targetDetails).toBe(48);
     expect(subtotal + maxDetails).toBe(50);
     expect(WEEKLY_CAP).toBe(60);
+    expect(MAX_PLANNED_CALLS + HISTORY_BACKFILL_CALLS).toBe(58);
+    expect(MAX_PLANNED_CALLS + HISTORY_BACKFILL_CALLS).toBeLessThanOrEqual(WEEKLY_CAP);
     expect(MONTHLY_CAP).toBe(400);
     expect(monthlyBudget()).toEqual({ estimated: 258, fiveWeeks: 300, withinCap: true });
     expect(monthlyBudget(80)).toEqual({ estimated: 344, fiveWeeks: 400, withinCap: true });
