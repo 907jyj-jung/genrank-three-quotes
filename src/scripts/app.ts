@@ -1,7 +1,7 @@
 import builtSnapshot from '../../data/snapshot.json';
 import { formatKstDateTime, staleMessage } from '../lib/freshness';
 import { withBase } from '../lib/links';
-import { LOADING_NOTICE_MS, readStoredState, resumeTarget, SLOW_RESPONSE_MS, slowResponseNotice, snapshotErrorNotice } from '../lib/reliability';
+import { readStoredState, resumeTarget } from '../lib/reliability';
 import { snapshotSchema } from '../lib/schema';
 import { selectQuotes, type Slot } from '../lib/select';
 import { saveWorkspace } from '../lib/storage';
@@ -312,19 +312,17 @@ function start(root: HTMLElement) {
     const controller = new AbortController();
     refreshController?.abort();
     refreshController = controller;
-    function showLoading() {
-      status.dataset.state = 'loading';
+    let loading = 0;
+    if (manual) {
+      status.hidden = false;
       message.textContent = '최신 문의처 기록을 불러오고 있습니다.';
-      status.hidden = false;
+    } else {
+      status.hidden = true;
+      loading = window.setTimeout(() => {
+        status.hidden = false;
+        message.textContent = '최신 문의처 기록을 불러오고 있습니다.';
+      }, 800);
     }
-    let loading: number | undefined;
-    if (manual) showLoading();
-    else loading = window.setTimeout(showLoading, LOADING_NOTICE_MS);
-    const slow = window.setTimeout(() => {
-      status.dataset.state = 'slow';
-      message.textContent = slowResponseNotice();
-      status.hidden = false;
-    }, SLOW_RESPONSE_MS);
     const timeout = window.setTimeout(() => controller.abort(), 8000);
     const weeklyRequest = fetchWeeklyDiff(fallbackWeeklyDiff, controller.signal);
     retry.hidden = true;
@@ -351,17 +349,14 @@ function start(root: HTMLElement) {
           fetched.textContent = formatKstDateTime(next.fetchedAt);
         }
       }
-      delete status.dataset.state;
       status.hidden = true;
     } catch {
-      status.dataset.state = 'error';
-      message.textContent = snapshotErrorNotice();
       status.hidden = false;
+      message.textContent = '문의처 기록을 불러오지 못했습니다. 연결을 확인하고 다시 불러 주세요.';
       retry.hidden = false;
     } finally {
       loadingSnapshot = false;
       clearTimeout(loading);
-      clearTimeout(slow);
       const stale = document.querySelector<HTMLElement>('[data-stale]')!;
       note(stale, staleMessage(model.snapshot.weekStart));
       updateDock();

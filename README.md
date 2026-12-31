@@ -34,17 +34,6 @@ GenRank.com은 AI 서비스의 답변을 센 기록이며 업체의 품질을 �
 
 입력은 브라우저의 로컬 저장소에 남습니다. 저장을 사용할 수 없는 브라우저에서도 진행 중인 작업은 계속할 수 있습니다.
 
-## 안정성
-
-첫 화면의 기본 이사 조건, 견적 용지 세 장, 근거 문장은 정적 HTML에 포함됩니다. 자바스크립트가 실행되면 첫 화면에 저장된 조건과 작업 내용을 먼저 복원합니다.
-
-1. **빈 결과 안내**는 `src/lib/reliability.ts`의 `emptyResultNotice`가 만듭니다. `src/lib/render-sheets.ts`의 `renderSheets`는 조건이 없거나 일치한 문의처가 0곳이면 `#sheet-empty-state`에 안내를 표시합니다. 조건을 고르거나, 적용 중인 지역과 중개 앱 필터를 풀거나, 아는 업체를 직접 넣을 수 있습니다.
-2. **응답 지연 안내**는 `src/lib/reliability.ts`의 `SLOW_RESPONSE_MS`와 `slowResponseNotice`를 사용합니다. `src/scripts/app.ts`의 `loadSnapshot`은 800ms에 불러오는 중임을 알리고, 1500ms에 `#snapshot-status[data-state="slow"]`에서 현재 화면으로 작업을 이어갈 수 있다고 알립니다.
-3. **데이터 파일·요청 실패와 재시도**는 `src/lib/reliability.ts`의 `snapshotErrorNotice`와 `failActionState`로 안내합니다. `src/scripts/app.ts`의 `loadSnapshot`은 요청이나 데이터 읽기에 실패하면 `#snapshot-status[data-state="error"]`와 `#snapshot-retry`를 표시합니다. 다시 불러오기에 성공하면 안내가 닫힙니다.
-   - 로컬 저장소에 접근할 수 없거나 용량이 부족하거나 기록이 손상되면 `src/scripts/app.ts`의 `showStorageIssue`가 `#storage-warning`에 상태를 표시합니다. `#storage-retry`에서 다시 읽거나 저장할 수 있고, 손상된 기록은 `#storage-clear`에서 지울 수 있습니다.
-   - PNG 이미지와 ICS 일정 파일을 만들지 못하면 `src/scripts/decision.ts`의 `bindDecision` 안에서 `saveImage` 또는 `calendar`가 `#decision-status`에 안내합니다. `#decision-retry`는 실패한 작업을 다시 실행합니다.
-   - 요청서 공유에 실패하면 `src/scripts/request-form.ts`의 `bindRequest` 안에서 `runShare`가 `#request-status`와 `#share-retry`를 표시합니다.
-
 ## 디자인
 
 `src/layouts/Layout.astro`에서 글꼴과 공통 스타일을 불러옵니다. `src/styles/tokens.css`와 `src/styles/global.css`는 제목, 업체명, 검수 도장에 `Do Hyeon` 400을, 본문과 표에는 `Gothic A1` 400과 600을 적용합니다. 표와 본문의 수치는 `font-variant-numeric: tabular-nums`로 자릿수 폭을 맞춥니다.

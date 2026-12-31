@@ -1,9 +1,8 @@
 import { evidenceSentences, fallbackMessage } from './evidence';
 import { entityLink, mapLink, questionLink, withBase } from './links';
-import { emptyResultNotice } from './reliability';
 import { moverKeys } from './routes';
 import { httpUrl, type Snapshot } from './schema';
-import { replaceCard, type Slot } from './select';
+import { replaceCard } from './select';
 import { SHEET_NAMES, SLOTS, resolveCards, type WorkspaceState } from './workspace';
 
 const escapes: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -22,23 +21,12 @@ export function telephoneHref(value: string) {
 const external = (href: string, text: string) =>
   `<a href="${escapeHtml(href)}" target="_blank" rel="noopener">${escapeHtml(text)}</a>`;
 
-const manualButton = (slot: Slot) =>
-  `<button type="button" class="button" data-action="manual" aria-controls="manual-${slot}" aria-expanded="false">직접 넣기</button>`;
-
-const manualForm = (slot: Slot) => `<form id="manual-${slot}" data-card-form="manual" class="inline-form" hidden>
-  <label for="manual-name-${slot}">업체 이름</label>
-  <div class="inline-actions"><input id="manual-name-${slot}" name="name" maxlength="100" required /><button type="submit" class="button primary">넣기</button></div>
-</form>`;
-
 export function renderSheets(snapshot: Snapshot, state: WorkspaceState, base?: string, regionSlug = state.selection.regionSlug) {
+  if (!state.selection.conditionSlugs.length) {
+    return '<p class="sheet empty-sheet">이사 종류를 하나 고르면 문의처 세 곳이 나옵니다.</p>';
+  }
   const cards = resolveCards(snapshot, state);
   const region = regionSlug && regionSlug !== 'other' ? snapshot.regions.find(({ slug }) => slug === regionSlug) : undefined;
-  if (!state.selection.conditionSlugs.length || cards.every((card) => !card)) {
-    const notice = `<p id="sheet-empty-state" class="sheet empty-sheet" role="status">${escapeHtml(emptyResultNotice(state.selection.conditionSlugs.length, state.selection.excludePlatforms, Boolean(region)))}</p>`;
-    if (!state.selection.conditionSlugs.length) return notice;
-    return `${notice}<div class="inline-form" data-card="0">${manualButton(0)}${manualForm(0)}
-      <p class="field-error card-status" data-card-status hidden></p></div>`;
-  }
   const keys = moverKeys(snapshot.entities);
   return SLOTS.map((slot) => {
     const card = cards[slot];
@@ -109,11 +97,14 @@ export function renderSheets(snapshot: Snapshot, state: WorkspaceState, base?: s
         </div>` : ''}
         <div class="inline-actions sheet-actions">
           ${card ? `<button type="button" class="button" data-action="replace"${exhausted ? ' disabled' : ''}>업체 바꾸기</button>` : ''}
-          ${manualButton(slot)}
+          <button type="button" class="button" data-action="manual" aria-controls="manual-${slot}" aria-expanded="false">직접 넣기</button>
           ${card ? (state.decided !== slot ? '<button type="button" class="button" data-action="decide">이 업체로 정하기</button>' : '<a class="button" href="#decision" data-decision-link>결정 내용 보기</a>') : ''}
         </div>
         ${exhausted ? '<p class="small">이 조건에서 고를 수 있는 곳을 모두 봤습니다.</p>' : ''}
-        ${manualForm(slot)}
+        <form id="manual-${slot}" data-card-form="manual" class="inline-form" hidden>
+          <label for="manual-name-${slot}">업체 이름</label>
+          <div class="inline-actions"><input id="manual-name-${slot}" name="name" maxlength="100" required /><button type="submit" class="button primary">넣기</button></div>
+        </form>
       </div>
       <p class="field-error card-status" data-card-status hidden></p>
     </article>`;

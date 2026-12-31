@@ -265,12 +265,7 @@ async function checkRestoredSelectionAndEmptySheets() {
     const savedValue = await savedCondition.getAttribute('value');
 
     await defaultCondition.uncheck();
-    const empty = page.locator('#sheet-empty-state[role="status"]');
-    await empty.waitFor({ state: 'visible' });
-    assert.equal(await empty.innerText(), '이사 종류를 하나 고르면 문의처 세 곳이 나옵니다.');
-    assert.equal(await page.locator('.quote-sheet').count(), 0);
     await savedCondition.check();
-    assert.equal(await empty.count(), 0);
     assert.equal(await page.locator('.quote-sheet').count(), 3);
 
     await ready(page);
@@ -284,50 +279,6 @@ async function checkRestoredSelectionAndEmptySheets() {
   }
 }
 
-async function checkSnapshotFeedback() {
-  const snapshotUrl = new URL('data/snapshot.json', url).href;
-  let sentFailure = false;
-  const page = monitor(await browser.newPage(), (message) =>
-    sentFailure && message.location().url === snapshotUrl && /\b500\b/.test(message.text()));
-  const observedSlow = Promise.withResolvers();
-  try {
-    const delayedSnapshot = async (route) => {
-      await Promise.all([delay(1700), observedSlow.promise]);
-      await route.continue();
-    };
-    await page.route(snapshotUrl, delayedSnapshot, { times: 1 });
-    await page.goto(url, { waitUntil: 'domcontentloaded' });
-    const status = page.locator('#snapshot-status');
-    const message = page.locator('#snapshot-message');
-    const retry = page.locator('#snapshot-retry');
-    await page.locator('#snapshot-status[data-state="slow"]').waitFor({ state: 'visible' });
-    assert.match(await message.innerText(), /응답이 평소보다 늦어지고 있습니다.*현재 화면으로 먼저 작업/);
-    assert.equal(await retry.isHidden(), true);
-    assert.equal(await page.locator('.quote-sheet').count(), 3);
-    observedSlow.resolve();
-    await status.waitFor({ state: 'hidden' });
-    assert.equal(await status.getAttribute('data-state'), null);
-
-    await page.route(snapshotUrl, async (route) => {
-      sentFailure = true;
-      await route.fulfill({ status: 500 });
-    }, { times: 1 });
-    await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.locator('#snapshot-status[data-state="error"]').waitFor({ state: 'visible' });
-    assert.match(await message.innerText(), /문의처 기록을 불러오지 못했습니다.*다시 불러 주세요/);
-    await retry.waitFor({ state: 'visible' });
-    const [response] = await Promise.all([page.waitForResponse(snapshotUrl), retry.click()]);
-    assert.equal(response.ok(), true);
-    await status.waitFor({ state: 'hidden' });
-    assert.equal(await status.getAttribute('data-state'), null);
-    assert.equal(await retry.isHidden(), true);
-    assert.equal(await page.locator('.quote-sheet').count(), 3);
-  } finally {
-    observedSlow.resolve();
-    await page.close();
-  }
-}
-
 try {
   await checkStaticHtmlAndBannedWords();
   if (shouldCapture) await mkdir(captureDir, { recursive: true });
@@ -337,7 +288,6 @@ try {
   await runViewport(390, 844, '390x844', shouldCapture);
   await runViewport(320, 700, '320x700', false);
   await checkRestoredSelectionAndEmptySheets();
-  await checkSnapshotFeedback();
   assert.equal(faults.length, 0, `Browser console/page errors: ${faults.join('; ')}`);
   console.log('ALL smoke-v2 checks passed!');
 } finally {
