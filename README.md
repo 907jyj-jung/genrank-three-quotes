@@ -30,7 +30,7 @@ npm run collect -- --fixtures
 npm run dev
 ```
 
-개발 서버가 표시한 주소 뒤에 `/genrank-three-quotes/`를 붙여 작업 화면을 엽니다. `--fixtures`를 주거나 `GENRANK_API_KEY`가 없으면 순위와 점수 필드를 뺀 최소 [픽스처](fixtures/README.md)를 사용합니다. 빌드는 `data/snapshot.json`을 입력으로 사용하며 네트워크에서 데이터를 수집하지 않습니다.
+개발 서버가 표시한 Local 주소(기본값 `http://localhost:4321/genrank-three-quotes/`)에서 작업 화면을 엽니다. `--fixtures`를 주거나 `GENRANK_API_KEY`가 없으면 순위와 점수 필드를 뺀 최소 [픽스처](fixtures/README.md)를 사용합니다. 빌드는 `data/snapshot.json`을 입력으로 사용하며 네트워크에서 데이터를 수집하지 않습니다.
 
 ## API 경로
 
