@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import data from '../data/snapshot.json';
 import emptyExample from '../fixtures/v2/weekly-diff.empty.example.json';
 import comparedExample from '../fixtures/v2/weekly-diff.compared.example.json';
@@ -98,6 +98,21 @@ describe('weekly snapshot history', () => {
     expect(await buildWeeklyDiff({ dataDir })).toEqual({ ...emptyExample, weeklyHistory });
   });
 
+  it.each(['{', '{"weeklyHistory":{}}'])('warns and writes a diff for invalid history %s', async (history) => {
+    const { dataDir, snapshotPath } = await setup();
+    await writeFile(snapshotPath, JSON.stringify(snapshot));
+    await writeFile(join(dataDir, 'weekly-history.json'), history);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const result = await buildWeeklyDiff({ dataDir });
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('weekly-history.json'));
+      expect(result).toEqual(emptyExample);
+      expect(JSON.parse(await readFile(join(dataDir, 'weekly-diff.json'), 'utf8'))).toEqual(result);
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
   it('can archive and prune from a fixture collection with an explicit history directory', async () => {
     const { historyDir, snapshotPath } = await setup();
     const previous = { ...snapshot, weekStart: '2026-12-20' };
@@ -119,5 +134,19 @@ describe('weekly snapshot history', () => {
     expect(result).toMatchObject({ status: 'written', snapshot: { mode: 'fixture', weekStart: snapshot.weekStart } });
     expect(await listHistoryWeeks(historyDir)).toHaveLength(HISTORY_KEEP);
     expect(await readPreviousSnapshot(historyDir, snapshot.weekStart)).toEqual(previous);
+  });
+
+  it('prunes after writing a snapshot even when there is no prior snapshot to archive', async () => {
+    const { historyDir, snapshotPath } = await setup();
+    const weeks = Array.from({ length: HISTORY_KEEP + 1 }, (_, index) => {
+      const date = new Date(snapshot.weekStart);
+      date.setUTCDate(date.getUTCDate() - (index + 1) * 7);
+      return date.toISOString().slice(0, 10);
+    }).reverse();
+    await mkdir(historyDir);
+    await Promise.all(weeks.map((week) => writeFile(join(historyDir, `${week}.json`), '{}')));
+
+    expect((await collectSnapshot({ fixtureMode: true, snapshotPath, historyDir })).status).toBe('written');
+    expect(await listHistoryWeeks(historyDir)).toEqual(weeks.slice(-HISTORY_KEEP));
   });
 });

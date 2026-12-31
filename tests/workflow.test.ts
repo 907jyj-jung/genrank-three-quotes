@@ -99,6 +99,7 @@ function createSeedRepo(sourceRepo: string, destDir: string, root: string): stri
   for (const rel of [
     '.github/workflows/refresh.yml',
     '.gitignore',
+    'scripts/collect-history.ts',
     'scripts/collect.ts',
     'scripts/history.ts',
     'scripts/usage.ts',
@@ -113,6 +114,8 @@ function createSeedRepo(sourceRepo: string, destDir: string, root: string): stri
   }
   mkdirSync(join(destDir, 'data'), { recursive: true });
   writeFileSync(join(destDir, 'data', 'usage.json'), '{\n  "weeks": {}\n}\n', 'utf8');
+  rmSync(join(destDir, 'data', 'weekly-history.json'), { force: true });
+  rmSync(join(destDir, 'data', 'history-backfill-attempt.json'), { force: true });
   git(['add', '-A'], destDir);
   if (git(['diff', '--cached', '--quiet'], destDir, true).status !== 0) {
     git(['-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-q', '-m', 'seed'], destDir);
@@ -237,6 +240,9 @@ function createScenario(seedRepo = sharedSeed) {
     SystemRoot: process.env.SystemRoot ?? 'C:\\Windows',
     TEMP: process.env.TEMP ?? tmpdir(),
     TMP: process.env.TMP ?? tmpdir(),
+    ASTRO_TELEMETRY_DISABLED: '1',
+    npm_config_cache: join(root, 'npm-cache'),
+    npm_config_offline: 'true',
     GIT_CONFIG_NOSYSTEM: '1',
     GIT_CONFIG_GLOBAL: sharedEmptyGitConfig,
     MSYS_NO_PATHCONV: '1',
@@ -397,6 +403,32 @@ describe('refresh workflow integration', () => {
     expect(a.commitExit, a.commitOutput).toBe(0);
     expect(a.cost).toBe(3);
     expect(a.remoteUsage).toEqual({ '2027-W01': 3 });
+  });
+
+  it.each(['reservation', 'final commit'])('persists a failed backfill attempt in the %s', async (commitStage) => {
+    const s = createScenario();
+    const dir = s.checkout();
+    const args = ['--import', 'tsx', 'scripts/collect-history.ts'];
+    const output = `${dir}.out`;
+    const env = s.collectEnv(output, { fail: '/categories/services-logistics-moving/history' });
+    const first = await s.sh('node', commitStage === 'reservation' ? [...args, '--push-reservation'] : args, dir, env, true);
+    expect(first.status, first.stderr).toBe(1);
+    expect(s.totalCost()).toBe(1);
+    expect(existsSync(join(dir, 'data', 'weekly-history.json'))).toBe(false);
+    if (commitStage === 'final commit') {
+      const result = await s.commit(dir, { updated: 'false', reserved: 'true' });
+      expect(result.status, result.output).toBe(0);
+    } else {
+      expect(readFileSync(output, 'utf8')).toContain('reserved=true');
+    }
+
+    const next = s.checkout();
+    const attemptPath = join(next, 'data', 'history-backfill-attempt.json');
+    expect(JSON.parse(readFileSync(attemptPath, 'utf8'))).toEqual({
+      schemaVersion: 1, attemptedAt: '2027-01-05T01:17:00.000Z',
+    });
+    await s.sh('node', [...args, '--push-reservation'], next, env);
+    expect(s.totalCost()).toBe(1);
   });
 
   it('W3: keeps reservation on remote if collector is killed with SIGKILL mid-run', async () => {

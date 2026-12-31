@@ -95,7 +95,7 @@ export async function collectHistory({
   now?: () => Date;
   client?: HistoryClient;
   report?: (message: string) => void;
-  onReserve?: (usagePath: string) => void | Promise<void>;
+  onReserve?: (usagePath: string, attemptPath: string) => void | Promise<void>;
 } = {}): Promise<'written' | 'skipped'> {
   const skip = (reason: string) => {
     report(`주간 이력 보강 건너뜀 (${reason})`);
@@ -105,12 +105,15 @@ export async function collectHistory({
   const kstDate = new Date(started.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
   if (kstDate !== BACKFILL_DATE) return skip('실행 날짜 아님');
   const outputPath = join(dataDir, 'weekly-history.json');
+  const attemptPath = join(dataDir, 'history-backfill-attempt.json');
   if (await hasMarker(outputPath)) return skip('이미 완료됨');
+  if (await hasMarker(attemptPath)) return skip('이미 시도함');
 
   const usagePath = join(dataDir, 'usage.json');
   const release = await acquireUsageLock(usagePath);
   try {
     if (await hasMarker(outputPath)) return skip('이미 완료됨');
+    if (await hasMarker(attemptPath)) return skip('이미 시도함');
     const week = isoWeek(started);
     const { usage, raw } = await readUsageFile(usagePath, week);
     if (WEEKLY_CAP - usedIn(usage, week) < HISTORY_BACKFILL_CALLS) return skip('주간 호출 예산 부족');
@@ -126,7 +129,8 @@ export async function collectHistory({
     const usedBefore = client.used;
     await atomicWrite(usagePath, withUsage(usage, week, HISTORY_BACKFILL_CALLS, started, true));
     try {
-      await onReserve?.(usagePath);
+      await atomicWrite(attemptPath, JSON.stringify({ schemaVersion: 1, attemptedAt: started.toISOString() }, null, 2) + '\n');
+      await onReserve?.(usagePath, attemptPath);
     } catch (error) {
       await atomicWrite(usagePath, raw);
       throw error;
@@ -159,9 +163,9 @@ export async function collectHistory({
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   try {
     await collectHistory({
-      onReserve: process.argv.includes('--push-reservation') ? async (usagePath) => {
+      onReserve: process.argv.includes('--push-reservation') ? async (usagePath, attemptPath) => {
         const output = process.env.GITHUB_OUTPUT;
-        reserveUsageCommitAndPush(usagePath);
+        reserveUsageCommitAndPush(usagePath, { attemptPath });
         if (output) {
           try {
             await appendFile(output, 'reserved=true\n');

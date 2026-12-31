@@ -44,7 +44,11 @@ async function setup(calls = 50) {
   });
   const report = vi.fn();
   const options = (date = backfillDate) => ({ dataDir, client, report, now: () => new Date(date) });
-  return { fakeFetch, options, report, usagePath, outputPath: join(dataDir, 'weekly-history.json') };
+  return {
+    fakeFetch, options, report, usagePath,
+    outputPath: join(dataDir, 'weekly-history.json'),
+    attemptPath: join(dataDir, 'history-backfill-attempt.json'),
+  };
 }
 
 describe('one-time history backfill', () => {
@@ -57,10 +61,13 @@ describe('one-time history backfill', () => {
   });
 
   it('makes eight calls on January 5 KST, stores only the summary, and skips a second run', async () => {
-    const { fakeFetch, options, usagePath, outputPath } = await setup();
+    const { fakeFetch, options, usagePath, outputPath, attemptPath } = await setup();
     const onReserve = vi.fn(async () => {
       expect(fakeFetch).not.toHaveBeenCalled();
       expect((await readUsage(usagePath)).weeks['2027-W01'].calls).toBe(58);
+      expect(JSON.parse(await readFile(attemptPath, 'utf8'))).toEqual({
+        schemaVersion: 1, attemptedAt: '2027-01-04T15:00:00.000Z',
+      });
     });
     expect(await collectHistory({ ...options('2027-01-04T15:00:00Z'), onReserve })).toBe('written');
     expect(onReserve).toHaveBeenCalledOnce();
@@ -90,21 +97,30 @@ describe('one-time history backfill', () => {
   });
 
   it('skips when fewer than eight calls remain', async () => {
-    const { fakeFetch, options, usagePath, outputPath } = await setup(53);
+    const { fakeFetch, options, usagePath, outputPath, attemptPath } = await setup(53);
     const before = await readFile(usagePath, 'utf8');
     expect(await collectHistory(options())).toBe('skipped');
     expect(fakeFetch).not.toHaveBeenCalled();
     expect(await readFile(usagePath, 'utf8')).toBe(before);
     await expect(readFile(outputPath)).rejects.toMatchObject({ code: 'ENOENT' });
+    await expect(readFile(attemptPath)).rejects.toMatchObject({ code: 'ENOENT' });
   });
 
-  it('records calls spent on a failed response and leaves the completion marker absent', async () => {
-    const { fakeFetch, options, usagePath, outputPath } = await setup();
+  it('records calls spent on a failed response and skips a second attempt without a history file', async () => {
+    const { fakeFetch, options, usagePath, outputPath, attemptPath } = await setup();
     fakeFetch.mockImplementationOnce(async () => Response.json({ weeks: [] }))
       .mockImplementationOnce(async () => new Response(null, { status: 503 }));
     await expect(collectHistory(options())).rejects.toThrow();
     expect(fakeFetch).toHaveBeenCalledTimes(2);
     expect((await readUsage(usagePath)).weeks['2027-W01']).toMatchObject({ calls: 52, runs: 2 });
     await expect(readFile(outputPath)).rejects.toMatchObject({ code: 'ENOENT' });
+    expect(JSON.parse(await readFile(attemptPath, 'utf8'))).toEqual({
+      schemaVersion: 1, attemptedAt: new Date(backfillDate).toISOString(),
+    });
+    const usageAfterFailure = await readFile(usagePath, 'utf8');
+    fakeFetch.mockClear();
+    expect(await collectHistory(options())).toBe('skipped');
+    expect(fakeFetch).not.toHaveBeenCalled();
+    expect(await readFile(usagePath, 'utf8')).toBe(usageAfterFailure);
   });
 });
