@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import snapshot from '../data/snapshot.json';
 import { snapshotSchema } from '../src/lib/schema';
 import {
-  classifySnapshotFailure, emptyResultMessage, shouldShowEmptyResult, snapshotFailureMessage, SLOW_RESPONSE_MS,
+  emptyResultMessage, shouldShowEmptyResult, snapshotFailureMessage, snapshotReadFailure, SLOW_RESPONSE_MS,
 } from '../src/lib/stability-states';
 
 describe('빈 결과', () => {
@@ -39,23 +39,25 @@ describe('스냅샷 요청', () => {
     expect(SLOW_RESPONSE_MS).toBe(2000);
   });
 
-  it('네트워크, HTTP 404, 손상된 JSON, 시간 초과를 구분한다', () => {
-    expect(classifySnapshotFailure({ type: 'request-error', aborted: false })).toEqual({ kind: 'network' });
-    expect(classifySnapshotFailure({ type: 'http-error', status: 404 })).toEqual({ kind: 'http', status: 404 });
-    expect(classifySnapshotFailure({ type: 'body', text: '{' })).toEqual({ kind: 'invalid-json' });
-    expect(classifySnapshotFailure({ type: 'request-error', aborted: true })).toEqual({ kind: 'timeout' });
+  it('요청과 본문의 네트워크 오류, 손상된 JSON, 시간 초과를 구분한다', () => {
+    const { signal } = new AbortController();
+    expect(snapshotReadFailure(new TypeError(), signal, 'fetch')).toEqual({ kind: 'network' });
+    expect(snapshotReadFailure(new TypeError(), signal, 'json')).toEqual({ kind: 'network' });
+    expect(snapshotReadFailure(new SyntaxError(), signal, 'json')).toEqual({ kind: 'invalid-json' });
+    expect(snapshotReadFailure(new DOMException('', 'AbortError'), signal, 'fetch')).toEqual({ kind: 'timeout' });
   });
 
-  it('복제본이 유효한 JSON이어도 요청이 중단됐으면 시간 초과로 분류한다', () => {
-    expect(classifySnapshotFailure({ type: 'body', text: JSON.stringify(snapshot) }, true)).toEqual({ kind: 'timeout' });
+  it('본문을 읽는 중 요청이 중단됐으면 시간 초과로 분류한다', () => {
+    const controller = new AbortController();
+    controller.abort();
+    expect(snapshotReadFailure(new TypeError(), controller.signal, 'json')).toEqual({ kind: 'timeout' });
   });
 
   it.each(['{}', JSON.stringify({ ...snapshot, schemaVersion: snapshot.schemaVersion + 1 })])(
-    '앱이 파싱할 수 있는 JSON에 오류를 표시하면 스키마 불일치로 분류한다 (%#)',
+    '앱이 파싱할 수 있는 JSON도 스키마에 맞지 않을 수 있다 (%#)',
     (text) => {
       expect(snapshotSchema.safeParse(snapshot).success).toBe(true);
       expect(snapshotSchema.safeParse(JSON.parse(text)).success).toBe(false);
-      expect(classifySnapshotFailure({ type: 'body', text })).toEqual({ kind: 'schema' });
     },
   );
 
@@ -66,6 +68,7 @@ describe('스냅샷 요청', () => {
       [{ kind: 'invalid-json' }, '손상되어 불러오지 못했습니다'],
       [{ kind: 'schema' }, '형식이 맞지 않습니다'],
       [{ kind: 'timeout' }, '시간이 초과됐습니다'],
+      [{ kind: 'render' }, '연결을 확인하고 다시 불러 주세요'],
     ] as const;
 
     for (const [failure, phrase] of cases) {

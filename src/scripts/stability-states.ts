@@ -1,16 +1,12 @@
 import {
-  classifySnapshotFailure, emptyResultMessage, shouldShowEmptyResult, snapshotFailureMessage,
-  SLOW_RESPONSE_MESSAGE, SLOW_RESPONSE_MS, type SnapshotObservation,
+  emptyResultMessage, shouldShowEmptyResult, SLOW_RESPONSE_MESSAGE, SLOW_RESPONSE_MS,
 } from '../lib/stability-states';
 
 export const SNAPSHOT_OBSERVER_EVENT = 'genrank:snapshot-observer';
 
-type SnapshotOutcome = 'success' | 'error';
 type ObservedRequest = {
   started: number;
-  signal?: AbortSignal | null;
-  result: Promise<SnapshotObservation>;
-  finished: Promise<SnapshotOutcome>;
+  finished: Promise<void>;
 };
 type SnapshotObserver = (request: ObservedRequest) => void;
 
@@ -23,11 +19,32 @@ export function observeSnapshotFetch(connectionEvent: string) {
 
   const originalFetch = window.fetch;
   const pending: ObservedRequest[] = [];
+  const stopObservers = new Set<() => void>();
   let observe: SnapshotObserver = (request) => { pending.push(request); };
 
+  function uninstall() {
+    document.removeEventListener(connectionEvent, connect);
+    for (const stop of stopObservers) stop();
+    pending.length = 0;
+    try {
+      if (window.fetch === wrappedFetch) window.fetch = originalFetch;
+    } catch {
+      // The host may protect its fetch property.
+    }
+  }
+
   function connect(event: Event) {
-    observe = (event as CustomEvent<SnapshotObserver>).detail;
-    pending.splice(0).forEach(observe);
+    try {
+      const listener = (event as CustomEvent<SnapshotObserver>).detail;
+      if (!listener) {
+        uninstall();
+        return;
+      }
+      observe = listener;
+      pending.splice(0).forEach(observe);
+    } catch {
+      uninstall();
+    }
   }
 
   function isSnapshotRequest(input: RequestInfo | URL) {
@@ -39,38 +56,36 @@ export function observeSnapshotFetch(connectionEvent: string) {
     }
   }
 
-  async function inspectSnapshotResponse(request: Promise<Response>, signal?: AbortSignal | null): Promise<SnapshotObservation> {
-    try {
-      const response = await request;
-      if (!response.ok) return { type: 'http-error', status: response.status };
-      return { type: 'body', text: await response.clone().text() };
-    } catch (error) {
-      const aborted = !!signal?.aborted || (error instanceof DOMException && error.name === 'AbortError');
-      return { type: 'request-error', aborted };
-    }
-  }
-
   const wrappedFetch: typeof fetch = function (this: Window, ...args) {
     const request = originalFetch.apply(this, args);
-    const [input, init] = args;
-    if (isSnapshotRequest(input)) {
-      const signal = init?.signal === undefined && input instanceof Request ? input.signal : init?.signal;
-      const finished = new Promise<SnapshotOutcome>((resolve) => {
-        // 앱은 성공 시 상태를 숨기고, 실패 시 재시도 버튼을 표시합니다.
-        const observer = new MutationObserver(() => {
-          if (!status.hidden && retry.hidden) return;
-          observer.disconnect();
-          resolve(status.hidden ? 'success' : 'error');
-        });
-        observer.observe(status, { attributes: true, attributeFilter: ['hidden'], subtree: true });
+    try {
+      if (!isSnapshotRequest(args[0])) return request;
+      const started = performance.now();
+      let finish!: () => void;
+      const finished = new Promise<void>((resolve) => { finish = resolve; });
+      const observer = new MutationObserver(() => {
+        if (status.hidden || !retry.hidden) stop();
       });
-      observe({ started: performance.now(), signal, result: inspectSnapshotResponse(request, signal), finished });
+      function stop() {
+        observer.disconnect();
+        stopObservers.delete(stop);
+        finish();
+      }
+      stopObservers.add(stop);
+      observer.observe(status, { attributes: true, attributeFilter: ['hidden'], subtree: true });
+      observe({ started, finished });
+    } catch {
+      uninstall();
     }
     return request;
   };
 
-  document.addEventListener(connectionEvent, connect, { once: true });
-  window.fetch = wrappedFetch;
+  try {
+    document.addEventListener(connectionEvent, connect, { once: true });
+    window.fetch = wrappedFetch;
+  } catch {
+    uninstall();
+  }
 }
 
 function createNotice(id: string) {
@@ -109,7 +124,7 @@ function bindEmptyResult(workspace: HTMLElement, stack: HTMLElement) {
   update();
 }
 
-function bindSnapshotStatus(status: HTMLElement, message: HTMLElement, retry: HTMLButtonElement) {
+function bindSnapshotStatus(status: HTMLElement) {
   const slowNotice = createNotice('snapshot-slow-notice');
   slowNotice.textContent = SLOW_RESPONSE_MESSAGE;
   status.after(slowNotice);
@@ -122,17 +137,9 @@ function bindSnapshotStatus(status: HTMLElement, message: HTMLElement, retry: HT
     const timer = window.setTimeout(() => {
       if (request === latestRequest) slowNotice.hidden = false;
     }, Math.max(0, SLOW_RESPONSE_MS - (performance.now() - request.started)));
-    void request.finished.then(async (outcome) => {
+    void request.finished.then(() => {
       window.clearTimeout(timer);
-      if (request !== latestRequest) return;
-      slowNotice.hidden = true;
-      if (outcome === 'success') return;
-      const failure = request.signal?.aborted
-        ? { kind: 'timeout' } as const
-        : classifySnapshotFailure(await request.result, request.signal?.aborted);
-      if (request !== latestRequest || status.hidden || retry.hidden) return;
-      const text = snapshotFailureMessage(failure);
-      if (message.textContent !== text) message.textContent = text;
+      if (request === latestRequest) slowNotice.hidden = true;
     });
   }
 
@@ -145,9 +152,7 @@ function start() {
   if (workspace && stack) bindEmptyResult(workspace, stack);
 
   const status = workspace?.querySelector<HTMLElement>('#snapshot-status');
-  const message = status?.querySelector<HTMLElement>('#snapshot-message');
-  const retry = status?.querySelector<HTMLButtonElement>('#snapshot-retry');
-  if (status && message && retry) bindSnapshotStatus(status, message, retry);
+  if (status) bindSnapshotStatus(status);
 }
 
 if (typeof document !== 'undefined') start();

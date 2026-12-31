@@ -200,14 +200,23 @@ for (const fault of ['connection listener', 'fetch assignment', 'MutationObserve
 }
 
 test('[P3-3] a failed dynamic stability import leaves no unhandled rejection', async () => {
-  await page.route(/\/_astro\/stability-states\.[\w-]+\.js$/, (route) => route.abort());
+  let blockedImport = false;
+  await page.route(/\/_astro\/stability-states\.[\w-]+\.js$/, async (route) => {
+    const asset = route.request().url().slice(url.length);
+    const source = await readFile(join(dist, asset), 'utf8');
+    // The app also imports a shared chunk with the same filename prefix.
+    if (!source.includes('genrank:snapshot-observer')) return route.fallback();
+    blockedImport = true;
+    await route.abort();
+  });
   await page.goto(url, { waitUntil: 'networkidle' });
   await expectRecovery();
+  assert.equal(blockedImport, true);
   assert.deepEqual(pageErrors, []);
 });
 
 for (const moveFocus of [false, true]) {
-  const name = moveFocus ? 'preserves focus moved during retry' : 'focuses a heading or the main area';
+  const name = moveFocus ? 'preserves focus moved during retry' : 'focuses the workspace heading';
   test(`[P3-4] successful keyboard retry ${name}`, async () => {
     await firstSnapshot((route) => route.fulfill({ status: 404 }));
     await page.goto(url);
@@ -221,6 +230,8 @@ for (const moveFocus of [false, true]) {
     try {
       await retry().focus();
       await Promise.all([page.waitForRequest(snapshotUrl), page.keyboard.press('Enter')]);
+      assert.equal(await retry().isVisible(), false);
+      assert.equal(await retry().getAttribute('aria-disabled'), null);
       if (moveFocus) await page.locator('.wordmark').focus();
     } finally {
       release.resolve();
@@ -228,14 +239,14 @@ for (const moveFocus of [false, true]) {
     await expectRecovery();
     const focus = await page.evaluate(() => ({
       tag: document.activeElement.tagName,
-      meaningful: document.activeElement.matches('main, [data-workspace] :is(h1, h2, [role="heading"])'),
+      heading: document.activeElement.matches('[data-workspace] h1'),
       tabIndex: document.activeElement.getAttribute('tabindex'),
       wordmark: document.activeElement.matches('.wordmark'),
     }));
     if (moveFocus) {
       assert.equal(focus.wordmark, true, `focus should stay on the site link; received ${focus.tag}`);
     } else {
-      assert.equal(focus.meaningful, true, `focus should move to a heading or the main area; received ${focus.tag}`);
+      assert.equal(focus.heading, true, `focus should move to the workspace h1; received ${focus.tag}`);
       assert.equal(focus.tabIndex, '-1');
     }
   });
