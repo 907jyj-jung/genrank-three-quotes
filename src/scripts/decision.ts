@@ -1,15 +1,38 @@
 import { createMoveCalendar } from '../lib/calendar';
 import { compareQuotes } from '../lib/quote';
+import {
+  failActionState,
+  idleActionState,
+  startActionState,
+  succeedActionState,
+  type ActionFeedbackState,
+} from '../lib/reliability';
 import { callAmounts, finalParticle, SHEET_NAMES, SLOTS } from '../lib/workspace';
 import { downloadBlob, saveResultImage } from './result-image';
 import { bindDateInput, note, type WorkspaceDom } from './workspace-dom';
+
+type DecisionRetryAction = 'image' | 'calendar-move' | 'calendar-visit';
 
 export function bindDecision(model: WorkspaceDom, cancel: () => void) {
   const { get } = model;
   const visitDate = get<HTMLInputElement>('#visit-date');
   const setVisitDate = bindDateInput(visitDate);
+  const moveButton = get<HTMLButtonElement>('#calendar-move');
   const visitButton = get<HTMLButtonElement>('#calendar-visit');
+  const saveImageButton = get<HTMLButtonElement>('#save-image');
+  const statusBox = get('#decision-status');
   const feedback = get('#decision-feedback');
+  const retryButton = get<HTMLButtonElement>('#decision-retry');
+  let feedbackState: ActionFeedbackState<DecisionRetryAction> = idleActionState();
+  let savingImage = false;
+
+  function applyFeedback(next: ActionFeedbackState<DecisionRetryAction>) {
+    feedbackState = next;
+    statusBox.hidden = next.phase === 'idle';
+    note(feedback, next.message);
+    retryButton.hidden = next.retryAction === null;
+  }
+
   function render() {
     const state = model.state;
     const card = state.decided === null ? null : state.cards[state.decided];
@@ -19,10 +42,10 @@ export function bindDecision(model: WorkspaceDom, cancel: () => void) {
     setVisitDate(state.visitDate);
     visitButton.disabled = !visitDate.value;
     get('#date-warning').hidden = true;
-    note(feedback, '');
+    applyFeedback(idleActionState());
   }
 
-  function calendar(visit: boolean) {
+  function calendar(visit: boolean, fromRetry = false) {
     const { state } = model;
     const slot = state.decided;
     if (slot === null || !state.cards[slot]) return;
@@ -32,28 +55,35 @@ export function bindDecision(model: WorkspaceDom, cancel: () => void) {
       model.announce('요청서의 이사 날짜를 채우세요.');
       return;
     }
+    get('#date-warning').hidden = true;
+    const trigger = visit ? visitButton : moveButton;
+    trigger.disabled = true;
+    applyFeedback(startActionState(visit ? '방문 견적 캘린더 파일을 만들고 있습니다.' : '이사 캘린더 파일을 만들고 있습니다.'));
     try {
       const name = state.cards[slot].name;
       const uid = `${visit ? 'visit' : 'move'}-${date}-${encodeURIComponent(name)}@quote3`;
       const total = compareQuotes(state.calls.map(callAmounts)).rows[slot].total;
       const text = createMoveCalendar({ date, moverName: name, total, phone: state.calls[slot].phone, uid, stamp: new Date(), visit });
       downloadBlob(new Blob([text], { type: 'text/calendar;charset=utf-8' }), visit ? '방문-견적.ics' : '이사.ics');
+      applyFeedback(succeedActionState(visit ? '방문 견적 캘린더 파일을 저장했습니다.' : '이사 캘린더 파일을 저장했습니다.'));
+      if (fromRetry) trigger.focus();
     } catch {
-      note(feedback, '캘린더에 저장할 날짜를 확인해 주세요.');
+      applyFeedback(failActionState(
+        visit ? '방문 견적 캘린더 파일을 만들지 못했습니다. 다시 시도해 주세요.' : '이사 캘린더 파일을 만들지 못했습니다. 다시 시도해 주세요.',
+        visit ? 'calendar-visit' : 'calendar-move',
+      ));
+    } finally {
+      trigger.disabled = visit ? !visitDate.value : false;
     }
+    model.announce(feedback.textContent!);
   }
 
-  get('#calendar-move').addEventListener('click', () => calendar(false));
-  visitButton.addEventListener('click', () => calendar(true));
-  visitDate.addEventListener('input', () => {
-    model.state.visitDate = visitDate.value;
-    visitButton.disabled = !visitDate.value;
-    model.persist('decision');
-  });
-  get<HTMLButtonElement>('#save-image').addEventListener('click', async (event) => {
-    const button = event.currentTarget as HTMLButtonElement;
+  async function saveImage(fromRetry = false) {
+    if (savingImage) return;
+    savingImage = true;
     const { state, snapshot } = model;
-    button.disabled = true;
+    saveImageButton.disabled = true;
+    applyFeedback(startActionState('비교 결과 이미지를 만들고 있습니다.'));
     const { rows } = compareQuotes(state.calls.map(callAmounts));
     try {
       await saveResultImage(SLOTS.map((slot) => ({
@@ -61,13 +91,30 @@ export function bindDecision(model: WorkspaceDom, cancel: () => void) {
         total: rows[slot].total, crew: state.calls[slot].crew, extras: state.calls[slot].extras,
         chosen: state.decided === slot,
       })), snapshot.weekStart);
-      note(feedback, '비교 결과 이미지를 저장했습니다.');
+      applyFeedback(succeedActionState('비교 결과 이미지를 저장했습니다.'));
+      if (fromRetry) saveImageButton.focus();
     } catch {
-      note(feedback, '이미지를 저장하지 못했습니다. 다시 시도해 주세요.');
+      applyFeedback(failActionState('비교 결과 이미지를 만들지 못했습니다. 다시 시도해 주세요.', 'image'));
     } finally {
-      button.disabled = false;
+      savingImage = false;
+      saveImageButton.disabled = false;
     }
     model.announce(feedback.textContent!);
+  }
+
+  moveButton.addEventListener('click', () => calendar(false));
+  visitButton.addEventListener('click', () => calendar(true));
+  visitDate.addEventListener('input', () => {
+    model.state.visitDate = visitDate.value;
+    visitButton.disabled = !visitDate.value;
+    model.persist('decision');
+  });
+  saveImageButton.addEventListener('click', () => { void saveImage(); });
+  retryButton.addEventListener('click', () => {
+    const action = feedbackState.retryAction;
+    if (action === 'image') void saveImage(true);
+    else if (action === 'calendar-move') calendar(false, true);
+    else if (action === 'calendar-visit') calendar(true, true);
   });
   get('#decision-cancel').addEventListener('click', cancel);
   return render;

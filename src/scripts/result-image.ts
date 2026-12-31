@@ -76,7 +76,13 @@ export async function saveResultImage(rows: ImageRow[], week: string) {
   context.fillText('출처: GenRank.com', 106, 1224);
   context.textAlign = 'right';
   context.fillText(`${week} 주 측정`, 974, 1224);
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+  const blob = await new Promise<Blob | null>((resolve, reject) => {
+    try {
+      canvas.toBlob(resolve, 'image/png');
+    } catch (error) {
+      reject(error);
+    }
+  });
   if (!blob) throw new Error('이미지를 만들 수 없습니다.');
   downloadBlob(blob, '견적-세-장.png');
 }
