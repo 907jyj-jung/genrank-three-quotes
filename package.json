@@ -13,6 +13,8 @@
     "build": "npm run copy:snapshot && astro build",
     "typecheck": "astro check",
     "test": "vitest run",
+    "facts:new": "tsx scripts/new-facts.ts",
+    "check:new-facts": "tsx scripts/new-facts.ts --check",
     "collect": "tsx scripts/collect.ts",
     "check:box-side": "node --import tsx scripts/check-box-side-build.mjs",
     "check:secrets": "node scripts/check-secrets.mjs"

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "weekStart": "2026-12-27",
+  "headline": "AI 지역 질문 496쌍 중 201쌍은 공통 이사업체 0곳",
+  "value": 201,
+  "unit": "쌍",
+  "source": {
+    "file": "data/snapshot.json",
+    "script": "scripts/new-facts.ts",
+    "command": "npm run facts:new"
+  },
+  "computedAt": "2026-12-30T21:45:21.816Z",
+  "generatedFrom": [
+    "data/snapshot.json"
+  ],
+  "facts": [
+    {
+      "id": "regional-mover-gaps",
+      "sentence": "AI 지역 질문 496쌍 중 201쌍은 공통 이사업체 0곳",
+      "detail": "이사업체가 나온 32개 지역의 질문을 두 곳씩 비교했습니다. 이사업체 브랜드가 하나도 겹치지 않은 201쌍 중 178쌍에서는 같은 중개 앱 브랜드가 나왔습니다.",
+      "values": {
+        "regionCountWithMovers": 32,
+        "regionPairCount": 496,
+        "noSharedMoverPairCount": 201,
+        "sharedPlatformAmongNoSharedMoverPairCount": 178,
+        "noSharedMoverPairPct": 40.5
+      },
+      "sources": [
+        {
+          "file": "data/snapshot.json",
+          "fields": "weekStart, window, regions[].mentions, entities[id].kind, entities[id].family"
+        }
+      ],
+      "method": "양쪽에 이사업체 언급이 있는 지역 쌍마다 양수 언급의 브랜드 집합을 업종별로 비교했습니다. 비율은 소수점 둘째 자리에서 반올림했습니다.",
+      "limitations": "2026-12-06~2026-12-27 AI 답변 집계에서 지역별 2회 이상 언급된 상위 8개 후보까지만 비교했습니다. 같은 브랜드의 지점은 묶었으며, 실제 영업 지역이나 견적 가능 여부는 알 수 없습니다."
+    },
+    {
+      "id": "movers-across-conditions",
+      "sentence": "AI가 전국 이사 질문 7개에서 모두 언급한 이사업체 3곳",
+      "detail": "전국 질문에 나온 이사업체 브랜드 12곳 중 3곳이 모든 조건에 등장했습니다. 이 브랜드들의 언급은 전체 이사업체 언급 258건 중 189건(73.3%)입니다.",
+      "values": {
+        "conditionCount": 7,
+        "moverFamilyCount": 12,
+        "moverFamilyInEveryConditionCount": 3,
+        "mentionsOfMoversInEveryCondition": 189,
+        "totalMoverMentions": 258,
+        "mentionsOfMoversInEveryConditionPct": 73.3
+      },
+      "sources": [
+        {
+          "file": "data/snapshot.json",
+          "fields": "weekStart, window, conditions[].mentions, entities[id].kind, entities[id].family"
+        }
+      ],
+      "method": "조건별 양수 이사업체 언급을 브랜드로 묶고 모든 조건에 있는 브랜드의 언급 건수를 합했습니다. 비율은 소수점 둘째 자리에서 반올림했습니다.",
+      "limitations": "2026-12-06~2026-12-27 AI 답변 집계에서 조건별 언급 상위 20개 후보까지만 사용했습니다. 같은 브랜드의 지점과 서비스는 묶었으며, 언급 빈도로 가격이나 품질을 판단할 수 없습니다."
+    }
+  ]
+}
