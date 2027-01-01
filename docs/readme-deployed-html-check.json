@@ -1,8 +1,8 @@
 {
   "dateKst": "2027-01-02",
-  "measuredAtKst": "2027-01-02T05:03:44+09:00",
-  "revision": "fad6029",
-  "baseMainRevision": "addbeaf",
+  "measuredAtKst": "2027-01-02T06:46:10+09:00",
+  "revision": "cdeb38d",
+  "baseMainRevision": "cdeb38d",
   "deployedBase": "https://injaej.github.io/genrank-three-quotes/",
   "localDistDir": "dist",
   "comparisonMethod": "HTTP GET deployed HTML vs local dist HTML byte-for-byte (Buffer.equals and SHA-256)",
@@ -13,10 +13,10 @@
       "deployedUrl": "https://injaej.github.io/genrank-three-quotes/",
       "localFile": "dist/index.html",
       "httpStatus": 200,
-      "deployedBytes": 44473,
-      "localBytes": 44473,
-      "deployedSha256": "6b0b1bbc293fd16af39e05b3db9f2eee2174fab09cc5cb40f5692f5f58af8ab0",
-      "localSha256": "6b0b1bbc293fd16af39e05b3db9f2eee2174fab09cc5cb40f5692f5f58af8ab0",
+      "deployedBytes": 47895,
+      "localBytes": 47895,
+      "deployedSha256": "ac33a69c4a40e57715c253e23c3de2c7ff2142d2c828a684e01972f78583d0a6",
+      "localSha256": "ac33a69c4a40e57715c253e23c3de2c7ff2142d2c828a684e01972f78583d0a6",
       "byteEqual": true
     },
     {
@@ -24,10 +24,10 @@
       "deployedUrl": "https://injaej.github.io/genrank-three-quotes/area/suncheon/",
       "localFile": "dist/area/suncheon/index.html",
       "httpStatus": 200,
-      "deployedBytes": 43103,
-      "localBytes": 43103,
-      "deployedSha256": "38e560ec16961ba01f3a472e4a487f0b6d75213dfd9f8f01af7470c3d3adfad7",
-      "localSha256": "38e560ec16961ba01f3a472e4a487f0b6d75213dfd9f8f01af7470c3d3adfad7",
+      "deployedBytes": 43177,
+      "localBytes": 43177,
+      "deployedSha256": "0f9da299b304793d061066b4acb240029ddbefb54aab4b4e2e4355b211dde55e",
+      "localSha256": "0f9da299b304793d061066b4acb240029ddbefb54aab4b4e2e4355b211dde55e",
       "byteEqual": true
     },
     {
@@ -37,8 +37,8 @@
       "httpStatus": 200,
       "deployedBytes": 11257,
       "localBytes": 11257,
-      "deployedSha256": "b26a3eaa7e702503c3f8ca7433618ac56f9dbbc1f24617413dc8c459f27bcbc3",
-      "localSha256": "b26a3eaa7e702503c3f8ca7433618ac56f9dbbc1f24617413dc8c459f27bcbc3",
+      "deployedSha256": "af7d7bb060892381c03b1661ff91abc498d172057b6077273fb796d1dfd95a04",
+      "localSha256": "af7d7bb060892381c03b1661ff91abc498d172057b6077273fb796d1dfd95a04",
       "byteEqual": true
     }
   ]
