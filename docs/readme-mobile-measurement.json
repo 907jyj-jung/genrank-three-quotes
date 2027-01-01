@@ -1,0 +1,412 @@
+{
+  "dateKst": "2027-01-02",
+  "revision": "addbeaf",
+  "target": "http://127.0.0.1:4321/genrank-three-quotes/",
+  "chrome": "159.0.8154.113",
+  "axe": "4.14.1",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 1
+  },
+  "screenshot": {
+    "path": "docs/screenshots/readme-mobile-390.png",
+    "px": [
+      390,
+      844
+    ],
+    "oldPx": [
+      390,
+      844
+    ],
+    "identicalPng": false
+  },
+  "firstLoad": {
+    "requests": 23,
+    "bodyBytes": 894515,
+    "transferBytes": 902135,
+    "byType": {
+      "HTML": {
+        "requests": 1,
+        "bodyBytes": 9445,
+        "transferBytes": 9726
+      },
+      "CSS": {
+        "requests": 1,
+        "bodyBytes": 179730,
+        "transferBytes": 180148
+      },
+      "JS": {
+        "requests": 5,
+        "bodyBytes": 98063,
+        "transferBytes": 99938
+      },
+      "Font": {
+        "requests": 13,
+        "bodyBytes": 561900,
+        "transferBytes": 566056
+      },
+      "Image": {
+        "requests": 1,
+        "bodyBytes": 496,
+        "transferBytes": 763
+      },
+      "Other": {
+        "requests": 2,
+        "bodyBytes": 44881,
+        "transferBytes": 45504
+      }
+    },
+    "resources": [
+      {
+        "path": "/genrank-three-quotes/",
+        "type": "HTML",
+        "status": 200,
+        "encoding": "gzip",
+        "bodyBytes": 9445,
+        "transferBytes": 9726
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/_slug_.jXpvH8Xq.css",
+        "type": "CSS",
+        "status": 200,
+        "encoding": "gzip",
+        "bodyBytes": 179730,
+        "transferBytes": 180148
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/Workspace.astro_astro_type_script_index_0_lang.BAQiJ11I.js",
+        "type": "JS",
+        "status": 200,
+        "encoding": "gzip",
+        "bodyBytes": 94419,
+        "transferBytes": 94863
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/Layout.astro_astro_type_script_index_0_lang.DX9TyTAP.js",
+        "type": "JS",
+        "status": 200,
+        "encoding": "gzip",
+        "bodyBytes": 892,
+        "transferBytes": 1262
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/freshness.C9vzRka7.js",
+        "type": "JS",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 729,
+        "transferBytes": 1050
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/gothic-a1-korean-400-normal.DzgMoWmW.woff2",
+        "type": "Font",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 221044,
+        "transferBytes": 221366
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/gothic-a1-latin-400-normal.BK2SyAEQ.woff2",
+        "type": "Font",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 14572,
+        "transferBytes": 14892
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/do-hyeon-korean-400-normal-1.F37GjQDa.woff2",
+        "type": "Font",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 6900,
+        "transferBytes": 7218
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/gothic-a1-korean-600-normal.C0s-jZ2w.woff2",
+        "type": "Font",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 224384,
+        "transferBytes": 224706
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/do-hyeon-korean-400-normal-2.BA6-7xUb.woff2",
+        "type": "Font",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 9452,
+        "transferBytes": 9770
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/gothic-a1-latin-600-normal.CtfP3AbS.woff2",
+        "type": "Font",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 14656,
+        "transferBytes": 14976
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/do-hyeon-korean-400-normal-8.D60ni80n.woff2",
+        "type": "Font",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 9648,
+        "transferBytes": 9966
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/do-hyeon-korean-400-normal-5.CQ3BK6b1.woff2",
+        "type": "Font",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 10488,
+        "transferBytes": 10808
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/do-hyeon-korean-400-normal-3.Ch_IWWt3.woff2",
+        "type": "Font",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 9632,
+        "transferBytes": 9950
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/do-hyeon-korean-400-normal-6.DQt2KKLf.woff2",
+        "type": "Font",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 10272,
+        "transferBytes": 10592
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/do-hyeon-korean-400-normal-4.Cc0BL5Jz.woff2",
+        "type": "Font",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 10284,
+        "transferBytes": 10604
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/do-hyeon-korean-400-normal-9.tJH73Wcu.woff2",
+        "type": "Font",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 10444,
+        "transferBytes": 10764
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/do-hyeon-korean-400-normal-7.CyHw5es6.woff2",
+        "type": "Font",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 10124,
+        "transferBytes": 10444
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/stability-states.CE439fzk.js",
+        "type": "JS",
+        "status": 200,
+        "encoding": "gzip",
+        "bodyBytes": 744,
+        "transferBytes": 1114
+      },
+      {
+        "path": "/genrank-three-quotes/data/weekly-diff.json",
+        "type": "Other",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 223,
+        "transferBytes": 493
+      },
+      {
+        "path": "/genrank-three-quotes/data/snapshot.json",
+        "type": "Other",
+        "status": 200,
+        "encoding": "gzip",
+        "bodyBytes": 44658,
+        "transferBytes": 45011
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/stability-states.DliqRNfE.js",
+        "type": "JS",
+        "status": 200,
+        "encoding": "gzip",
+        "bodyBytes": 1279,
+        "transferBytes": 1649
+      },
+      {
+        "path": "/genrank-three-quotes/favicon.svg",
+        "type": "Image",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 496,
+        "transferBytes": 763
+      }
+    ]
+  },
+  "accessibility": [
+    {
+      "path": "/genrank-three-quotes/",
+      "horizontalOverflowPx": 0,
+      "violationRules": 0,
+      "violationNodes": 0,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              "#request-date"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/genrank-three-quotes/area/suncheon/",
+      "horizontalOverflowPx": 0,
+      "violationRules": 1,
+      "violationNodes": 1,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": [
+            [
+              "#sheet-name-0"
+            ]
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".box-side-edge:nth-child(1) > span:nth-child(1)"
+            ],
+            [
+              ".box-side-edge:nth-child(1) > span:nth-child(2)"
+            ],
+            [
+              ".box-side-edge:nth-child(3) > span:nth-child(1)"
+            ],
+            [
+              ".box-side-edge:nth-child(3) > span:nth-child(2)"
+            ],
+            [
+              "#request-date"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/genrank-three-quotes/method/",
+      "horizontalOverflowPx": 0,
+      "violationRules": 0,
+      "violationNodes": 0,
+      "violations": [],
+      "incomplete": []
+    }
+  ],
+  "contrast": [
+    {
+      "selector": ".site-header .wordmark",
+      "text": "이사 견적 세 장",
+      "foreground": "rgb(31, 42, 54)",
+      "background": "rgb(215, 180, 138)",
+      "backgroundImage": "none",
+      "ratio": 7.48
+    },
+    {
+      "selector": "h1",
+      "text": "이사 견적, 세 곳에 같은 조건으로 물어보세요.",
+      "foreground": "rgb(31, 42, 54)",
+      "background": "rgb(215, 180, 138)",
+      "backgroundImage": "none",
+      "ratio": 7.48
+    },
+    {
+      "selector": "#sheet-name-1",
+      "text": "국가대표로지스",
+      "foreground": "rgb(31, 42, 54)",
+      "background": "rgb(243, 227, 195)",
+      "backgroundImage": "none",
+      "ratio": 11.5
+    },
+    {
+      "selector": "[data-card=\"1\"] .sheet-sources a",
+      "text": "GenRank 질문",
+      "foreground": "rgb(31, 78, 154)",
+      "background": "rgb(243, 227, 195)",
+      "backgroundImage": "none",
+      "ratio": 6.34
+    },
+    {
+      "selector": "#mobile-request a",
+      "text": "요청서 쓰기",
+      "foreground": "rgb(243, 227, 195)",
+      "background": "rgb(31, 78, 154)",
+      "backgroundImage": "none",
+      "ratio": 6.34
+    }
+  ],
+  "keyboard": [
+    {
+      "tab": 1,
+      "selector": ".skip-link",
+      "focusVisible": true,
+      "outline": "3px solid rgb(31, 42, 54)",
+      "centerUncovered": true
+    },
+    {
+      "tab": 4,
+      "selector": "#condition-summary",
+      "focusVisible": true,
+      "outline": "3px solid rgb(31, 42, 54)",
+      "centerUncovered": true
+    },
+    {
+      "tab": 5,
+      "selector": "input[name=\"condition\"]",
+      "focusVisible": true,
+      "outline": "3px solid rgb(31, 42, 54)",
+      "centerUncovered": true
+    },
+    {
+      "tab": 12,
+      "selector": "#region",
+      "focusVisible": true,
+      "outline": "3px solid rgb(31, 42, 54)",
+      "centerUncovered": false
+    },
+    {
+      "tab": 17,
+      "selector": "#raw-compare-toggle",
+      "focusVisible": true,
+      "outline": "3px solid rgb(31, 42, 54)",
+      "centerUncovered": true
+    },
+    {
+      "tab": 32,
+      "selector": "[data-card=\"1\"] [data-action=\"replace\"]",
+      "focusVisible": true,
+      "outline": "3px solid rgb(31, 42, 54)",
+      "centerUncovered": true
+    },
+    {
+      "selector": "#mobile-request a",
+      "tab": null
+    },
+    {
+      "tab": 45,
+      "selector": "#request-date",
+      "focusVisible": true,
+      "outline": "3px solid rgb(31, 42, 54)",
+      "centerUncovered": true
+    }
+  ]
+}

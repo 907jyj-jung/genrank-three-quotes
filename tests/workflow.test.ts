@@ -102,8 +102,10 @@ function createSeedRepo(sourceRepo: string, destDir: string, root: string): stri
     'scripts/collect-history.ts',
     'scripts/collect.ts',
     'scripts/history.ts',
+    'scripts/new-facts.ts',
     'scripts/usage.ts',
     'scripts/git-usage.ts',
+    'src/data/new-facts.json',
     'src/lib/budget.ts',
   ]) {
     const srcPath = join(repoRoot, rel);

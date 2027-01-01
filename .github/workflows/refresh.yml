@@ -102,6 +102,19 @@ jobs:
           fi
           node --import tsx scripts/build-weekly-diff.ts ||
             echo "::warning::Weekly diff build failed. Continuing with the available data."
+      - name: Build new facts
+        if: github.event_name != 'push' && github.ref == 'refs/heads/main'
+        env:
+          COLLECTED: ${{ steps.collect.outputs.updated }}
+        run: |
+          if [[ "$COLLECTED" == "true" ]]; then
+            npm run facts:new || {
+              echo "::warning::New facts build failed. Restoring snapshot and new facts."
+              git checkout -- data/snapshot.json src/data/new-facts.json || true
+            }
+          else
+            git checkout -- src/data/new-facts.json || true
+          fi
       - name: Commit snapshot and usage
         if: always() && (steps.collect.outputs.reserved == 'true' || steps.history.outputs.reserved == 'true') && github.event_name != 'push' && github.ref == 'refs/heads/main'
         env:

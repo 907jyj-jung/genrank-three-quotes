@@ -1,0 +1,45 @@
+{
+  "dateKst": "2027-01-02",
+  "measuredAtKst": "2027-01-02T05:03:44+09:00",
+  "revision": "fad6029",
+  "baseMainRevision": "addbeaf",
+  "deployedBase": "https://injaej.github.io/genrank-three-quotes/",
+  "localDistDir": "dist",
+  "comparisonMethod": "HTTP GET deployed HTML vs local dist HTML byte-for-byte (Buffer.equals and SHA-256)",
+  "allIdentical": true,
+  "pages": [
+    {
+      "path": "/",
+      "deployedUrl": "https://injaej.github.io/genrank-three-quotes/",
+      "localFile": "dist/index.html",
+      "httpStatus": 200,
+      "deployedBytes": 44473,
+      "localBytes": 44473,
+      "deployedSha256": "6b0b1bbc293fd16af39e05b3db9f2eee2174fab09cc5cb40f5692f5f58af8ab0",
+      "localSha256": "6b0b1bbc293fd16af39e05b3db9f2eee2174fab09cc5cb40f5692f5f58af8ab0",
+      "byteEqual": true
+    },
+    {
+      "path": "/area/suncheon/",
+      "deployedUrl": "https://injaej.github.io/genrank-three-quotes/area/suncheon/",
+      "localFile": "dist/area/suncheon/index.html",
+      "httpStatus": 200,
+      "deployedBytes": 43103,
+      "localBytes": 43103,
+      "deployedSha256": "38e560ec16961ba01f3a472e4a487f0b6d75213dfd9f8f01af7470c3d3adfad7",
+      "localSha256": "38e560ec16961ba01f3a472e4a487f0b6d75213dfd9f8f01af7470c3d3adfad7",
+      "byteEqual": true
+    },
+    {
+      "path": "/method/",
+      "deployedUrl": "https://injaej.github.io/genrank-three-quotes/method/",
+      "localFile": "dist/method/index.html",
+      "httpStatus": 200,
+      "deployedBytes": 11257,
+      "localBytes": 11257,
+      "deployedSha256": "b26a3eaa7e702503c3f8ca7433618ac56f9dbbc1f24617413dc8c459f27bcbc3",
+      "localSha256": "b26a3eaa7e702503c3f8ca7433618ac56f9dbbc1f24617413dc8c459f27bcbc3",
+      "byteEqual": true
+    }
+  ]
+}
