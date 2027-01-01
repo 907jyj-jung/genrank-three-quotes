@@ -92,7 +92,7 @@ export function buildNewFacts(snapshot: FactSnapshot) {
   const nationalFact = coverage.totalMoverMentions > 0 ? {
     id: 'movers-across-conditions',
     sentence: `AI가 전국 이사 질문 ${coverage.conditionCount}개에서 모두 언급한 이사업체 ${coverage.moverFamilyInEveryConditionCount}곳`,
-    detail: `전국 질문에 나온 이사업체 브랜드 ${coverage.moverFamilyCount}곳 중 ${coverage.moverFamilyInEveryConditionCount}곳이 모든 조건에 등장했습니다. 이 브랜드들의 언급은 전체 이사업체 언급 ${coverage.totalMoverMentions}건 중 ${coverage.mentionsOfMoversInEveryCondition}건(${percent(coverage.mentionsOfMoversInEveryCondition, coverage.totalMoverMentions).toFixed(1)}%)입니다.`,
+    detail: `전국 질문에 나온 이사업체 브랜드 ${coverage.moverFamilyCount}곳 중 ${coverage.moverFamilyInEveryConditionCount}곳이 모든 조건에 등장했습니다. 이 브랜드들의 언급은 전국 질문 ${coverage.conditionCount}개의 이사업체 언급 ${coverage.totalMoverMentions}건 중 ${coverage.mentionsOfMoversInEveryCondition}건(${percent(coverage.mentionsOfMoversInEveryCondition, coverage.totalMoverMentions).toFixed(1)}%)입니다.`,
     values: {
       ...coverage,
       mentionsOfMoversInEveryConditionPct: percent(coverage.mentionsOfMoversInEveryCondition, coverage.totalMoverMentions),
@@ -105,15 +105,16 @@ export function buildNewFacts(snapshot: FactSnapshot) {
   const facts = [regionalFact, nationalFact].filter((fact) => fact !== null);
   // 화면 대표 문장은 가장 앞선 사실(지역 쌍 비교)이며, 없으면 전국 조건 사실을 씁니다. 둘 다 없으면 빈 값으로 두어 화면이 줄을 숨깁니다.
   const headline = regionalFact
-    ? { text: regionalFact.sentence, value: pairs.noSharedMoverPairCount, unit: '쌍' }
+    ? { text: regionalFact.sentence, note: '저장된 지역별 상위 8개 후보 기준', value: pairs.noSharedMoverPairCount, unit: '쌍' }
     : nationalFact
-      ? { text: nationalFact.sentence, value: coverage.moverFamilyInEveryConditionCount, unit: '곳' }
-      : { text: '', value: 0, unit: '' };
+      ? { text: nationalFact.sentence, note: '저장된 조건별 상위 20개 후보 기준', value: coverage.moverFamilyInEveryConditionCount, unit: '곳' }
+      : { text: '', note: '', value: 0, unit: '' };
 
   return {
     schemaVersion: 1,
     weekStart: snapshot.weekStart,
     headline: headline.text,
+    headlineNote: headline.note,
     value: headline.value,
     unit: headline.unit,
     source: { file: sourceFile, script: scriptFile, command },

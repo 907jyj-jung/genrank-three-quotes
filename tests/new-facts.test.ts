@@ -105,12 +105,14 @@ describe('new facts', () => {
       totalMoverMentions: 18,
       mentionsOfMoversInEveryConditionPct: 50,
     });
+    expect(fact?.detail).toContain('전국 질문 2개의 이사업체 언급 18건 중 9건(50.0%)');
   });
 
   it('hides the headline when every denominator is zero', () => {
     const empty = buildNewFacts({ ...example, regions: [example.regions[0]], conditions: [] });
     expect(empty.facts).toEqual([]);
     expect(empty.headline).toBe('');
+    expect(empty.headlineNote).toBe('');
     expect(empty.value).toBe(0);
     expect(empty.unit).toBe('');
     expect(empty.computedAt).toBe(example.fetchedAt);
@@ -120,23 +122,28 @@ describe('new facts', () => {
     const national = buildNewFacts({ ...example, regions: [example.regions[0]] });
     expect(national.facts.map(({ id }) => id)).toEqual(['movers-across-conditions']);
     expect(national.headline).toBe(national.facts[0].sentence);
+    expect(national.headlineNote).toBe('저장된 조건별 상위 20개 후보 기준');
     expect(national.value).toBe(1);
     expect(national.unit).toBe('곳');
   });
 
   it('provides the top-level fields the screen reads', () => {
-    expect(Object.keys(factsFile)).toEqual(['schemaVersion', 'weekStart', 'headline', 'value', 'unit', 'source', 'computedAt', 'generatedFrom', 'facts']);
+    expect(Object.keys(factsFile)).toEqual(['schemaVersion', 'weekStart', 'headline', 'headlineNote', 'value', 'unit', 'source', 'computedAt', 'generatedFrom', 'facts']);
     expect(factsFile.schemaVersion).toBe(1);
     expect(factsFile.weekStart).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(typeof factsFile.headline).toBe('string');
     expect(factsFile.headline.trim()).not.toBe('');
     expect(Array.from(factsFile.headline).length).toBeLessThanOrEqual(45);
     expect(factsFile.headline).toBe(factsFile.facts[0].sentence);
+    expect(typeof factsFile.headlineNote).toBe('string');
+    expect(factsFile.headlineNote.trim()).not.toBe('');
     expect(Number.isFinite(factsFile.value)).toBe(true);
     if (factsFile.facts[0].id === 'regional-mover-gaps') {
+      expect(factsFile.headlineNote).toBe('저장된 지역별 상위 8개 후보 기준');
       expect(factsFile.value).toBe(factsFile.facts[0].values.noSharedMoverPairCount);
       expect(factsFile.unit).toBe('쌍');
     } else {
+      expect(factsFile.headlineNote).toBe('저장된 조건별 상위 20개 후보 기준');
       expect(factsFile.value).toBe(factsFile.facts[0].values.moverFamilyInEveryConditionCount);
       expect(factsFile.unit).toBe('곳');
     }
@@ -217,6 +224,7 @@ describe('new facts', () => {
     expect(written.weekStart).toBe('2027-01-03');
     expect(written.computedAt).toBe('2027-01-05T01:17:00.000Z');
     expect(written.headline).toBe('AI 지역 질문 10쌍 중 7쌍은 공통 이사업체 0곳');
+    expect(written.headlineNote).toBe('저장된 지역별 상위 8개 후보 기준');
     expect(written.value).toBe(7);
     expect(written.unit).toBe('쌍');
     expect(written.facts[0].values).toEqual({
@@ -235,6 +243,7 @@ describe('new facts', () => {
       totalMoverMentions: 35,
       mentionsOfMoversInEveryConditionPct: 65.7,
     });
+    expect(written.facts[1].detail).toContain('전국 질문 3개의 이사업체 언급 35건 중 23건(65.7%)');
     expect(written.facts[1].limitations).toContain('2026-12-13~2027-01-03');
   });
 
