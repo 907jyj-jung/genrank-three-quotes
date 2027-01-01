@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "weekStart": "2026-12-27",
   "headline": "AI 지역 질문 496쌍 중 201쌍은 공통 이사업체 0곳",
+  "headlineNote": "저장된 지역별 상위 8개 후보 기준",
   "value": 201,
   "unit": "쌍",
   "source": {
@@ -37,7 +38,7 @@
     {
       "id": "movers-across-conditions",
       "sentence": "AI가 전국 이사 질문 7개에서 모두 언급한 이사업체 3곳",
-      "detail": "전국 질문에 나온 이사업체 브랜드 12곳 중 3곳이 모든 조건에 등장했습니다. 이 브랜드들의 언급은 전체 이사업체 언급 258건 중 189건(73.3%)입니다.",
+      "detail": "전국 질문에 나온 이사업체 브랜드 12곳 중 3곳이 모든 조건에 등장했습니다. 이 브랜드들의 언급은 전국 질문 7개의 이사업체 언급 258건 중 189건(73.3%)입니다.",
       "values": {
         "conditionCount": 7,
         "moverFamilyCount": 12,
