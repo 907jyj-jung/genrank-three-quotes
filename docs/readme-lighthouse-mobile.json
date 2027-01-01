@@ -1,0 +1,141 @@
+{
+  "dateKst": "2027-01-02",
+  "revision": "addbeaf",
+  "target": "http://127.0.0.1:4321/genrank-three-quotes/",
+  "chromePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "chromeUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+  "formFactor": "mobile",
+  "mode": "navigation",
+  "runCount": 3,
+  "medianScores": {
+    "performance": 97,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "scoreRanges": {
+    "performance": [
+      96,
+      97
+    ],
+    "accessibility": [
+      100,
+      100
+    ],
+    "best-practices": [
+      100,
+      100
+    ],
+    "seo": [
+      100,
+      100
+    ]
+  },
+  "runs": [
+    {
+      "run": 1,
+      "lighthouse": "13.9.1",
+      "fetchTime": "2027-01-01T19:38:50.076Z",
+      "finalDisplayedUrl": "http://127.0.0.1:4321/genrank-three-quotes/",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "numericValue": 1673.8114,
+          "displayValue": "1.7 s"
+        },
+        "largest-contentful-paint": {
+          "numericValue": 1673.8114,
+          "displayValue": "1.7 s"
+        },
+        "total-blocking-time": {
+          "numericValue": 75,
+          "displayValue": "80 ms"
+        },
+        "cumulative-layout-shift": {
+          "numericValue": 0.08224686532675096,
+          "displayValue": "0.082"
+        },
+        "speed-index": {
+          "numericValue": 1673.8114,
+          "displayValue": "1.7 s"
+        }
+      },
+      "nonPerfectNonPerfAudits": []
+    },
+    {
+      "run": 2,
+      "lighthouse": "13.9.1",
+      "fetchTime": "2027-01-01T19:39:05.768Z",
+      "finalDisplayedUrl": "http://127.0.0.1:4321/genrank-three-quotes/",
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "numericValue": 1671.0320000000002,
+          "displayValue": "1.7 s"
+        },
+        "largest-contentful-paint": {
+          "numericValue": 1671.0320000000002,
+          "displayValue": "1.7 s"
+        },
+        "total-blocking-time": {
+          "numericValue": 104.5,
+          "displayValue": "100 ms"
+        },
+        "cumulative-layout-shift": {
+          "numericValue": 0.10042876857818532,
+          "displayValue": "0.1"
+        },
+        "speed-index": {
+          "numericValue": 1671.0320000000002,
+          "displayValue": "1.7 s"
+        }
+      },
+      "nonPerfectNonPerfAudits": []
+    },
+    {
+      "run": 3,
+      "lighthouse": "13.9.1",
+      "fetchTime": "2027-01-01T19:39:22.226Z",
+      "finalDisplayedUrl": "http://127.0.0.1:4321/genrank-three-quotes/",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "numericValue": 1678.3732,
+          "displayValue": "1.7 s"
+        },
+        "largest-contentful-paint": {
+          "numericValue": 1678.3732,
+          "displayValue": "1.7 s"
+        },
+        "total-blocking-time": {
+          "numericValue": 94,
+          "displayValue": "90 ms"
+        },
+        "cumulative-layout-shift": {
+          "numericValue": 0.08615055214174218,
+          "displayValue": "0.086"
+        },
+        "speed-index": {
+          "numericValue": 1678.3732,
+          "displayValue": "1.7 s"
+        }
+      },
+      "nonPerfectNonPerfAudits": []
+    }
+  ]
+}
