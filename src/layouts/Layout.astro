@@ -3,7 +3,7 @@ import '../styles/fonts.css';
 import '../styles/global.css';
 import { categoryLink, withBase } from '../lib/links';
 import { formatKstDateTime, staleMessage } from '../lib/freshness';
-import { areaPages, searchKeywords, snapshot, type PageMeta } from '../lib/site-data';
+import { areaPages, searchKeywords, snapshot, weeklyDiff, type PageMeta } from '../lib/site-data';
 
 interface Props { meta: PageMeta; webApplication?: boolean }
 const { meta, webApplication } = Astro.props;
@@ -11,6 +11,8 @@ const canonical = new URL(withBase(meta.path), Astro.site);
 const image = new URL(withBase(`og/${meta.image}.png`), Astro.site);
 const stale = staleMessage(snapshot.weekStart);
 const fetchedAtLabel = formatKstDateTime(snapshot.fetchedAt);
+const nextRefresh = weeklyDiff.currentWeek === snapshot.weekStart ? weeklyDiff.nextRefreshDate : null;
+const refreshDateFormat = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'full', timeZone: 'UTC' });
 const area = areaPages.find((page) => page.meta.path === meta.path);
 const keywords = searchKeywords(area?.region.name);
 const structured = {
@@ -61,7 +63,8 @@ const structured = {
       </div>
       <div class="frame header-meta small">
         <span>마지막 수집 일시: <time data-fetched-at datetime={snapshot.fetchedAt}>{fetchedAtLabel}</time></span>
-        <span>GitHub Actions로 매주 화요일 자동 갱신</span>
+        {webApplication ? (nextRefresh && <span>다음 갱신일: <time datetime={nextRefresh}>{refreshDateFormat.format(new Date(nextRefresh))}</time></span>)
+          : <span>GitHub Actions로 매주 화요일 자동 갱신</span>}
       </div>
     </header>
     <main id="main" class="frame page-main" tabindex="-1">
