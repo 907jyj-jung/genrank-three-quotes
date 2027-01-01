@@ -23,10 +23,12 @@ function createFakeDisclosure({
   });
 
   const attrs = new Map<string, string>([['aria-expanded', initialAria]]);
+  const focusHomeRegion = vi.fn();
   const homeRegion = withHomeRegion
     ? Object.assign(new EventTarget(), {
         setAttribute(name: string, value: string) { attrs.set(name, value); },
         getAttribute(name: string) { return attrs.get(name) ?? null; },
+        focus: focusHomeRegion,
       })
     : null;
 
@@ -49,7 +51,7 @@ function createFakeDisclosure({
     if (fireToggle) details.dispatchEvent(new Event('toggle'));
   }
 
-  return { details, homeRegion, desktop, focusRegion, disclosure, clickSummary };
+  return { details, homeRegion, desktop, focusRegion, focusHomeRegion, disclosure, clickSummary };
 }
 
 describe('bindConditionDisclosure', () => {
@@ -93,6 +95,91 @@ describe('bindConditionDisclosure', () => {
     details.dispatchEvent(new Event('toggle'));
     expect(details.open).toBe(true);
     expect(homeRegion!.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('closes #condition-details and keeps focus on #home-box-side-region when clicked while open', () => {
+    const { details, homeRegion, desktop, focusRegion, focusHomeRegion, disclosure } = createFakeDisclosure({
+      desktopMatches: false,
+    });
+    disclosure.layout();
+
+    // First click opens panel and focuses #region
+    homeRegion!.dispatchEvent(new Event('click'));
+    expect(details.open).toBe(true);
+    expect(homeRegion!.getAttribute('aria-expanded')).toBe('true');
+    expect(focusRegion).toHaveBeenCalledTimes(1);
+    expect(focusHomeRegion).toHaveBeenCalledTimes(0);
+
+    // Second click closes panel synchronously before async toggle fires and focuses button
+    homeRegion!.dispatchEvent(new Event('click'));
+    expect(details.open).toBe(false);
+    expect(homeRegion!.getAttribute('aria-expanded')).toBe('false');
+    expect(focusRegion).toHaveBeenCalledTimes(1);
+    expect(focusHomeRegion).toHaveBeenCalledTimes(1);
+
+    // Desktop/mobile transitions before async toggle keep closed state and aria-expanded="false"
+    desktop.matches = true;
+    disclosure.layout();
+    expect(details.open).toBe(false);
+    expect(homeRegion!.getAttribute('aria-expanded')).toBe('false');
+
+    desktop.matches = false;
+    disclosure.layout();
+    expect(details.open).toBe(false);
+    expect(homeRegion!.getAttribute('aria-expanded')).toBe('false');
+
+    // Late async toggle event keeps closed state consistent
+    details.dispatchEvent(new Event('toggle'));
+    expect(details.open).toBe(false);
+    expect(homeRegion!.getAttribute('aria-expanded')).toBe('false');
+
+    // Third click re-opens panel and focuses #region again
+    homeRegion!.dispatchEvent(new Event('click'));
+    expect(details.open).toBe(true);
+    expect(homeRegion!.getAttribute('aria-expanded')).toBe('true');
+    expect(focusRegion).toHaveBeenCalledTimes(2);
+    expect(focusHomeRegion).toHaveBeenCalledTimes(1);
+  });
+
+  it('closes panel opened via summary when #home-box-side-region is clicked and preserves state across viewport transitions', () => {
+    const { details, homeRegion, desktop, focusRegion, focusHomeRegion, disclosure, clickSummary } = createFakeDisclosure({
+      desktopMatches: true,
+    });
+    disclosure.layout();
+
+    // Open via summary without firing async toggle yet
+    clickSummary(false);
+    expect(details.open).toBe(true);
+    expect(homeRegion!.getAttribute('aria-expanded')).toBe('true');
+
+    // Clicking home region button closes it synchronously and focuses button
+    homeRegion!.dispatchEvent(new Event('click'));
+    expect(details.open).toBe(false);
+    expect(homeRegion!.getAttribute('aria-expanded')).toBe('false');
+    expect(focusRegion).toHaveBeenCalledTimes(0);
+    expect(focusHomeRegion).toHaveBeenCalledTimes(1);
+
+    // Viewport transitions keep closed state and aria-expanded="false"
+    desktop.matches = false;
+    disclosure.layout();
+    expect(details.open).toBe(false);
+    expect(homeRegion!.getAttribute('aria-expanded')).toBe('false');
+
+    desktop.matches = true;
+    disclosure.layout();
+    expect(details.open).toBe(false);
+    expect(homeRegion!.getAttribute('aria-expanded')).toBe('false');
+
+    // Open via summary with toggle event, then close via button
+    clickSummary(true);
+    expect(details.open).toBe(true);
+    expect(homeRegion!.getAttribute('aria-expanded')).toBe('true');
+
+    homeRegion!.dispatchEvent(new Event('click'));
+    expect(details.open).toBe(false);
+    expect(homeRegion!.getAttribute('aria-expanded')).toBe('false');
+    expect(focusRegion).toHaveBeenCalledTimes(0);
+    expect(focusHomeRegion).toHaveBeenCalledTimes(2);
   });
 
   it('keeps aria-expanded synced on summary open/close before async toggle fires and across viewport changes', () => {

@@ -457,42 +457,75 @@ async function checkHomeRegionAriaSync() {
         return {
           open: details.open,
           aria: button.getAttribute('aria-expanded'),
+          activeId: document.activeElement?.id ?? null,
         };
       });
-      const assertSynced = async (expectedOpen, step) => {
+      const assertSynced = async (expectedOpen, step, expectedFocusId) => {
         const state = await readState();
         assert.equal(state.open, expectedOpen, `${label} (${step}): details.open mismatch`);
         assert.equal(state.aria, String(state.open), `${label} (${step}): aria-expanded=${state.aria} != details.open=${state.open}`);
+        if (expectedFocusId !== undefined) {
+          assert.equal(state.activeId, expectedFocusId, `${label} (${step}): activeElement=${state.activeId} != ${expectedFocusId}`);
+        }
       };
 
       // Initial state
       await assertSynced(false, 'initial');
 
-      // Synchronous JS click (0ms, before microtasks/macrotasks)
+      // Synchronous JS click open and second click close (0ms, before microtasks/macrotasks)
       const syncClick = await page.evaluate(() => {
         const details = document.querySelector('#condition-details');
         const button = document.querySelector('#home-box-side-region');
         button.click();
-        return { open: details.open, aria: button.getAttribute('aria-expanded') };
+        const opened = {
+          open: details.open,
+          aria: button.getAttribute('aria-expanded'),
+          activeId: document.activeElement?.id ?? null,
+        };
+        button.click();
+        const closed = {
+          open: details.open,
+          aria: button.getAttribute('aria-expanded'),
+          activeId: document.activeElement?.id ?? null,
+        };
+        return { opened, closed };
       });
-      assert.equal(syncClick.open, true, `${label} (sync click): details should open`);
-      assert.equal(syncClick.aria, 'true', `${label} (sync click): aria-expanded must update synchronously`);
+      assert.equal(syncClick.opened.open, true, `${label} (sync click open): details should open`);
+      assert.equal(syncClick.opened.aria, 'true', `${label} (sync click open): aria-expanded must update synchronously`);
+      assert.equal(syncClick.opened.activeId, 'region', `${label} (sync click open): focus should move to #region`);
+      assert.equal(syncClick.closed.open, false, `${label} (sync click close): details should close`);
+      assert.equal(syncClick.closed.aria, 'false', `${label} (sync click close): aria-expanded must update synchronously`);
+      assert.equal(syncClick.closed.activeId, 'home-box-side-region', `${label} (sync click close): focus should stay on button`);
 
       // Reload and test real click + immediate region change without waiting 400ms
       await ready(page);
       await assertSynced(false, 'reloaded');
       await page.locator('#home-box-side-region').click();
-      await assertSynced(true, 'immediately after home-box-side-region click');
+      await assertSynced(true, 'immediately after home-box-side-region click', 'region');
 
       await page.locator('#region').selectOption('gangneung');
       await assertSynced(true, 'immediately after selecting region');
+
+      // Clicking #home-box-side-region again while open closes panel and keeps focus on button
+      await page.locator('#home-box-side-region').click();
+      await assertSynced(false, 'immediately after second home-box-side-region click to close', 'home-box-side-region');
+
+      // Desktop <-> mobile transition after closing via button keeps closed state synced
+      const otherWidth = width >= 800 ? 390 : 1440;
+      await page.setViewportSize({ width: otherWidth, height });
+      await assertSynced(false, `viewport switch to ${otherWidth} after button close`);
+      await page.setViewportSize({ width, height });
+      await assertSynced(false, `viewport switch back to ${width} after button close`);
+
+      // Re-open via button, then close via summary
+      await page.locator('#home-box-side-region').click();
+      await assertSynced(true, 'immediately after home-box-side-region re-open', 'region');
 
       // Close and re-open via summary
       await page.locator('#condition-summary').click();
       await assertSynced(false, 'immediately after summary close');
 
       // Desktop <-> mobile transition while closed
-      const otherWidth = width >= 800 ? 390 : 1440;
       await page.setViewportSize({ width: otherWidth, height });
       await assertSynced(false, `viewport switch to ${otherWidth} while closed`);
       await page.setViewportSize({ width, height });
@@ -507,13 +540,40 @@ async function checkHomeRegionAriaSync() {
       await page.setViewportSize({ width, height });
       await assertSynced(true, `viewport switch back to ${width} while open`);
 
-      // Re-open via home region button after closing via summary, then select another region
+      // Close summary-opened panel via #home-box-side-region button and check viewport transitions
+      await page.locator('#home-box-side-region').click();
+      await assertSynced(false, 'closing summary-opened panel via home-box-side-region', 'home-box-side-region');
+      await page.setViewportSize({ width: otherWidth, height });
+      await assertSynced(false, `viewport switch to ${otherWidth} after closing summary-opened panel`);
+      await page.setViewportSize({ width, height });
+      await assertSynced(false, `viewport switch back to ${width} after closing summary-opened panel`);
+
+      // Re-open via summary, close via summary, then re-open via home region button and select another region
+      await page.locator('#condition-summary').click();
+      await assertSynced(true, 'second summary open');
       await page.locator('#condition-summary').click();
       await assertSynced(false, 'after second summary close');
       await page.locator('#home-box-side-region').click();
-      await assertSynced(true, 'after second home-box-side-region click');
+      await assertSynced(true, 'after second home-box-side-region click', 'region');
       await page.locator('#region').selectOption('busan');
       await assertSynced(true, 'after selecting busan');
+
+      // Keyboard toggle (Enter and Space) while open and closed
+      const button = page.locator('#home-box-side-region');
+      await button.focus();
+      await page.keyboard.press('Enter');
+      await assertSynced(false, 'keyboard Enter close', 'home-box-side-region');
+      await page.keyboard.press('Enter');
+      await assertSynced(true, 'keyboard Enter open', 'region');
+
+      await button.focus();
+      await page.keyboard.press('Space');
+      await assertSynced(false, 'keyboard Space close', 'home-box-side-region');
+      await page.keyboard.press('Space');
+      await assertSynced(true, 'keyboard Space open', 'region');
+      await button.focus();
+      await page.keyboard.press('Space');
+      await assertSynced(false, 'keyboard Space final close', 'home-box-side-region');
     } finally {
       await context.close();
     }
