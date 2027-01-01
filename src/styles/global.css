@@ -96,6 +96,14 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
 .page-intro { margin-bottom: 24px; }
 .page-intro p { margin-top: 8px; }
 .page-intro .button { margin-top: 16px; }
+.page-intro .home-region-action {
+  display: flex; width: min(100%, 264px); min-height: 48px; margin-top: 8px; font-size: 18px;
+}
+.home-region-action::-webkit-details-marker { display: none; }
+.home-region-fallback > div { margin-top: 12px; }
+.home-method { margin-top: 16px; }
+.home-method p + p { margin-top: 4px; }
+.home-workspace .mobile-request .button { color: var(--carbon); background: var(--paper); }
 .site-footer { margin-top: 48px; padding-block: 16px 32px; border-top: var(--stroke); font-size: 14px; }
 .site-footer p { max-width: none; }
 .notice { padding: 8px 12px; border-left: 3px solid var(--ink); margin-bottom: 16px; }
@@ -246,25 +254,18 @@ small, .small, .sheet-kind, .sheet-order, .sheet-sources, .source-line, .field-e
   background: var(--paper);
   box-shadow: var(--paper-shadow);
 }
-.home-box-side-header, .home-box-side-actions {
+.home-box-side-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0 8px;
 }
 .home-box-side-header h2 { font-size: 18px; }
-.home-box-side-actions a:not(.button), .home-box-side-actions button {
+.home-box-side-example:not(.button) {
   min-height: 44px;
   color: var(--carbon);
   font-size: 12px;
   line-height: 1.4;
-}
-.home-box-side-actions button {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 .home-box-side-entry .box-side-evidence { margin-top: 0; font-size: 12px; line-height: 1.4; }
 .home-box-side-entry a.source-link { font-size: inherit; }
@@ -348,7 +349,7 @@ body:has(.workspace) { padding-bottom: calc(60px + env(safe-area-inset-bottom));
   .page-main { padding-top: 32px; }
   .workbench { grid-template-columns: 264px minmax(0, 1fr); gap: 32px; }
   .conditions { padding: 16px; }
-  .conditions details[open] > summary { display: none; }
+  .workspace:not(.home-workspace) .conditions details[open] > summary { display: none; }
   .conditions fieldset { margin-top: 0; }
   .page-main:has(.workbench-with-entry) { padding-top: 20px; }
   .workspace:has(.workbench-with-entry) .page-intro { margin-bottom: 16px; }

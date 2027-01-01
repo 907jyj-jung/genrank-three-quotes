@@ -172,21 +172,24 @@ function start(root: HTMLElement) {
     } else get(`[data-card="${slot}"] [data-decision-link]`)?.focus({ preventScroll: true });
   }
 
-  let mobileConditionsOpen = false;
+  const homeRegion = root.querySelector<HTMLButtonElement>('#home-box-side-region');
+  let conditionsOpen = false;
   function layout() {
-    conditionDetails.open = desktop.matches || mobileConditionsOpen;
+    conditionDetails.open = (desktop.matches && !homeRegion) || conditionsOpen;
     comparison.layout(desktop.matches);
     updateDock();
   }
   conditionDetails.addEventListener('toggle', () => {
-    if (!desktop.matches) mobileConditionsOpen = conditionDetails.open;
+    if (!desktop.matches || homeRegion) conditionsOpen = conditionDetails.open;
+    homeRegion?.setAttribute('aria-expanded', String(conditionDetails.open));
   });
-  root.querySelector('#home-box-side-region')?.addEventListener('click', () => {
-    conditionDetails.open = true;
-    const region = get<HTMLSelectElement>('#region');
-    region.focus({ preventScroll: !desktop.matches });
-    if (!desktop.matches) region.scrollIntoView({ block: 'center' });
-  });
+  if (homeRegion) {
+    homeRegion.addEventListener('click', () => {
+      conditionDetails.open = true;
+      get<HTMLSelectElement>('#region').focus();
+    });
+    homeRegion.hidden = false;
+  }
   function updateDock() {
     const dock = get('#mobile-request');
     dock.hidden = get('#request').getBoundingClientRect().top < window.innerHeight - (dock.offsetHeight || 60);

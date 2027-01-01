@@ -16,10 +16,10 @@ interface Props {
   description: string;
   selection: Selection;
   preset?: boolean;
-  introOverlapDefinition?: boolean;
+  home?: boolean;
   showBoxSideEvidence?: boolean;
 }
-const { heading, description, selection, preset = false, introOverlapDefinition = false, showBoxSideEvidence = false } = Astro.props;
+const { heading, description, selection, preset = false, home = false, showBoxSideEvidence = false } = Astro.props;
 const boxSide = computeBoxSide(snapshot, selection.regionSlug);
 const boxSideEvidence = showBoxSideEvidence ? formatLocalOnlyExpressSummary(computeLocalOnlyExpressSummary(snapshot)) : null;
 const state = initialState(selection, selectQuotes(snapshot, selection).cards);
@@ -42,11 +42,23 @@ const quoteFields = [
 const pickedRegion = snapshot.regions.find(({ slug }) => slug === selection.regionSlug)?.name;
 const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 빼기' : ''].filter(Boolean).join(', ');
 ---
-<div class="workspace" data-workspace data-selection={JSON.stringify(selection)} data-preset={String(preset)}>
+<div class:list={['workspace', { 'home-workspace': home }]} data-workspace data-selection={JSON.stringify(selection)} data-preset={String(preset)}>
   <div class="page-intro">
     <h1>{heading}</h1>
-    <p>{description}</p>
-    {introOverlapDefinition && <p class="small overlap-description">{OVERLAP_DESCRIPTION}</p>}
+    {home ? <>
+      <button type="button" class="button primary home-region-action" id="home-box-side-region" aria-controls="condition-details" aria-expanded="false" hidden>지역 고르기</button>
+      <noscript>
+        <details class="home-region-fallback">
+          <summary class="button primary home-region-action">지역 고르기</summary>
+          {groups.map(([province, regions]) => <div>
+            <h2>{province}</h2>
+            <ul class="data-list">
+              {regions.map(({ name, slug }) => <li><a href={withBase(`area/${slug}/`)}>{name}</a></li>)}
+            </ul>
+          </div>)}
+        </details>
+      </noscript>
+    </> : <p>{description}</p>}
   </div>
   <div id="snapshot-status" class="notice" role="status" aria-live="polite" hidden>
     <p id="snapshot-message"></p>
@@ -64,12 +76,13 @@ const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 
     <a id="resume-link" href="#conditions">이어서 보기</a>
   </div>
   <p class="visually-hidden" id="live-message" role="status" aria-live="polite"></p>
-  <noscript><p class="notice">조건을 바꾸거나 견적을 기록하려면 자바스크립트를 켜 주세요.</p></noscript>
+  {!home && <noscript><p class="notice">조건을 바꾸거나 견적을 기록하려면 자바스크립트를 켜 주세요.</p></noscript>}
   <div id="weekly-return-banner" class="notice return-banner" role="status" aria-live="polite" hidden>
     <p id="weekly-return-message"></p>
     <button type="button" class="button" id="weekly-return-open">달라진 내용 보기</button>
   </div>
   <div class:list={['workbench', { 'workbench-with-entry': Astro.slots.has('box-side-entry') }]}>
+    <slot name="box-side-entry" />
     <aside id="conditions" class="sheet conditions" tabindex="-1" aria-label="이사 조건">
       <details id="condition-details">
         <summary id="condition-summary">
@@ -111,7 +124,6 @@ const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 
         </div>
       </div>
     </aside>
-    <slot name="box-side-entry" />
     <div class="workbench-sheets">
       <section id="evidence-strip" class="evidence-strip" aria-label="근거 수치">
         <p id="evidence-condition-line" class="evidence-line" title={conditionSentence ?? undefined} hidden={!conditionSentence}>{conditionSentence}</p>
@@ -127,7 +139,7 @@ const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 
           <h2>사본: 필터 없이 AI 답변 그대로 뽑은 세 곳</h2>
           <div class="review-stamp" id="raw-compare-stamp"><span aria-hidden="true">{raw.stamp[0]}</span><span class="visually-hidden">{raw.stampLabel}</span></div>
         </div>
-        {!introOverlapDefinition && <p class="small overlap-description">{OVERLAP_DESCRIPTION}</p>}
+        {!home && <p class="small overlap-description">{OVERLAP_DESCRIPTION}</p>}
         <p id="raw-compare-cards">{raw.rawCards}</p>
         <p id="raw-compare-summary" hidden={!raw.summary}>{raw.summary}</p>
         <p id="raw-compare-selected">{raw.selectedSummary}</p>
@@ -147,8 +159,14 @@ const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 
       <section class="sheet-pile" id="sheets" aria-label="견적 문의처 세 곳" tabindex="-1">
         <p id="sheet-feedback" class="notice" hidden></p>
         <div class="sheet-stack" id="sheet-stack" set:html={renderSheets(snapshot, state)} />
-        {!introOverlapDefinition && <p class="small sheet-overlap-description">{OVERLAP_DESCRIPTION}</p>}
-        <p class="small weekly-refresh-note">다음 주 새 기록이 나오면 세 장이 바뀔 수 있어요</p>
+        {home ? <div class="home-method">
+          <p>{description}</p>
+          <p class="small overlap-description">{OVERLAP_DESCRIPTION}</p>
+          <noscript><p class="notice">이사 종류를 바꾸거나 견적을 기록하려면 자바스크립트를 켜 주세요.</p></noscript>
+        </div> : <>
+          <p class="small sheet-overlap-description">{OVERLAP_DESCRIPTION}</p>
+          <p class="small weekly-refresh-note">다음 주 새 기록이 나오면 세 장이 바뀔 수 있어요</p>
+        </>}
         <div class="pile-actions inline-actions">
           <a href={withBase('method/')}>이 선택이 나온 규칙 보기</a>
           <a class="button primary" href="#request">이 세 곳으로 요청서 쓰기</a>
