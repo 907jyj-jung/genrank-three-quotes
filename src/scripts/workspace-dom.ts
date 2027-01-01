@@ -51,3 +51,61 @@ export function bindDateInput(input: HTMLInputElement) {
     update();
   };
 }
+
+export type ConditionDisclosureOptions = {
+  details: Pick<HTMLDetailsElement, 'open' | 'addEventListener'>;
+  homeRegion: Pick<HTMLButtonElement, 'addEventListener' | 'setAttribute'> | null;
+  desktop: Pick<MediaQueryList, 'matches'>;
+  focusRegion: () => void;
+  observeOpen?: (onChange: () => void) => void;
+};
+
+export function bindConditionDisclosure({
+  details,
+  homeRegion,
+  desktop,
+  focusRegion,
+  observeOpen,
+}: ConditionDisclosureOptions) {
+  let conditionsOpen = (!desktop.matches || Boolean(homeRegion)) && details.open;
+  let syncingFromLayout = false;
+
+  function syncAria() {
+    homeRegion?.setAttribute('aria-expanded', String(details.open));
+  }
+
+  function syncFromDetails() {
+    if (!syncingFromLayout && (!desktop.matches || homeRegion)) {
+      conditionsOpen = details.open;
+    }
+    syncAria();
+  }
+
+  function layout() {
+    const nextOpen = (desktop.matches && !homeRegion) || conditionsOpen;
+    syncingFromLayout = true;
+    try {
+      if (details.open !== nextOpen) details.open = nextOpen;
+    } finally {
+      syncingFromLayout = false;
+    }
+    syncAria();
+  }
+
+  details.addEventListener('toggle', syncFromDetails);
+  if (observeOpen) {
+    observeOpen(syncFromDetails);
+  } else if (typeof MutationObserver !== 'undefined' && typeof Node !== 'undefined' && details instanceof Node) {
+    new MutationObserver(syncFromDetails).observe(details, { attributes: true, attributeFilter: ['open'] });
+  }
+  if (homeRegion) {
+    homeRegion.addEventListener('click', () => {
+      details.open = true;
+      conditionsOpen = true;
+      syncAria();
+      focusRegion();
+    });
+  }
+
+  return { layout, syncAria };
+}

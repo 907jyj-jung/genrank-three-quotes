@@ -21,6 +21,10 @@ assert.ok(
 );
 
 const snapshot = JSON.parse(await readFile(join(project, 'data/snapshot.json'), 'utf8'));
+const weeklyDiff = JSON.parse(await readFile(join(project, 'data/weekly-diff.json'), 'utf8'));
+const isHomeUrl = new URL(url).pathname === base;
+const refreshDateFormat = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'full', timeZone: 'UTC' });
+const expectedNextRefresh = weeklyDiff.currentWeek === snapshot.weekStart ? weeklyDiff.nextRefreshDate : null;
 const faults = [];
 let server;
 let browser;
@@ -163,7 +167,16 @@ try {
       assert.equal(await headerMeta.isVisible(), true, `${tag} header-meta visible`);
       assert.match(await headerMeta.innerText(), /마지막 수집 일시/);
       assert.match(await headerMeta.innerText(), /2026년 12월 31일 06:45/);
-      assert.match(await headerMeta.innerText(), /GitHub Actions로 매주 화요일 자동 갱신/);
+      if (isHomeUrl) {
+        assert.ok(expectedNextRefresh, `${tag} expectedNextRefresh available`);
+        const expectedRefreshText = `다음 갱신일: ${refreshDateFormat.format(new Date(expectedNextRefresh))}`;
+        assert.ok((await headerMeta.innerText()).includes(expectedRefreshText), `${tag} home header next refresh text`);
+        const nextRefreshTime = page.locator('[data-next-refresh]');
+        assert.equal(await nextRefreshTime.isVisible(), true, `${tag} nextRefresh time visible`);
+        assert.equal(await nextRefreshTime.getAttribute('datetime'), expectedNextRefresh, `${tag} nextRefresh datetime attr`);
+      } else {
+        assert.match(await headerMeta.innerText(), /GitHub Actions로 매주 화요일 자동 갱신/);
+      }
       assert.equal(await fetchedTime.getAttribute('datetime'), snapshot.fetchedAt, `${tag} fetchedAt datetime attr`);
       assert.equal(await weeklyNote.isVisible(), true, `${tag} weekly note visible`);
       assert.match(await weeklyNote.innerText(), /다음 주 새 기록이 나오면 세 장이 바뀔 수 있어요/);
@@ -200,6 +213,16 @@ try {
       await page.locator('#snapshot-status').waitFor({ state: 'hidden' });
       assert.equal(await fetchedTime.getAttribute('datetime'), '2026-12-31T01:17:00.000Z', `${tag} updated fetchedAt datetime`);
       assert.equal((await fetchedTime.innerText()).trim(), '2026년 12월 31일 10:17', `${tag} updated KST fetchedAt text`);
+      if (isHomeUrl) {
+        await page.unroute('**/data/snapshot.json');
+        for (const nonHomePath of ['method/', 'area/suncheon/']) {
+          await page.goto(new URL(nonHomePath, url).href);
+          await page.evaluate(() => document.fonts.ready);
+          const nonHomeMeta = page.locator('.header-meta');
+          assert.equal(await nonHomeMeta.isVisible(), true, `${tag} ${nonHomePath} header-meta visible`);
+          assert.match(await nonHomeMeta.innerText(), /GitHub Actions로 매주 화요일 자동 갱신/, `${tag} ${nonHomePath} auto-refresh text`);
+        }
+      }
       await context.close();
     }
 
@@ -412,7 +435,9 @@ try {
       await capture(page, `storage-error-${vp.width}.png`, '#storage-warning');
 
       // App still works
-      if (vp.width < 800) await page.locator('#condition-summary').click();
+      if (!(await page.locator('#condition-details').evaluate((el) => el.open))) {
+        await page.locator('#condition-summary').click();
+      }
       await page.selectOption('#region', 'other');
       assert.match(await page.locator('[data-card="2"]').innerText(), /전국 기록/);
 
@@ -446,7 +471,9 @@ try {
         };
       });
       await waitSnapshot(page);
-      if (vp.width < 800) await page.locator('#condition-summary').click();
+      if (!(await page.locator('#condition-details').evaluate((el) => el.open))) {
+        await page.locator('#condition-summary').click();
+      }
       await page.selectOption('#region', 'busan');
       assert.match(await page.locator('[data-card="2"]').innerText(), /부산/);
       const warning = page.locator('#storage-warning');

@@ -91,10 +91,13 @@ async function checkStaticHtmlAndBannedWords() {
       assert.ok(!textOnly.includes('id="evidence-region-line"'), 'Homepage HTML must keep no default region');
       const staticDefinition = '겹침: 두 곳이 같은 AI 답변에 함께 나온 비율(덜 나온 곳 기준, 세 짝 평균)';
       assert.equal(textOnly.split(staticDefinition).length - 1, 1, 'Homepage HTML must contain the overlap definition once');
-      const introEnd = textOnly.indexOf('어떤 이사인지 고르면 겹침이 적은 문의처 세 곳을 골라 드립니다.</p>');
-      assert.ok(introEnd >= 0, 'Homepage HTML intro missing');
-      const afterIntro = textOnly.slice(introEnd).split('</p>')[1].replace(/<[^>]+>/g, '').trim();
-      assert.equal(afterIntro, staticDefinition, 'Homepage definition must directly follow the intro');
+      const methodMatch = textOnly.match(/<div class="home-method">([\s\S]*?)<\/div>/);
+      assert.ok(methodMatch, 'Homepage HTML must render .home-method');
+      assert.match(
+        methodMatch[1],
+        new RegExp(`<p>어떤 이사인지 고르면 겹침이 적은 문의처 세 곳을 골라 드립니다\\.</p>\\s*<p class="small overlap-description">${staticDefinition.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</p>\\s*<p class="small weekly-refresh-note">다음 주 새 기록이 나오면 세 장이 바뀔 수 있어요</p>`),
+        'Homepage HTML must retain description, overlap definition, and weekly refresh note in .home-method',
+      );
     }
     if (item.expectPct) {
       assert.ok(textOnly.includes(item.expectPct), `${item.path} missing ${item.expectPct}`);
@@ -165,8 +168,7 @@ async function runViewport(width, height, label, capture) {
 
   const placement = await page.evaluate(() => {
     const definition = '겹침: 두 곳이 같은 AI 답변에 함께 나온 비율(덜 나온 곳 기준, 세 짝 평균)';
-    const intro = document.querySelector('.page-intro > h1 + p');
-    const def = intro?.nextElementSibling;
+    const def = document.querySelector('.home-method > .overlap-description');
     const first = document.querySelector('.quote-sheet').getBoundingClientRect();
     const dock = document.querySelector('#mobile-request');
     return {
@@ -208,7 +210,7 @@ async function runViewport(width, height, label, capture) {
   assert.equal(await stampVisual.textContent(), '중개 앱 3/3 · 겹침 51.7% → 4.0%', `${label}: stamp text`);
   assert.equal(await stamp.locator('.visually-hidden').textContent(), '중개 앱 3곳 중 3곳, 겹침 51.7%에서 4.0%로');
   assert.ok((await stamp.ariaSnapshot()).includes('중개 앱 3곳 중 3곳, 겹침 51.7%에서 4.0%로'));
-  assert.equal(await page.locator('.page-intro .overlap-description').innerText(), '겹침: 두 곳이 같은 AI 답변에 함께 나온 비율(덜 나온 곳 기준, 세 짝 평균)');
+  assert.equal(await page.locator('.home-method > .overlap-description').innerText(), '겹침: 두 곳이 같은 AI 답변에 함께 나온 비율(덜 나온 곳 기준, 세 짝 평균)');
   await stamp.evaluate(async (el) => { await Promise.all(el.getAnimations().map((a) => a.finished)); });
   const stampBox = await stamp.evaluate((el) => {
     const s = getComputedStyle(el), r = el.getBoundingClientRect();
@@ -220,7 +222,7 @@ async function runViewport(width, height, label, capture) {
   const angle = await stamp.evaluate((el) => { const m = new DOMMatrix(getComputedStyle(el).transform); return Math.atan2(m.b, m.a) * 180 / Math.PI; });
   assert.ok(Math.abs(angle + 2) < 0.01, `${label}: stamp rotation ${angle}`);
   assert.ok(stampBox.left >= stampBox.panelLeft && stampBox.right <= stampBox.panelRight, `${label}: stamp outside panel ${JSON.stringify(stampBox)}`);
-  assert.ok(await page.locator('.page-intro .overlap-description').evaluate((el) => parseFloat(getComputedStyle(el).fontSize)) >= 12);
+  assert.ok(await page.locator('.home-method > .overlap-description').evaluate((el) => parseFloat(getComputedStyle(el).fontSize)) >= 12);
   await checkLayoutMetrics(page, `${label} raw-open`);
 
   if (capture) {
@@ -327,6 +329,9 @@ async function checkRestoredSelectionAndEmptySheets() {
     const savedCondition = conditions.and(page.locator(':not(:checked)')).first();
     const savedValue = await savedCondition.getAttribute('value');
 
+    if (!(await page.locator('#condition-details').evaluate((el) => el.open))) {
+      await page.locator('#condition-summary').click();
+    }
     await defaultCondition.uncheck();
     await page.locator('input[name="condition"][value="' + savedValue + '"]').check();
     assert.equal(await page.locator('.quote-sheet').count(), 3);
@@ -438,6 +443,84 @@ async function checkStampAnimation() {
   console.log('smoke-v2 stamp animation and reduced motion passed');
 }
 
+async function checkHomeRegionAriaSync() {
+  for (const [width, height] of [[390, 700], [320, 700], [1440, 900]]) {
+    const label = `home-region-aria ${width}x${height}`;
+    const context = await browser.newContext({ viewport: { width, height } });
+    try {
+      const page = monitor(await context.newPage());
+      await ready(page);
+
+      const readState = () => page.evaluate(() => {
+        const details = document.querySelector('#condition-details');
+        const button = document.querySelector('#home-box-side-region');
+        return {
+          open: details.open,
+          aria: button.getAttribute('aria-expanded'),
+        };
+      });
+      const assertSynced = async (expectedOpen, step) => {
+        const state = await readState();
+        assert.equal(state.open, expectedOpen, `${label} (${step}): details.open mismatch`);
+        assert.equal(state.aria, String(state.open), `${label} (${step}): aria-expanded=${state.aria} != details.open=${state.open}`);
+      };
+
+      // Initial state
+      await assertSynced(false, 'initial');
+
+      // Synchronous JS click (0ms, before microtasks/macrotasks)
+      const syncClick = await page.evaluate(() => {
+        const details = document.querySelector('#condition-details');
+        const button = document.querySelector('#home-box-side-region');
+        button.click();
+        return { open: details.open, aria: button.getAttribute('aria-expanded') };
+      });
+      assert.equal(syncClick.open, true, `${label} (sync click): details should open`);
+      assert.equal(syncClick.aria, 'true', `${label} (sync click): aria-expanded must update synchronously`);
+
+      // Reload and test real click + immediate region change without waiting 400ms
+      await ready(page);
+      await assertSynced(false, 'reloaded');
+      await page.locator('#home-box-side-region').click();
+      await assertSynced(true, 'immediately after home-box-side-region click');
+
+      await page.locator('#region').selectOption('gangneung');
+      await assertSynced(true, 'immediately after selecting region');
+
+      // Close and re-open via summary
+      await page.locator('#condition-summary').click();
+      await assertSynced(false, 'immediately after summary close');
+
+      // Desktop <-> mobile transition while closed
+      const otherWidth = width >= 800 ? 390 : 1440;
+      await page.setViewportSize({ width: otherWidth, height });
+      await assertSynced(false, `viewport switch to ${otherWidth} while closed`);
+      await page.setViewportSize({ width, height });
+      await assertSynced(false, `viewport switch back to ${width} while closed`);
+
+      // Re-open via summary and check desktop <-> mobile transition while open
+      await page.locator('#condition-summary').click();
+      await assertSynced(true, 'immediately after summary open');
+
+      await page.setViewportSize({ width: otherWidth, height });
+      await assertSynced(true, `viewport switch to ${otherWidth} while open`);
+      await page.setViewportSize({ width, height });
+      await assertSynced(true, `viewport switch back to ${width} while open`);
+
+      // Re-open via home region button after closing via summary, then select another region
+      await page.locator('#condition-summary').click();
+      await assertSynced(false, 'after second summary close');
+      await page.locator('#home-box-side-region').click();
+      await assertSynced(true, 'after second home-box-side-region click');
+      await page.locator('#region').selectOption('busan');
+      await assertSynced(true, 'after selecting busan');
+    } finally {
+      await context.close();
+    }
+  }
+  console.log('smoke-v2 home region aria-expanded sync passed');
+}
+
 try {
   await checkStaticHtmlAndBannedWords();
   if (shouldCapture) await mkdir(captureDir, { recursive: true });
@@ -446,6 +529,7 @@ try {
   await runViewport(1440, 900, '1440x900', shouldCapture);
   await runViewport(390, 844, '390x844', shouldCapture);
   await runViewport(320, 700, '320x700', false);
+  await checkHomeRegionAriaSync();
   await checkRestoredSelectionAndEmptySheets();
   await checkCalendarRecheck();
   await checkStampAnimation();

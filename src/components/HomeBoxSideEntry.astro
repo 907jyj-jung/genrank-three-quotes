@@ -1,21 +1,24 @@
 ---
-import { computeBoxSide, computeLocalOnlyExpressSummary, formatLocalOnlyExpressSummary } from '../lib/box-side';
+import { computeBoxSide, computeLocalOnlyExpressSummary, formatLocalOnlyExpressSummary, parseHomeFact } from '../lib/box-side';
 import { categoryLink, withBase } from '../lib/links';
 import { renderSourceLink } from '../lib/render-source-link';
 import { snapshot } from '../lib/site-data';
 
 const suncheon = computeBoxSide(snapshot, 'suncheon');
 const evidence = formatLocalOnlyExpressSummary(computeLocalOnlyExpressSummary(snapshot));
+const factFiles = import.meta.glob<string>('../data/new-facts.json', { eager: true, query: '?raw', import: 'default' });
+const fact = parseHomeFact(factFiles['../data/new-facts.json']);
 ---
 <section class="home-box-side-entry" aria-labelledby="home-box-side-heading">
   <div class="home-box-side-header">
     <h2 id="home-box-side-heading">우리 동네 상자 옆면</h2>
-    <div class="home-box-side-actions">
-      {suncheon && <a href={withBase('area/suncheon/')}>
-        {suncheon.title} 예시 · {suncheon.centerNames.length}곳
-      </a>}
-      <button type="button" id="home-box-side-region" aria-label="다른 지역 고르기">다른 지역</button>
-    </div>
+    {suncheon && <a class="home-box-side-example" href={withBase('area/suncheon/')}>
+      {suncheon.title} 예시 · {suncheon.centerNames.length}곳
+    </a>}
   </div>
   {evidence && <p class="box-side-evidence" data-box-side-evidence>{evidence} <Fragment set:html={renderSourceLink(categoryLink(), '전체 지역 통계')} /></p>}
+  {fact && <>
+    <p class="box-side-evidence" data-home-fact>{fact.headline}</p>
+    {fact.note && <p class="box-side-evidence home-fact-note" data-home-fact-note>{fact.note}</p>}
+  </>}
 </section>

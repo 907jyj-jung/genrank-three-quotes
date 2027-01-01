@@ -15,7 +15,7 @@ import { bindConditions } from './conditions';
 import { bindDecision } from './decision';
 import { bindRequest } from './request-form';
 import { bindV2Panels, fetchWeeklyDiff } from './v2-panels';
-import { note, type WorkspaceDom } from './workspace-dom';
+import { bindConditionDisclosure, note, type WorkspaceDom } from './workspace-dom';
 
 const workspace = document.querySelector<HTMLElement>('[data-workspace]');
 if (workspace) start(workspace);
@@ -172,21 +172,18 @@ function start(root: HTMLElement) {
     } else get(`[data-card="${slot}"] [data-decision-link]`)?.focus({ preventScroll: true });
   }
 
-  let mobileConditionsOpen = false;
+  const homeRegion = root.querySelector<HTMLButtonElement>('#home-box-side-region');
+  const disclosure = bindConditionDisclosure({
+    details: conditionDetails,
+    homeRegion,
+    desktop,
+    focusRegion: () => { get<HTMLSelectElement>('#region').focus(); },
+  });
   function layout() {
-    conditionDetails.open = desktop.matches || mobileConditionsOpen;
+    disclosure.layout();
     comparison.layout(desktop.matches);
     updateDock();
   }
-  conditionDetails.addEventListener('toggle', () => {
-    if (!desktop.matches) mobileConditionsOpen = conditionDetails.open;
-  });
-  root.querySelector('#home-box-side-region')?.addEventListener('click', () => {
-    conditionDetails.open = true;
-    const region = get<HTMLSelectElement>('#region');
-    region.focus({ preventScroll: !desktop.matches });
-    if (!desktop.matches) region.scrollIntoView({ block: 'center' });
-  });
   function updateDock() {
     const dock = get('#mobile-request');
     dock.hidden = get('#request').getBoundingClientRect().top < window.innerHeight - (dock.offsetHeight || 60);

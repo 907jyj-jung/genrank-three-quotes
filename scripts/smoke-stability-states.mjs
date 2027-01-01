@@ -204,7 +204,9 @@ try {
       assert.equal(await page.locator('#empty-result-notice + #sheet-stack').count(), 1);
       assert.deepEqual(await page.locator('#sheet-stack article.quote-sheet h3').allTextContents(), Array(3).fill('비어 있는 장'));
       assert.doesNotMatch(await notice.innerText(), /지역 선택 안 함|중개 앱 빼기/);
-      if (viewport.width < 800) await page.locator('#condition-summary').click();
+      if (!(await page.locator('#condition-details').evaluate((el) => el.open))) {
+        await page.locator('#condition-summary').click();
+      }
       await page.selectOption('#region', emptySnapshot.regions[0].slug);
       await page.locator('input[name="platforms"]').check();
       assert.match(await notice.innerText(), /지역 선택 안 함.*중개 앱 빼기.*직접 넣기/);

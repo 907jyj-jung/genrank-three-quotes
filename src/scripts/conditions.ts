@@ -107,7 +107,8 @@ export function bindConditions(model: WorkspaceDom, refresh: () => void, preview
       if (!pending) return;
       const { previous, selection, message, preset } = pending;
       finish(previous, selection, keep, message, preset && keep);
-      if (matchMedia('(min-width: 800px)').matches) get('#condition-options input')?.focus();
+      const conditionDetails = get<HTMLDetailsElement>('#condition-details');
+      if (matchMedia('(min-width: 800px)').matches && conditionDetails.open) get('#condition-options input')?.focus();
       else get('#condition-summary').focus();
     });
   }

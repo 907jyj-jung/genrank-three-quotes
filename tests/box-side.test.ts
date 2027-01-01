@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import data from '../data/snapshot.json';
-import { computeBoxSide, computeLocalOnlyExpressSummary, formatLocalOnlyExpressSummary } from '../src/lib/box-side';
+import { computeBoxSide, computeLocalOnlyExpressSummary, formatLocalOnlyExpressSummary, parseHomeFact, parseHomeFactHeadline } from '../src/lib/box-side';
 import { renderBoxSide } from '../src/lib/render-box-side';
 import { snapshotSchema, type Snapshot } from '../src/lib/schema';
 
@@ -73,5 +73,50 @@ describe('box side', () => {
       expect(side).toBeNull();
       expect(renderBoxSide(side, snapshot)).toBe('');
     }
+  });
+
+  it('reads only the top-level headline string from new-facts.json', () => {
+    expect(parseHomeFactHeadline(JSON.stringify({
+      headline: '  AI 지역 질문 496쌍 중 201쌍은 공통 이사업체 0곳  ',
+      value: 201,
+      unit: 'pairs',
+      weekStart: '2026-12-27',
+      facts: [],
+    }))).toBe('AI 지역 질문 496쌍 중 201쌍은 공통 이사업체 0곳');
+    expect(parseHomeFactHeadline(undefined)).toBeNull();
+    expect(parseHomeFactHeadline('')).toBeNull();
+    expect(parseHomeFactHeadline('   ')).toBeNull();
+    expect(parseHomeFactHeadline('{not-json')).toBeNull();
+    expect(parseHomeFactHeadline('[]')).toBeNull();
+    expect(parseHomeFactHeadline('null')).toBeNull();
+    expect(parseHomeFactHeadline(JSON.stringify({ headline: '' }))).toBeNull();
+    expect(parseHomeFactHeadline(JSON.stringify({ headline: '   ' }))).toBeNull();
+    expect(parseHomeFactHeadline(JSON.stringify({ headline: 201 }))).toBeNull();
+    expect(parseHomeFactHeadline(JSON.stringify({ sentence: '이전 필드', text: '이전 필드' }))).toBeNull();
+  });
+
+  it('parses optional top-level headlineNote only when headline is present and note is a non-blank string', () => {
+    const headline = 'AI 지역 질문 496쌍 중 201쌍은 공통 이사업체 0곳';
+    const note = '저장된 지역별 상위 8개 후보 기준';
+
+    expect(parseHomeFact(JSON.stringify({
+      headline: `  ${headline}  `,
+      headlineNote: `  ${note}  `,
+    }))).toEqual({ headline, note });
+
+    expect(parseHomeFact(JSON.stringify({ headline, headlineNote: '' }))).toEqual({ headline, note: null });
+    expect(parseHomeFact(JSON.stringify({ headline, headlineNote: '   ' }))).toEqual({ headline, note: null });
+    expect(parseHomeFact(JSON.stringify({ headline }))).toEqual({ headline, note: null });
+
+    for (const headlineNote of [8, true, null, [note], { text: note }]) {
+      expect(parseHomeFact(JSON.stringify({ headline, headlineNote }))).toEqual({ headline, note: null });
+    }
+
+    expect(parseHomeFact(JSON.stringify({ headlineNote: note }))).toBeNull();
+    expect(parseHomeFact(JSON.stringify({ headline: '', headlineNote: note }))).toBeNull();
+    expect(parseHomeFact(JSON.stringify({ headline: '   ', headlineNote: note }))).toBeNull();
+    expect(parseHomeFact(JSON.stringify({ headline: 201, headlineNote: note }))).toBeNull();
+    expect(parseHomeFact(undefined)).toBeNull();
+    expect(parseHomeFact('{not-json')).toBeNull();
   });
 });
