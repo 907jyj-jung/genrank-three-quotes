@@ -13,8 +13,9 @@ const docs = new URL('../docs/', import.meta.url);
 const temporary = new URL('../node_modules/.cache/readme-mobile/', import.meta.url);
 await mkdir(temporary, { recursive: true });
 process.env.TMP = process.env.TEMP = fileURLToPath(temporary);
+const chromePath = process.env.CHROME_PATH?.trim() || process.argv[2] || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const browser = await chromium.launch({
-  executablePath: process.argv[2] ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  executablePath: chromePath,
   headless: true,
 });
 

@@ -136,6 +136,9 @@ export async function commitRefreshAndPush(options: {
     if (tryGit(['cat-file', '-e', 'HEAD:data/snapshot.json'], repoRoot).ok) {
       runGit(['checkout', '--', 'data/snapshot.json'], repoRoot);
     }
+    if (tryGit(['cat-file', '-e', 'HEAD:src/data/new-facts.json'], repoRoot).ok) {
+      runGit(['checkout', '--', 'src/data/new-facts.json'], repoRoot);
+    }
   }
 
   const usageFullPath = join(repoRoot, 'data', 'usage.json');
@@ -153,6 +156,9 @@ export async function commitRefreshAndPush(options: {
   const files = ['data/usage.json'];
   if (collected && existsSync(join(repoRoot, 'data', 'snapshot.json'))) {
     files.push('data/snapshot.json');
+    if (existsSync(join(repoRoot, 'src', 'data', 'new-facts.json'))) {
+      files.push('src/data/new-facts.json');
+    }
   }
   if (collected && runGit(['ls-files', '--cached', '--others', '--exclude-standard', '--', 'data/history/'], repoRoot).trim()) {
     files.push('data/history/');

@@ -3,13 +3,16 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const url = process.env.MEASURE_URL ?? 'http://127.0.0.1:4321/genrank-three-quotes/';
-const chrome = process.argv[2] ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const chrome = process.env.CHROME_PATH?.trim() || process.argv[2] || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const runCount = Number(process.argv[3] ?? '3');
+const lighthouseVersion = '13.9.1';
 if (!Number.isSafeInteger(runCount) || runCount < 1) throw new Error('Provide a positive run count');
 
 const repoRoot = fileURLToPath(new URL('../', import.meta.url));
 const tempRoot = fileURLToPath(new URL('../node_modules/.cache/readme-lighthouse', import.meta.url));
+const npmCacheRel = 'node_modules/.cache/readme-lighthouse-npm';
 await mkdir(tempRoot, { recursive: true });
+await mkdir(fileURLToPath(new URL(`../${npmCacheRel}`, import.meta.url)), { recursive: true });
 
 const categories = ['performance', 'accessibility', 'best-practices', 'seo'];
 const metricIds = [
@@ -35,8 +38,8 @@ for (let index = 1; index <= runCount; index++) {
   const isWin = process.platform === 'win32';
   const args = [
     '--yes',
-    '--cache', '.readme-npm-cache',
-    'lighthouse',
+    '--cache', npmCacheRel,
+    `lighthouse@${lighthouseVersion}`,
     url,
     '--form-factor=mobile',
     '--screenEmulation.mobile=true',

@@ -123,18 +123,30 @@ export function buildNewFacts(snapshot: FactSnapshot) {
   };
 }
 
-async function main(check: boolean) {
-  const snapshot = snapshotSchema.parse(JSON.parse(await readFile(new URL(`../${sourceFile}`, import.meta.url), 'utf8')));
-  const outputPath = fileURLToPath(new URL(`../${outputFile}`, import.meta.url));
-  const expected = JSON.stringify(buildNewFacts(snapshot), null, 2) + '\n';
+export async function syncNewFacts({
+  sourcePath = fileURLToPath(new URL(`../${sourceFile}`, import.meta.url)),
+  outputPath = fileURLToPath(new URL(`../${outputFile}`, import.meta.url)),
+  check = false,
+}: {
+  sourcePath?: string;
+  outputPath?: string;
+  check?: boolean;
+} = {}) {
+  const snapshot = snapshotSchema.parse(JSON.parse(await readFile(sourcePath, 'utf8')));
+  const facts = buildNewFacts(snapshot);
+  const expected = JSON.stringify(facts, null, 2) + '\n';
   if (check) {
     const actual = await readFile(outputPath, 'utf8');
     if (actual !== expected) throw new Error(`${outputFile}의 내용이 계산 결과와 다릅니다. npm run facts:new로 갱신하세요.`);
-    console.log(`${outputFile}의 내용이 계산 결과와 일치합니다.`);
-    return;
+    return facts;
   }
   await atomicWrite(outputPath, expected);
-  console.log(`${outputFile}을 생성했습니다.`);
+  return facts;
+}
+
+async function main(check: boolean) {
+  await syncNewFacts({ check });
+  console.log(check ? `${outputFile}의 내용이 계산 결과와 일치합니다.` : `${outputFile}을 생성했습니다.`);
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
