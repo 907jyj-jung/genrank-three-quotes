@@ -1,5 +1,5 @@
 ---
-import { computeBoxSide, computeLocalOnlyExpressSummary, formatLocalOnlyExpressSummary, parseHomeFactHeadline } from '../lib/box-side';
+import { computeBoxSide, computeLocalOnlyExpressSummary, formatLocalOnlyExpressSummary, parseHomeFact } from '../lib/box-side';
 import { categoryLink, withBase } from '../lib/links';
 import { renderSourceLink } from '../lib/render-source-link';
 import { snapshot } from '../lib/site-data';
@@ -7,7 +7,7 @@ import { snapshot } from '../lib/site-data';
 const suncheon = computeBoxSide(snapshot, 'suncheon');
 const evidence = formatLocalOnlyExpressSummary(computeLocalOnlyExpressSummary(snapshot));
 const factFiles = import.meta.glob<string>('../data/new-facts.json', { eager: true, query: '?raw', import: 'default' });
-const fact = parseHomeFactHeadline(factFiles['../data/new-facts.json']);
+const fact = parseHomeFact(factFiles['../data/new-facts.json']);
 ---
 <section class="home-box-side-entry" aria-labelledby="home-box-side-heading">
   <div class="home-box-side-header">
@@ -17,5 +17,8 @@ const fact = parseHomeFactHeadline(factFiles['../data/new-facts.json']);
     </a>}
   </div>
   {evidence && <p class="box-side-evidence" data-box-side-evidence>{evidence} <Fragment set:html={renderSourceLink(categoryLink(), '전체 지역 통계')} /></p>}
-  {fact && <p class="box-side-evidence" data-home-fact>{fact}</p>}
+  {fact && <>
+    <p class="box-side-evidence" data-home-fact>{fact.headline}</p>
+    {fact.note && <p class="box-side-evidence home-fact-note" data-home-fact-note>{fact.note}</p>}
+  </>}
 </section>

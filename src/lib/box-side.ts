@@ -81,15 +81,30 @@ export function formatLocalOnlyExpressSummary({ regionCount, localCount, express
     : `${regionCount}개 지역 전체로 보면, 지역에서만 나온 이사업체 ${localCount}곳 중 ${expressCount}곳(${percentage.toFixed(1)}%)은 이름에 '익스프레스'가 들어간다`;
 }
 
-export function parseHomeFactHeadline(source: string | undefined): string | null {
+export interface HomeFact {
+  headline: string;
+  note: string | null;
+}
+
+export function parseHomeFact(source: string | undefined): HomeFact | null {
   if (!source?.trim()) return null;
   try {
     const data: unknown = JSON.parse(source);
     if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
-    const { headline } = data as Record<string, unknown>;
-    return typeof headline === 'string' && headline.trim().length > 0 ? headline.trim() : null;
+    const { headline, headlineNote } = data as Record<string, unknown>;
+    const trimmedHeadline = typeof headline === 'string' ? headline.trim() : '';
+    if (!trimmedHeadline) return null;
+    const trimmedNote = typeof headlineNote === 'string' ? headlineNote.trim() : '';
+    return {
+      headline: trimmedHeadline,
+      note: trimmedNote || null,
+    };
   } catch (error) {
     if (error instanceof SyntaxError) return null;
     throw error;
   }
+}
+
+export function parseHomeFactHeadline(source: string | undefined): string | null {
+  return parseHomeFact(source)?.headline ?? null;
 }
