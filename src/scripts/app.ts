@@ -181,6 +181,12 @@ function start(root: HTMLElement) {
   conditionDetails.addEventListener('toggle', () => {
     if (!desktop.matches) mobileConditionsOpen = conditionDetails.open;
   });
+  root.querySelector('#home-box-side-region')?.addEventListener('click', () => {
+    conditionDetails.open = true;
+    const region = get<HTMLSelectElement>('#region');
+    region.focus({ preventScroll: !desktop.matches });
+    if (!desktop.matches) region.scrollIntoView({ block: 'center' });
+  });
   function updateDock() {
     const dock = get('#mobile-request');
     dock.hidden = get('#request').getBoundingClientRect().top < window.innerHeight - (dock.offsetHeight || 60);
