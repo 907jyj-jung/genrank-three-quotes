@@ -46,7 +46,7 @@ const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 
   <div class="page-intro">
     <h1>{heading}</h1>
     {home ? <>
-      <button type="button" class="button primary home-region-action" id="home-box-side-region" aria-controls="condition-details" aria-expanded="false" hidden>지역 고르기</button>
+      <button type="button" class="button primary home-region-action" id="home-box-side-region" aria-controls="condition-details" aria-expanded="false">지역 고르기</button>
       <noscript>
         <details class="home-region-fallback">
           <summary class="button primary home-region-action">지역 고르기</summary>
@@ -60,6 +60,7 @@ const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 
       </noscript>
     </> : <p>{description}</p>}
   </div>
+  <div class="mobile-request" id="mobile-request"><a class="button primary" href="#request">요청서 쓰기</a></div>
   <div id="snapshot-status" class="notice" role="status" aria-live="polite" hidden>
     <p id="snapshot-message"></p>
     <button type="button" class="button" id="snapshot-retry" hidden>다시 불러오기</button>
@@ -156,12 +157,14 @@ const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 
         {weeklyLines.map((line, index) => <p data-region-insight={weeklyRegions[index]}>{line}{index === weeklyLines.length - 1 &&
           <Fragment set:html={renderSourceLink(weeklySource, '주간 변화')} />}</p>)}
       </section>
-      <section class="sheet-pile" id="sheets" aria-label="견적 문의처 세 곳" tabindex="-1">
+      <section class="sheet-pile" id="sheets" aria-labelledby="sheets-heading" tabindex="-1">
+        <h2 id="sheets-heading" class="visually-hidden">견적 문의처 세 곳</h2>
         <p id="sheet-feedback" class="notice" hidden></p>
         <div class="sheet-stack" id="sheet-stack" set:html={renderSheets(snapshot, state)} />
         {home ? <div class="home-method">
           <p>{description}</p>
           <p class="small overlap-description">{OVERLAP_DESCRIPTION}</p>
+          <p class="small weekly-refresh-note">다음 주 새 기록이 나오면 세 장이 바뀔 수 있어요</p>
           <noscript><p class="notice">이사 종류를 바꾸거나 견적을 기록하려면 자바스크립트를 켜 주세요.</p></noscript>
         </div> : <>
           <p class="small sheet-overlap-description">{OVERLAP_DESCRIPTION}</p>
@@ -261,7 +264,6 @@ const summary = [labels, pickedRegion, selection.excludePlatforms ? '중개 앱 
       </div>
     </div>
   </section>
-  <div class="mobile-request" id="mobile-request"><a class="button primary" href="#request">요청서 쓰기</a></div>
 </div>
 <script>
   import '../scripts/app';

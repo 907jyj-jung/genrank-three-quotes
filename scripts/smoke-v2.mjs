@@ -91,7 +91,13 @@ async function checkStaticHtmlAndBannedWords() {
       assert.ok(!textOnly.includes('id="evidence-region-line"'), 'Homepage HTML must keep no default region');
       const staticDefinition = '겹침: 두 곳이 같은 AI 답변에 함께 나온 비율(덜 나온 곳 기준, 세 짝 평균)';
       assert.equal(textOnly.split(staticDefinition).length - 1, 1, 'Homepage HTML must contain the overlap definition once');
-      assert.match(textOnly, /<div class="home-method">\s*<p>어떤 이사인지 고르면 겹침이 적은 문의처 세 곳을 골라 드립니다\.<\/p>/, 'Homepage HTML must retain the explanation in the method section');
+      const methodMatch = textOnly.match(/<div class="home-method">([\s\S]*?)<\/div>/);
+      assert.ok(methodMatch, 'Homepage HTML must render .home-method');
+      assert.match(
+        methodMatch[1],
+        new RegExp(`<p>어떤 이사인지 고르면 겹침이 적은 문의처 세 곳을 골라 드립니다\\.</p>\\s*<p class="small overlap-description">${staticDefinition.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</p>\\s*<p class="small weekly-refresh-note">다음 주 새 기록이 나오면 세 장이 바뀔 수 있어요</p>`),
+        'Homepage HTML must retain description, overlap definition, and weekly refresh note in .home-method',
+      );
     }
     if (item.expectPct) {
       assert.ok(textOnly.includes(item.expectPct), `${item.path} missing ${item.expectPct}`);
@@ -323,6 +329,9 @@ async function checkRestoredSelectionAndEmptySheets() {
     const savedCondition = conditions.and(page.locator(':not(:checked)')).first();
     const savedValue = await savedCondition.getAttribute('value');
 
+    if (!(await page.locator('#condition-details').evaluate((el) => el.open))) {
+      await page.locator('#condition-summary').click();
+    }
     await defaultCondition.uncheck();
     await page.locator('input[name="condition"][value="' + savedValue + '"]').check();
     assert.equal(await page.locator('.quote-sheet').count(), 3);

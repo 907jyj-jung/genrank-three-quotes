@@ -63,7 +63,7 @@ const structured = {
       </div>
       <div class="frame header-meta small">
         <span>마지막 수집 일시: <time data-fetched-at datetime={snapshot.fetchedAt}>{fetchedAtLabel}</time></span>
-        {webApplication ? (nextRefresh && <span>다음 갱신일: <time datetime={nextRefresh}>{refreshDateFormat.format(new Date(nextRefresh))}</time></span>)
+        {webApplication ? (nextRefresh && <span>다음 갱신일: <time data-next-refresh datetime={nextRefresh}>{refreshDateFormat.format(new Date(nextRefresh))}</time></span>)
           : <span>GitHub Actions로 매주 화요일 자동 갱신</span>}
       </div>
     </header>

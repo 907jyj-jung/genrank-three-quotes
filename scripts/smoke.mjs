@@ -117,6 +117,12 @@ async function assertFits(control) {
   assert.ok(scrollWidth <= clientWidth, `${control} width ${scrollWidth}/${clientWidth}`);
 }
 
+async function openConditions(page) {
+  if (!(await page.locator('#condition-details').evaluate((el) => el.open))) {
+    await page.locator('#condition-summary').click();
+  }
+}
+
 async function tabTo(page, control) {
   for (let i = 0; i < 60; i++) {
     await page.keyboard.press('Tab');
@@ -312,6 +318,10 @@ try {
   const conditionId = await keyboard.locator('[name="condition"]:not(:checked)').first().getAttribute('value');
   const condition = keyboard.getByRole('checkbox', { name: snapshot.conditions.find(({ slug }) => slug === conditionId).label, exact: true });
   const choice = condition.locator('..');
+  if (!(await keyboard.locator('#condition-details').evaluate((el) => el.open))) {
+    await tabTo(keyboard, keyboard.locator('#condition-summary'));
+    await keyboard.keyboard.press('Enter');
+  }
   await tabTo(keyboard, condition);
   await keyboard.keyboard.press('Space');
   assert.equal(await choice.locator('input').isChecked(), true);
@@ -354,6 +364,7 @@ try {
   }
   await detail.close();
 
+  await openConditions(page);
   const conditions = page.locator('[name="condition"]');
   // Prepare the previous starting condition for the two-condition limit check.
   await conditions.nth(0).uncheck();
@@ -425,6 +436,7 @@ try {
   await page.fill('#call-1-baseAmount', '1100000');
   await page.locator('.comparison-desktop [data-call="noExtra"][data-slot="1"]').check();
   assert.match(await page.locator('.comparison-desktop [data-total="1"]').innerText(), /가장 낮은 금액보다 100,000원 높습니다/);
+  await openConditions(page);
   await page.selectOption('#region', 'gg-ilsan');
   await page.getByRole('button', { name: '기록 있는 장 유지' }).click();
   assert.equal(await page.locator('#call-0-baseAmount').inputValue(), '850,000');
@@ -569,6 +581,7 @@ try {
   });
   await ready(noStorage);
   assert.equal(await noStorage.locator('#storage-warning').isVisible(), true);
+  await openConditions(noStorage);
   await noStorage.selectOption('#region', 'other');
   assert.match(await noStorage.locator('[data-card="2"]').innerText(), /전국 기록에서 골랐습니다/);
   await isolated.close();

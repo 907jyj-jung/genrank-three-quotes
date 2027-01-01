@@ -1,5 +1,5 @@
 ---
-import { computeBoxSide, computeLocalOnlyExpressSummary, formatLocalOnlyExpressSummary } from '../lib/box-side';
+import { computeBoxSide, computeLocalOnlyExpressSummary, formatLocalOnlyExpressSummary, parseHomeFactHeadline } from '../lib/box-side';
 import { categoryLink, withBase } from '../lib/links';
 import { renderSourceLink } from '../lib/render-source-link';
 import { snapshot } from '../lib/site-data';
@@ -7,19 +7,7 @@ import { snapshot } from '../lib/site-data';
 const suncheon = computeBoxSide(snapshot, 'suncheon');
 const evidence = formatLocalOnlyExpressSummary(computeLocalOnlyExpressSummary(snapshot));
 const factFiles = import.meta.glob<string>('../data/new-facts.json', { eager: true, query: '?raw', import: 'default' });
-const factSource = factFiles['../data/new-facts.json'];
-let fact;
-if (factSource?.trim()) {
-  try {
-    const data: unknown = JSON.parse(factSource);
-    if (data && typeof data === 'object') {
-      const { sentence, text } = data as Record<string, unknown>;
-      fact = [sentence, text].find((value): value is string => typeof value === 'string' && value.trim().length > 0)?.trim();
-    }
-  } catch (error) {
-    if (!(error instanceof SyntaxError)) throw error;
-  }
-}
+const fact = parseHomeFactHeadline(factFiles['../data/new-facts.json']);
 ---
 <section class="home-box-side-entry" aria-labelledby="home-box-side-heading">
   <div class="home-box-side-header">

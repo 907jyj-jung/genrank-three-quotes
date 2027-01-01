@@ -188,7 +188,6 @@ function start(root: HTMLElement) {
       conditionDetails.open = true;
       get<HTMLSelectElement>('#region').focus();
     });
-    homeRegion.hidden = false;
   }
   function updateDock() {
     const dock = get('#mobile-request');
