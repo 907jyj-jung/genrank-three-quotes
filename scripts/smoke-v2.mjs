@@ -443,6 +443,84 @@ async function checkStampAnimation() {
   console.log('smoke-v2 stamp animation and reduced motion passed');
 }
 
+async function checkHomeRegionAriaSync() {
+  for (const [width, height] of [[390, 700], [320, 700], [1440, 900]]) {
+    const label = `home-region-aria ${width}x${height}`;
+    const context = await browser.newContext({ viewport: { width, height } });
+    try {
+      const page = monitor(await context.newPage());
+      await ready(page);
+
+      const readState = () => page.evaluate(() => {
+        const details = document.querySelector('#condition-details');
+        const button = document.querySelector('#home-box-side-region');
+        return {
+          open: details.open,
+          aria: button.getAttribute('aria-expanded'),
+        };
+      });
+      const assertSynced = async (expectedOpen, step) => {
+        const state = await readState();
+        assert.equal(state.open, expectedOpen, `${label} (${step}): details.open mismatch`);
+        assert.equal(state.aria, String(state.open), `${label} (${step}): aria-expanded=${state.aria} != details.open=${state.open}`);
+      };
+
+      // Initial state
+      await assertSynced(false, 'initial');
+
+      // Synchronous JS click (0ms, before microtasks/macrotasks)
+      const syncClick = await page.evaluate(() => {
+        const details = document.querySelector('#condition-details');
+        const button = document.querySelector('#home-box-side-region');
+        button.click();
+        return { open: details.open, aria: button.getAttribute('aria-expanded') };
+      });
+      assert.equal(syncClick.open, true, `${label} (sync click): details should open`);
+      assert.equal(syncClick.aria, 'true', `${label} (sync click): aria-expanded must update synchronously`);
+
+      // Reload and test real click + immediate region change without waiting 400ms
+      await ready(page);
+      await assertSynced(false, 'reloaded');
+      await page.locator('#home-box-side-region').click();
+      await assertSynced(true, 'immediately after home-box-side-region click');
+
+      await page.locator('#region').selectOption('gangneung');
+      await assertSynced(true, 'immediately after selecting region');
+
+      // Close and re-open via summary
+      await page.locator('#condition-summary').click();
+      await assertSynced(false, 'immediately after summary close');
+
+      // Desktop <-> mobile transition while closed
+      const otherWidth = width >= 800 ? 390 : 1440;
+      await page.setViewportSize({ width: otherWidth, height });
+      await assertSynced(false, `viewport switch to ${otherWidth} while closed`);
+      await page.setViewportSize({ width, height });
+      await assertSynced(false, `viewport switch back to ${width} while closed`);
+
+      // Re-open via summary and check desktop <-> mobile transition while open
+      await page.locator('#condition-summary').click();
+      await assertSynced(true, 'immediately after summary open');
+
+      await page.setViewportSize({ width: otherWidth, height });
+      await assertSynced(true, `viewport switch to ${otherWidth} while open`);
+      await page.setViewportSize({ width, height });
+      await assertSynced(true, `viewport switch back to ${width} while open`);
+
+      // Re-open via home region button after closing via summary, then select another region
+      await page.locator('#condition-summary').click();
+      await assertSynced(false, 'after second summary close');
+      await page.locator('#home-box-side-region').click();
+      await assertSynced(true, 'after second home-box-side-region click');
+      await page.locator('#region').selectOption('busan');
+      await assertSynced(true, 'after selecting busan');
+    } finally {
+      await context.close();
+    }
+  }
+  console.log('smoke-v2 home region aria-expanded sync passed');
+}
+
 try {
   await checkStaticHtmlAndBannedWords();
   if (shouldCapture) await mkdir(captureDir, { recursive: true });
@@ -451,6 +529,7 @@ try {
   await runViewport(1440, 900, '1440x900', shouldCapture);
   await runViewport(390, 844, '390x844', shouldCapture);
   await runViewport(320, 700, '320x700', false);
+  await checkHomeRegionAriaSync();
   await checkRestoredSelectionAndEmptySheets();
   await checkCalendarRecheck();
   await checkStampAnimation();

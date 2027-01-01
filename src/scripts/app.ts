@@ -15,7 +15,7 @@ import { bindConditions } from './conditions';
 import { bindDecision } from './decision';
 import { bindRequest } from './request-form';
 import { bindV2Panels, fetchWeeklyDiff } from './v2-panels';
-import { note, type WorkspaceDom } from './workspace-dom';
+import { bindConditionDisclosure, note, type WorkspaceDom } from './workspace-dom';
 
 const workspace = document.querySelector<HTMLElement>('[data-workspace]');
 if (workspace) start(workspace);
@@ -173,21 +173,16 @@ function start(root: HTMLElement) {
   }
 
   const homeRegion = root.querySelector<HTMLButtonElement>('#home-box-side-region');
-  let conditionsOpen = false;
+  const disclosure = bindConditionDisclosure({
+    details: conditionDetails,
+    homeRegion,
+    desktop,
+    focusRegion: () => { get<HTMLSelectElement>('#region').focus(); },
+  });
   function layout() {
-    conditionDetails.open = (desktop.matches && !homeRegion) || conditionsOpen;
+    disclosure.layout();
     comparison.layout(desktop.matches);
     updateDock();
-  }
-  conditionDetails.addEventListener('toggle', () => {
-    if (!desktop.matches || homeRegion) conditionsOpen = conditionDetails.open;
-    homeRegion?.setAttribute('aria-expanded', String(conditionDetails.open));
-  });
-  if (homeRegion) {
-    homeRegion.addEventListener('click', () => {
-      conditionDetails.open = true;
-      get<HTMLSelectElement>('#region').focus();
-    });
   }
   function updateDock() {
     const dock = get('#mobile-request');
