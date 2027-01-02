@@ -119,12 +119,17 @@ export function reserveUsageCommitAndPush(
 export async function commitRefreshAndPush(options: {
   cwd?: string;
   collected?: boolean;
+  historyUpdated?: boolean;
+  weeklyChangesFailed?: boolean;
   reserved?: string;
   remote?: string;
   branch?: string;
 } = {}): Promise<boolean> {
   const cwd = options.cwd ?? process.cwd();
-  const collected = options.collected ?? process.env.COLLECTED === 'true';
+  const weeklyChangesFailed = options.weeklyChangesFailed ?? process.env.WEEKLY_CHANGES_FAILED === 'true';
+  const collected = !weeklyChangesFailed && (options.collected ?? process.env.COLLECTED === 'true');
+  const historyUpdated = options.historyUpdated ?? process.env.HISTORY_UPDATED === 'true';
+  const publishWeeklyChanges = !weeklyChangesFailed && (collected || historyUpdated);
   const reserved = options.reserved ?? process.env.RESERVED;
   const remote = options.remote ?? 'origin';
   const branch = options.branch ?? 'main';
@@ -139,6 +144,9 @@ export async function commitRefreshAndPush(options: {
     if (tryGit(['cat-file', '-e', 'HEAD:src/data/new-facts.json'], repoRoot).ok) {
       runGit(['checkout', '--', 'src/data/new-facts.json'], repoRoot);
     }
+  }
+  if (!publishWeeklyChanges && tryGit(['cat-file', '-e', 'HEAD:src/data/weekly-changes.json'], repoRoot).ok) {
+    runGit(['checkout', '--', 'src/data/weekly-changes.json'], repoRoot);
   }
 
   const usageFullPath = join(repoRoot, 'data', 'usage.json');
@@ -160,10 +168,16 @@ export async function commitRefreshAndPush(options: {
       files.push('src/data/new-facts.json');
     }
   }
-  if (collected && runGit(['ls-files', '--cached', '--others', '--exclude-standard', '--', 'data/history/'], repoRoot).trim()) {
+  if (publishWeeklyChanges && existsSync(join(repoRoot, 'src', 'data', 'weekly-changes.json'))) {
+    files.push('src/data/weekly-changes.json');
+  }
+  if (publishWeeklyChanges && runGit(['ls-files', '--cached', '--others', '--exclude-standard', '--', 'data/history/'], repoRoot).trim()) {
     files.push('data/history/');
   }
-  for (const file of ['data/weekly-diff.json', 'data/weekly-history.json', 'data/history-backfill-attempt.json']) {
+  if (!weeklyChangesFailed && existsSync(join(repoRoot, 'data', 'weekly-diff.json'))) {
+    files.push('data/weekly-diff.json');
+  }
+  for (const file of ['data/weekly-history.json', 'data/history-backfill-attempt.json']) {
     if (existsSync(join(repoRoot, file))) files.push(file);
   }
   runGit(['add', '--', ...files], repoRoot);

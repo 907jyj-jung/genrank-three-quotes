@@ -36,7 +36,7 @@ export type Slot = 0 | 1 | 2;
 export type Cards = readonly [Card | null, Card | null, Card | null];
 
 const SLOTS = [0, 1, 2] as const;
-const compareId = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
+export const compareId = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
 const byFit = (a: CandidateCard, b: CandidateCard) =>
   b.fit - a.fit || b.mentions - a.mentions || compareId(a.id, b.id);
 const byPriority = (a: CandidateCard, b: CandidateCard) => b.priority - a.priority || byFit(a, b);
@@ -75,15 +75,33 @@ export function overlap(graph: Snapshot['graph'], a: string, b: string): number 
 }
 
 function makeCandidate(
-  snapshot: Snapshot,
+  snapshot: Pick<Snapshot, 'entities'>,
   id: string,
   source: CandidateCard['source'],
   evidence: EvidenceCounts[],
 ): CandidateCard {
   const mentions = evidence.reduce((sum, value) => sum + value.mentions, 0);
   const trials = evidence.reduce((sum, value) => sum + value.trials, 0);
-  const fit = (mentions + 1) / (trials + 6);
+  const fit = trials + 6 > 0 ? (mentions + 1) / (trials + 6) : 0;
   return { source, id, entity: snapshot.entities[id], evidence, fit, mentions, priority: fit };
+}
+
+export function regionalCandidates(
+  snapshot: Pick<Snapshot, 'entities'>,
+  region: Snapshot['regions'][number] | undefined,
+): CandidateCard[] {
+  if (!region) return [];
+  return Object.entries(region.mentions)
+    .filter(([id, mentions]) =>
+      Number.isFinite(mentions) &&
+      mentions >= 2 &&
+      Object.hasOwn(snapshot.entities, id) &&
+      isCandidateKind(snapshot.entities[id].kind),
+    )
+    .map(([id, mentions]) => makeCandidate(snapshot, id, 'regional', [{
+      slug: region.questionSlug, question: region.question, trials: region.trials, mentions,
+    }]))
+    .sort(byFit);
 }
 
 function createSelection(snapshot: Snapshot, input: SelectionInput) {
@@ -97,11 +115,7 @@ function createSelection(snapshot: Snapshot, input: SelectionInput) {
   const threshold = eligible.filter(({ mentions }) => mentions >= 2).length < 5 ? 1 : 2;
   const national = eligible.filter(({ mentions }) => mentions >= threshold).sort(byFit);
   const region = snapshot.regions.find(({ slug }) => slug === input.regionSlug);
-  const regional = region ? Object.entries(region.mentions)
-    .filter(([id, mentions]) => snapshot.entities[id] && isCandidateKind(snapshot.entities[id].kind) && mentions >= 2)
-    .map(([id, mentions]) => makeCandidate(snapshot, id, 'regional', [{
-      slug: region.questionSlug, question: region.question, trials: region.trials, mentions,
-    }])).sort(byFit) : [];
+  const regional = regionalCandidates(snapshot, region);
 
   function rankingsFor(slot: Slot, cards: Cards): CandidateCard[] {
     if (conditions.length === 0) return [];
