@@ -54,7 +54,7 @@ export function bindDateInput(input: HTMLInputElement) {
 
 export type ConditionDisclosureOptions = {
   details: Pick<HTMLDetailsElement, 'open' | 'addEventListener'>;
-  homeRegion: Pick<HTMLButtonElement, 'addEventListener' | 'setAttribute'> | null;
+  homeRegion: Pick<HTMLButtonElement, 'addEventListener' | 'setAttribute' | 'focus'> | null;
   desktop: Pick<MediaQueryList, 'matches'>;
   focusRegion: () => void;
   observeOpen?: (onChange: () => void) => void;
@@ -100,10 +100,15 @@ export function bindConditionDisclosure({
   }
   if (homeRegion) {
     homeRegion.addEventListener('click', () => {
-      details.open = true;
-      conditionsOpen = true;
+      const nextOpen = !details.open;
+      details.open = nextOpen;
+      conditionsOpen = nextOpen;
       syncAria();
-      focusRegion();
+      if (nextOpen) {
+        focusRegion();
+      } else {
+        homeRegion.focus();
+      }
     });
   }
 
