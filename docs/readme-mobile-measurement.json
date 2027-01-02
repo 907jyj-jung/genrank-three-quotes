@@ -1,6 +1,6 @@
 {
   "dateKst": "2027-01-02",
-  "revision": "addbeaf",
+  "revision": "cdeb38d",
   "target": "http://127.0.0.1:4321/genrank-three-quotes/",
   "chrome": "159.0.8154.113",
   "axe": "4.14.1",
@@ -23,23 +23,23 @@
   },
   "firstLoad": {
     "requests": 23,
-    "bodyBytes": 894515,
-    "transferBytes": 902135,
+    "bodyBytes": 895448,
+    "transferBytes": 903068,
     "byType": {
       "HTML": {
         "requests": 1,
-        "bodyBytes": 9445,
-        "transferBytes": 9726
+        "bodyBytes": 9935,
+        "transferBytes": 10216
       },
       "CSS": {
         "requests": 1,
-        "bodyBytes": 179730,
-        "transferBytes": 180148
+        "bodyBytes": 179998,
+        "transferBytes": 180416
       },
       "JS": {
         "requests": 5,
-        "bodyBytes": 98063,
-        "transferBytes": 99938
+        "bodyBytes": 98238,
+        "transferBytes": 100113
       },
       "Font": {
         "requests": 13,
@@ -63,24 +63,24 @@
         "type": "HTML",
         "status": 200,
         "encoding": "gzip",
-        "bodyBytes": 9445,
-        "transferBytes": 9726
+        "bodyBytes": 9935,
+        "transferBytes": 10216
       },
       {
-        "path": "/genrank-three-quotes/_astro/_slug_.jXpvH8Xq.css",
+        "path": "/genrank-three-quotes/_astro/_slug_.DIBjm0D5.css",
         "type": "CSS",
         "status": 200,
         "encoding": "gzip",
-        "bodyBytes": 179730,
-        "transferBytes": 180148
+        "bodyBytes": 179998,
+        "transferBytes": 180416
       },
       {
-        "path": "/genrank-three-quotes/_astro/Workspace.astro_astro_type_script_index_0_lang.BAQiJ11I.js",
+        "path": "/genrank-three-quotes/_astro/Workspace.astro_astro_type_script_index_0_lang.CDI5LxU2.js",
         "type": "JS",
         "status": 200,
         "encoding": "gzip",
-        "bodyBytes": 94419,
-        "transferBytes": 94863
+        "bodyBytes": 94594,
+        "transferBytes": 95038
       },
       {
         "path": "/genrank-three-quotes/_astro/Layout.astro_astro_type_script_index_0_lang.DX9TyTAP.js",
@@ -97,6 +97,14 @@
         "encoding": "identity",
         "bodyBytes": 729,
         "transferBytes": 1050
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/stability-states.CE439fzk.js",
+        "type": "JS",
+        "status": 200,
+        "encoding": "gzip",
+        "bodyBytes": 744,
+        "transferBytes": 1114
       },
       {
         "path": "/genrank-three-quotes/_astro/gothic-a1-korean-400-normal.DzgMoWmW.woff2",
@@ -147,20 +155,20 @@
         "transferBytes": 14976
       },
       {
-        "path": "/genrank-three-quotes/_astro/do-hyeon-korean-400-normal-8.D60ni80n.woff2",
-        "type": "Font",
-        "status": 200,
-        "encoding": "identity",
-        "bodyBytes": 9648,
-        "transferBytes": 9966
-      },
-      {
         "path": "/genrank-three-quotes/_astro/do-hyeon-korean-400-normal-5.CQ3BK6b1.woff2",
         "type": "Font",
         "status": 200,
         "encoding": "identity",
         "bodyBytes": 10488,
         "transferBytes": 10808
+      },
+      {
+        "path": "/genrank-three-quotes/_astro/do-hyeon-korean-400-normal-8.D60ni80n.woff2",
+        "type": "Font",
+        "status": 200,
+        "encoding": "identity",
+        "bodyBytes": 9648,
+        "transferBytes": 9966
       },
       {
         "path": "/genrank-three-quotes/_astro/do-hyeon-korean-400-normal-3.Ch_IWWt3.woff2",
@@ -201,14 +209,6 @@
         "encoding": "identity",
         "bodyBytes": 10124,
         "transferBytes": 10444
-      },
-      {
-        "path": "/genrank-three-quotes/_astro/stability-states.CE439fzk.js",
-        "type": "JS",
-        "status": 200,
-        "encoding": "gzip",
-        "bodyBytes": 744,
-        "transferBytes": 1114
       },
       {
         "path": "/genrank-three-quotes/data/weekly-diff.json",
@@ -266,19 +266,9 @@
     {
       "path": "/genrank-three-quotes/area/suncheon/",
       "horizontalOverflowPx": 0,
-      "violationRules": 1,
-      "violationNodes": 1,
-      "violations": [
-        {
-          "id": "heading-order",
-          "impact": "moderate",
-          "nodes": [
-            [
-              "#sheet-name-0"
-            ]
-          ]
-        }
-      ],
+      "violationRules": 0,
+      "violationNodes": 0,
+      "violations": [],
       "incomplete": [
         {
           "id": "color-contrast",
@@ -348,8 +338,8 @@
     {
       "selector": "#mobile-request a",
       "text": "요청서 쓰기",
-      "foreground": "rgb(243, 227, 195)",
-      "background": "rgb(31, 78, 154)",
+      "foreground": "rgb(31, 78, 154)",
+      "background": "rgb(243, 227, 195)",
       "backgroundImage": "none",
       "ratio": 6.34
     }
@@ -363,46 +353,49 @@
       "centerUncovered": true
     },
     {
-      "tab": 4,
+      "tab": 8,
       "selector": "#condition-summary",
       "focusVisible": true,
       "outline": "3px solid rgb(31, 42, 54)",
       "centerUncovered": true
     },
     {
-      "tab": 5,
+      "tab": 9,
       "selector": "input[name=\"condition\"]",
       "focusVisible": true,
       "outline": "3px solid rgb(31, 42, 54)",
       "centerUncovered": true
     },
     {
-      "tab": 12,
+      "tab": 16,
       "selector": "#region",
       "focusVisible": true,
       "outline": "3px solid rgb(31, 42, 54)",
-      "centerUncovered": false
+      "centerUncovered": true
     },
     {
-      "tab": 17,
+      "tab": 18,
       "selector": "#raw-compare-toggle",
       "focusVisible": true,
       "outline": "3px solid rgb(31, 42, 54)",
       "centerUncovered": true
     },
     {
-      "tab": 32,
+      "tab": 33,
       "selector": "[data-card=\"1\"] [data-action=\"replace\"]",
       "focusVisible": true,
       "outline": "3px solid rgb(31, 42, 54)",
       "centerUncovered": true
     },
     {
+      "tab": 5,
       "selector": "#mobile-request a",
-      "tab": null
+      "focusVisible": true,
+      "outline": "3px solid rgb(31, 42, 54)",
+      "centerUncovered": true
     },
     {
-      "tab": 45,
+      "tab": 46,
       "selector": "#request-date",
       "focusVisible": true,
       "outline": "3px solid rgb(31, 42, 54)",
