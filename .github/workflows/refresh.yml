@@ -94,11 +94,8 @@ jobs:
         env:
           COLLECTED: ${{ steps.collect.outputs.updated }}
         run: |
-          if [[ "$COLLECTED" == "false" ]]; then
-            git checkout -- data/snapshot.json || {
-              echo "::warning::Could not restore the existing snapshot before building the weekly diff."
-              exit 0
-            }
+          if [[ "$COLLECTED" != "true" ]]; then
+            git checkout -- data/snapshot.json
           fi
           node --import tsx scripts/build-weekly-diff.ts ||
             echo "::warning::Weekly diff build failed. Continuing with the available data."
@@ -110,16 +107,34 @@ jobs:
           if [[ "$COLLECTED" == "true" ]]; then
             npm run facts:new || {
               echo "::warning::New facts build failed. Restoring snapshot and new facts."
-              git checkout -- data/snapshot.json src/data/new-facts.json || true
+              git checkout -- data/snapshot.json data/weekly-diff.json src/data/new-facts.json
             }
           else
             git checkout -- src/data/new-facts.json || true
           fi
-      - name: Commit snapshot and usage
-        if: always() && (steps.collect.outputs.reserved == 'true' || steps.history.outputs.reserved == 'true') && github.event_name != 'push' && github.ref == 'refs/heads/main'
+      - name: Build weekly changes
+        id: weekly_changes
+        if: github.event_name != 'push' && github.ref == 'refs/heads/main'
         env:
           COLLECTED: ${{ steps.collect.outputs.updated }}
-          RESERVED: ${{ steps.collect.outputs.reserved == 'true' || steps.history.outputs.reserved == 'true' }}
+        run: |
+          history_status=$(git status --porcelain -- data/history/ data/weekly-history.json)
+          if [[ "$COLLECTED" == "true" || -n "$history_status" ]]; then
+            if ! npm run facts:weekly || ! npm run check:weekly-changes; then
+              echo "::error::Weekly changes build or check failed. Snapshot data will not be published."
+              exit 1
+            fi
+            if [[ -n "$history_status" ]]; then
+              echo "history_updated=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+      - name: Commit snapshot and usage
+        if: always() && (steps.collect.outputs.reserved == 'true' || steps.history.outputs.reserved == 'true' || steps.weekly_changes.outputs.history_updated == 'true') && github.event_name != 'push' && github.ref == 'refs/heads/main'
+        env:
+          COLLECTED: ${{ steps.collect.outputs.updated }}
+          HISTORY_UPDATED: ${{ steps.weekly_changes.outputs.history_updated }}
+          WEEKLY_CHANGES_FAILED: ${{ steps.weekly_changes.outcome != 'success' }}
+          RESERVED: ${{ steps.collect.outputs.reserved == 'true' || steps.history.outputs.reserved == 'true' || steps.weekly_changes.outputs.history_updated == 'true' }}
         shell: bash
         run: node --import tsx scripts/git-usage.ts commit
       - run: npm run build
